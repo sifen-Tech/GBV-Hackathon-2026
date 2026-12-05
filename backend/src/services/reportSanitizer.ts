@@ -30,7 +30,11 @@ export function sanitizeReportForSurvivor(rawReport: any) {
       ? rawReport.toObject()
       : { ...rawReport };
 
-  // Internal reviewer actions are strictly hidden from survivors.
+  // Internal reviewer actions and raw responder GPS coordinates are strictly
+  // hidden from non-responder responses.
+  const hasGpsLocation = Boolean(obj.gps_location);
+  delete obj.gps_location;
+  obj.gps_location_shared = hasGpsLocation;
   delete obj.internal_actions;
   delete obj.__v;
 

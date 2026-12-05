@@ -7,6 +7,7 @@ import {
   Copy,
   Loader2,
   LogIn,
+  MapPin,
   Phone,
   ShieldAlert,
   UserPlus,
@@ -21,6 +22,10 @@ import {
 } from "../../api/reportApi";
 import { getAuthRole, getAuthToken } from "../../services/auth";
 import { getSafelinkId } from "../../services/session";
+import {
+  captureOneTimeGpsLocation,
+  type CapturedGpsLocation,
+} from "../../utils/urgentLocation";
 
 export default function UrgentReportPage() {
   const navigate = useNavigate();
@@ -37,12 +42,19 @@ export default function UrgentReportPage() {
   const [shortMessage, setShortMessage] = useState("");
   const [locationText, setLocationText] = useState("");
   const [preferredSafeContact, setPreferredSafeContact] = useState("");
+  const [shareGpsConsent, setShareGpsConsent] = useState(false);
+  const [gpsOutcomeNote, setGpsOutcomeNote] = useState<
+    "shared" | "unavailable" | null
+  >(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [submittedReport, setSubmittedReport] = useState<ReportDetail | null>(
     null,
   );
   const [copied, setCopied] = useState(false);
+
+  const geolocationSupported =
+    typeof navigator !== "undefined" && Boolean(navigator.geolocation);
 
   useEffect(() => {
     let cancelled = false;
@@ -70,12 +82,25 @@ export default function UrgentReportPage() {
 
     setSubmitting(true);
     setError("");
+    setGpsOutcomeNote(null);
     try {
+      let gpsLocation: CapturedGpsLocation | undefined;
+      if (shareGpsConsent) {
+        const gpsResult = await captureOneTimeGpsLocation();
+        if (gpsResult.ok) {
+          gpsLocation = gpsResult.location;
+        }
+      }
+
       const created = await submitUrgentReport({
         short_message: shortMessage.trim(),
         location_text: locationText.trim() || undefined,
         preferred_safe_contact: preferredSafeContact.trim() || undefined,
+        gps_location: gpsLocation,
       });
+      setGpsOutcomeNote(
+        gpsLocation ? "shared" : shareGpsConsent ? "unavailable" : null,
+      );
       setSubmittedReport(created);
     } catch {
       setError(t("report.errors.submitFailed"));
@@ -235,6 +260,38 @@ export default function UrgentReportPage() {
 
             <EmergencyDisclaimerBanner className="mt-5" />
 
+            {gpsOutcomeNote === "shared" && (
+              <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#BBD8C0] bg-[#FAFBF7] p-4 text-sm text-[#173B28]">
+                <MapPin
+                  size={17}
+                  className="mt-0.5 shrink-0 text-[#2F8F4E]"
+                  aria-hidden="true"
+                />
+                <p>
+                  {t("report.urgent.gpsAttachedConfirmation", {
+                    defaultValue:
+                      "Your one-time GPS location was attached for your assigned emergency responder only.",
+                  })}
+                </p>
+              </div>
+            )}
+
+            {gpsOutcomeNote === "unavailable" && (
+              <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-950">
+                <MapPin
+                  size={17}
+                  className="mt-0.5 shrink-0 text-amber-700"
+                  aria-hidden="true"
+                />
+                <p>
+                  {t("report.urgent.gpsUnavailableConfirmation", {
+                    defaultValue:
+                      "GPS location was denied or unavailable, so your urgent report was still submitted using the manual details you entered.",
+                  })}
+                </p>
+              </div>
+            )}
+
             <div className="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"
@@ -315,6 +372,53 @@ export default function UrgentReportPage() {
                     placeholder={t("report.urgent.safeContactPlaceholder")}
                     className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-2.5 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
                   />
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4">
+                <div className="flex items-start gap-3">
+                  <MapPin
+                    size={18}
+                    className="mt-0.5 shrink-0 text-[#2F8F4E]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-[#173B28]">
+                      {t("report.urgent.gpsTitle", {
+                        defaultValue: "One-time GPS location sharing (optional)",
+                      })}
+                    </p>
+                    <p className="mt-1 text-xs leading-5 text-[#607568]">
+                      {t("report.urgent.gpsPurpose", {
+                        defaultValue:
+                          "If you give permission below, your browser will share your current GPS coordinates once when you submit this urgent report so an authorized SafeLink emergency responder can locate and assist you. SafeLink never tracks you continuously or in the background, and never sends your location to police automatically.",
+                      })}
+                    </p>
+
+                    {geolocationSupported ? (
+                      <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-sm text-[#173B28]">
+                        <input
+                          type="checkbox"
+                          checked={shareGpsConsent}
+                          onChange={(e) => setShareGpsConsent(e.target.checked)}
+                          className="mt-1 h-4 w-4 rounded border-[#DCE8D9] text-[#2F8F4E] focus:ring-[#2F8F4E]"
+                        />
+                        <span>
+                          {t("report.urgent.gpsConsentLabel", {
+                            defaultValue:
+                              "Allow one-time GPS location access when I submit this urgent report",
+                          })}
+                        </span>
+                      </label>
+                    ) : (
+                      <p className="mt-2 text-xs font-medium text-amber-800">
+                        {t("report.urgent.gpsUnsupportedNote", {
+                          defaultValue:
+                            "GPS is unavailable on this browser or device. You can still enter your location manually above and submit your urgent report.",
+                        })}
+                      </p>
+                    )}
+                  </div>
                 </div>
               </div>
 

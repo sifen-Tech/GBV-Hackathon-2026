@@ -3,7 +3,12 @@ import { randomUUID } from "crypto";
 import type { AuthenticatedRequest } from "../middleware/authMiddleware";
 import { DEFAULT_EMERGENCY_CONTACTS } from "../config/emergencyContacts";
 import { EmergencyContact } from "../models/EmergencyContact";
-import { Report, type IReportAttachment, type ReporterRole } from "../models/Report";
+import {
+  Report,
+  type IReportAttachment,
+  type IUrgentGpsLocation,
+  type ReporterRole,
+} from "../models/Report";
 import { ReportConversation } from "../models/ReportConversation";
 import { ReportDraft } from "../models/ReportDraft";
 import { UserNotification } from "../models/UserNotification";
@@ -90,6 +95,54 @@ function parseJsonField(raw: unknown): unknown {
     }
   }
   return raw;
+}
+
+export function parseUrgentGpsLocation(raw: unknown): IUrgentGpsLocation | null {
+  if (raw === undefined || raw === null) return null;
+  const parsed = parseJsonField(raw);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return null;
+  }
+
+  const candidate = parsed as Record<string, unknown>;
+  const latitude = Number(candidate.latitude);
+  const longitude = Number(candidate.longitude);
+  const accuracy = Number(candidate.accuracy);
+
+  if (
+    !Number.isFinite(latitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    !Number.isFinite(longitude) ||
+    longitude < -180 ||
+    longitude > 180 ||
+    !Number.isFinite(accuracy) ||
+    accuracy < 0 ||
+    accuracy > 1_000_000
+  ) {
+    return null;
+  }
+
+  let capturedAt: Date | null = null;
+  if (typeof candidate.timestamp === "number" && Number.isFinite(candidate.timestamp) && candidate.timestamp > 0) {
+    capturedAt = new Date(candidate.timestamp);
+  } else if (typeof candidate.timestamp === "string" && candidate.timestamp.trim()) {
+    const parsedDate = new Date(candidate.timestamp);
+    if (!Number.isNaN(parsedDate.getTime())) {
+      capturedAt = parsedDate;
+    }
+  }
+
+  if (!capturedAt || Number.isNaN(capturedAt.getTime())) {
+    return null;
+  }
+
+  return {
+    latitude,
+    longitude,
+    accuracy,
+    timestamp: capturedAt,
+  };
 }
 
 async function cleanupStoredEvidenceKeys(keys: string[]): Promise<void> {
@@ -975,6 +1028,7 @@ export async function submitReport(
     let attachments: IReportAttachment[] = [];
     let initialConversationMessages: any[] = [];
     let draftToDeleteId: string | null = null;
+    let gpsLocation: IUrgentGpsLocation | null = null;
 
     if (resolvedMethod === "urgent_form") {
       const shortMessage = sanitizeText(body.short_message, 4000);
@@ -989,6 +1043,7 @@ export async function submitReport(
       content.short_message = shortMessage;
       content.location_text = locationText;
       content.preferred_safe_contact = preferredSafeContact;
+      gpsLocation = parseUrgentGpsLocation(body.gps_location);
     } else if (resolvedMethod === "form") {
       const whatHappened = sanitizeText(body.what_happened, 10000);
       const where = sanitizeText(body.where, 500);
@@ -1136,6 +1191,7 @@ export async function submitReport(
           screening: screeningRecord,
           content,
           attachments,
+          gps_location: gpsLocation,
           status: "Submitted",
           urgent: type === "urgent",
           needs_human_review: needsHumanReview,

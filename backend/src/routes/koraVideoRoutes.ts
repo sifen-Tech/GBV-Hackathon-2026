@@ -544,54 +544,71 @@ router.post("/", adminAuthMiddleware, uploadSingleVideo, async (req, res) => {
     }
   ).file;
   let uploadedPublicId: string | null = null;
+  let responsePayload: { status: number; body: Record<string, unknown> } = {
+    status: 500,
+    body: { success: false, message: "Failed to upload video" },
+  };
   try {
     if (!uploadedFile) {
-      return res.status(400).json({ success: false, message: "A video file is required" });
-    }
-    const { title, caption = "", category } = req.body as Record<string, string>;
-    if (
-      typeof title !== "string" ||
-      !title.trim() ||
-      title.trim().length > 80 ||
-      typeof caption !== "string" ||
-      caption.trim().length > 500 ||
-      !CATEGORY_VALUES.includes(category as KoraVideoCategory)
-    ) {
-      return res.status(400).json({ success: false, message: "Invalid video metadata" });
-    }
-    if (!(await isValidVideoContent(uploadedFile.path, uploadedFile.mimetype))) {
-      return res.status(400).json({
-        success: false,
-        message: "The uploaded file is not a valid MP4 or WebM video",
-      });
-    }
+      responsePayload = {
+        status: 400,
+        body: { success: false, message: "A video file is required" },
+      };
+    } else {
+      const { title, caption = "", category } = req.body as Record<string, string>;
+      if (
+        typeof title !== "string" ||
+        !title.trim() ||
+        title.trim().length > 80 ||
+        typeof caption !== "string" ||
+        caption.trim().length > 500 ||
+        !CATEGORY_VALUES.includes(category as KoraVideoCategory)
+      ) {
+        responsePayload = {
+          status: 400,
+          body: { success: false, message: "Invalid video metadata" },
+        };
+      } else if (!(await isValidVideoContent(uploadedFile.path, uploadedFile.mimetype))) {
+        responsePayload = {
+          status: 400,
+          body: {
+            success: false,
+            message: "The uploaded file is not a valid MP4 or WebM video",
+          },
+        };
+      } else {
+        const uploaded = await uploadVideoToCloudinary(uploadedFile.path);
+        uploadedPublicId = uploaded.publicId;
 
-    const uploaded = await uploadVideoToCloudinary(uploadedFile.path);
-    uploadedPublicId = uploaded.publicId;
+        const video = await KoraVideo.create({
+          title: title.trim(),
+          caption: caption.trim(),
+          category,
+          cloudinary_public_id: uploaded.publicId,
+          cloudinary_secure_url: uploaded.secureUrl,
+          mime_type: uploadedFile.mimetype,
+          published: false,
+        });
 
-    const video = await KoraVideo.create({
-      title: title.trim(),
-      caption: caption.trim(),
-      category,
-      cloudinary_public_id: uploaded.publicId,
-      cloudinary_secure_url: uploaded.secureUrl,
-      mime_type: uploadedFile.mimetype,
-      published: false,
-    });
-
-    return res.status(201).json({
-      success: true,
-      video: {
-        id: video.id,
-        title: video.title,
-        caption: video.caption,
-        category: video.category,
-        mime_type: video.mime_type,
-        published: video.published,
-        created_at: video.created_at,
-        previewUrl: video.cloudinary_secure_url || `/api/kora/videos/${video.id}/preview`,
-      },
-    });
+        responsePayload = {
+          status: 201,
+          body: {
+            success: true,
+            video: {
+              id: video.id,
+              title: video.title,
+              caption: video.caption,
+              category: video.category,
+              mime_type: video.mime_type,
+              published: video.published,
+              created_at: video.created_at,
+              previewUrl:
+                video.cloudinary_secure_url || `/api/kora/videos/${video.id}/preview`,
+            },
+          },
+        };
+      }
+    }
   } catch (error) {
     if (uploadedPublicId) {
       await deleteCloudinaryVideo(uploadedPublicId).catch((cleanupError) => {
@@ -600,28 +617,37 @@ router.post("/", adminAuthMiddleware, uploadSingleVideo, async (req, res) => {
     }
     if (error instanceof CloudinaryConfigError) {
       console.error("Upload Kora video error:", error.message);
-      return res.status(500).json({
-        success: false,
-        message: "Video storage service is not configured on the server.",
-      });
-    }
-    if (error instanceof CloudinaryUploadError) {
+      responsePayload = {
+        status: 500,
+        body: {
+          success: false,
+          message: "Video storage service is not configured on the server.",
+        },
+      };
+    } else if (error instanceof CloudinaryUploadError) {
       console.error("Upload Kora video error:", {
         message: error.cloudinaryMessage ?? error.message,
         http_code: error.httpCode,
         name: error.cloudinaryName,
       });
       const safeResponse = getSafeCloudinaryErrorResponse(error);
-      return res.status(safeResponse.status).json({
-        success: false,
-        message: safeResponse.message,
-      });
+      responsePayload = {
+        status: safeResponse.status,
+        body: {
+          success: false,
+          message: safeResponse.message,
+        },
+      };
+    } else {
+      console.error("Upload Kora video error:", error);
+      responsePayload = {
+        status: 500,
+        body: {
+          success: false,
+          message: "Failed to upload video",
+        },
+      };
     }
-    console.error("Upload Kora video error:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Failed to upload video",
-    });
   } finally {
     if (uploadedFile) {
       await unlink(uploadedFile.path).catch((cleanupError: unknown) => {
@@ -636,6 +662,7 @@ router.post("/", adminAuthMiddleware, uploadSingleVideo, async (req, res) => {
       });
     }
   }
+  return res.status(responsePayload.status).json(responsePayload.body);
 });
 
 router.patch("/:id/publish", adminAuthMiddleware, async (req, res) => {

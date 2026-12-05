@@ -110,6 +110,9 @@ export async function getAdminKoraVideoPreview(
 
 export function getPublicKoraVideoUrl(videoUrl: string): string {
   const trimmed = videoUrl.trim();
+  if (!trimmed) {
+    return "";
+  }
   if (isExternalHttpsUrl(trimmed)) {
     return trimmed;
   }

@@ -12,6 +12,7 @@ import {
 import QuickExit from "../components/QuickExit";
 import EvidenceAttachmentList from "../components/reports/EvidenceAttachmentList";
 import ReportConversationThread from "../components/reports/ReportConversationThread";
+import ResponderLocationMap from "../components/reports/ResponderLocationMap";
 import {
   NeedsReviewBadge,
   ReportStatusBadge,
@@ -436,6 +437,13 @@ export default function ReviewerReportDetailPage() {
                 />
               </div>
             </section>
+
+            {report.gps_location && (
+              <ResponderLocationMap
+                gpsLocation={report.gps_location}
+                locationText={report.content.location_text}
+              />
+            )}
 
             {/* Secure Chat with Reporter */}
             <section className="space-y-2.5">

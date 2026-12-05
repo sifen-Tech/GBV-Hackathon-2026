@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Heart, MapPin, Music2, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import type { FeedVideo } from "../../types/feed";
 import { syncVideoAudio, toggleVideoAudio } from "./videoAudio";
+import { classifyVideoPlayError } from "./videoPlayback";
 
 interface HeartBurst {
   id: number;
@@ -39,6 +40,7 @@ export default function VideoStage({
   const [isPlaying, setIsPlaying] = useState(true);
   const [elapsed, setElapsed] = useState(0);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const [bursts, setBursts] = useState<HeartBurst[]>([]);
   const [showPlayPulse, setShowPlayPulse] = useState<"play" | "pause" | null>(null);
 
@@ -64,7 +66,7 @@ export default function VideoStage({
     if (element) {
       syncVideoAudio(element, isActive, isMuted);
     }
-  }, [isActive, isMuted, video.videoUrl]);
+  }, [isActive, isMuted, video.videoUrl, retryCount]);
 
   useEffect(() => {
     const el = videoRef.current;
@@ -72,14 +74,22 @@ export default function VideoStage({
     if (!isActive) {
       el.pause();
     } else if (isPlaying) {
-      void el.play().catch(() => {
+      void el.play().catch((error: unknown) => {
+        const action = classifyVideoPlayError(error);
+        if (action === "ignore") {
+          return;
+        }
+        if (action === "pause") {
+          setIsPlaying(false);
+          return;
+        }
         setVideoFailed(true);
         setIsPlaying(false);
       });
     } else {
       el.pause();
     }
-  }, [isActive, isPlaying, video.videoUrl, videoFailed]);
+  }, [isActive, isPlaying, video.videoUrl, videoFailed, retryCount]);
 
   useEffect(() => {
     if (!isActive || !isPlaying) return;
@@ -157,14 +167,10 @@ export default function VideoStage({
 
   const retryPlayback = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
-    const element = videoRef.current;
-    if (element) {
-      element.currentTime = 0;
-      element.load();
-    }
     setElapsed(0);
     setVideoFailed(false);
     setIsPlaying(true);
+    setRetryCount((prev) => prev + 1);
   };
 
   return (
@@ -178,8 +184,10 @@ export default function VideoStage({
       {/* Uploaded videos must not silently fall back to the simulated scene. */}
       {video.videoUrl && !videoFailed && (
         <video
+          key={`${video.id}-${retryCount}`}
           ref={videoRef}
           src={video.videoUrl}
+          preload={isActive ? "auto" : "metadata"}
           loop
           playsInline
           muted={!isActive || isMuted}

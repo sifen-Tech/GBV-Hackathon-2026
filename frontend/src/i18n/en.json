@@ -1612,7 +1612,13 @@
       "authRequiredDescription": "Emergency contacts above are always open without logging in. To send a private urgent report and receive reviewer follow-ups, log in or create an anonymous SafeLink account.",
       "createAnonymous": "Create Anonymous Account",
       "loginExisting": "Log in with SafeLink ID",
-      "publicLink": "Need urgent help or emergency contacts?"
+      "publicLink": "Need urgent help or emergency contacts?",
+      "gpsTitle": "One-time GPS location sharing (optional)",
+      "gpsPurpose": "If you give permission below, your browser will share your current GPS coordinates once when you submit this urgent report so an authorized SafeLink emergency responder can locate and assist you. SafeLink never tracks you continuously or in the background, and never sends your location to police automatically.",
+      "gpsConsentLabel": "Allow one-time GPS location access when I submit this urgent report",
+      "gpsUnsupportedNote": "GPS is unavailable on this browser or device. You can still enter your location manually above and submit your urgent report.",
+      "gpsAttachedConfirmation": "Your one-time GPS location was attached for your assigned emergency responder only.",
+      "gpsUnavailableConfirmation": "GPS location was denied or unavailable, so your urgent report was still submitted using the manual details you entered."
     },
     "screening": {
       "eyebrow": "Step 1 of 2 · Screening",
@@ -1806,6 +1812,12 @@
       "claimButton": "Claim Report",
       "alreadyClaimed": "Another reviewer has already claimed this report.",
       "safeId": "Anonymous SafeLink ID",
+      "gpsMapTitle": "One-Time Urgent GPS Location",
+      "responderOnlyBadge": "Authorized Responder Only",
+      "gpsCoordinates": "Coordinates",
+      "gpsAccuracy": "Accuracy",
+      "gpsCapturedAt": "Captured at",
+      "manualLocationNote": "Reporter location note:",
       "screeningSummaryTitle": "Screening Context",
       "screeningNeutralNote": "Screening only indicates how the situation may align with GBV categories; it never judges truthfulness.",
       "screeningPotential": "Appears to fall within GBV categories.",

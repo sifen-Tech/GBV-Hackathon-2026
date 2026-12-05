@@ -1,8 +1,9 @@
 import axios from "axios";
+import { API_ROOT } from "./apiConfig";
 import { getAuthToken } from "../services/auth";
 import type { AudioMetadata } from "./voiceAudioApi";
 
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = API_ROOT;
 
 const reportAxios = axios.create({
   baseURL: API_BASE,
@@ -128,9 +129,23 @@ export interface ReportSummary {
   last_user_reply_at?: string | null;
 }
 
+export interface UrgentGpsLocation {
+  latitude: number;
+  longitude: number;
+  accuracy: number;
+  timestamp: string | number;
+}
+
 export interface ReportDetail extends ReportSummary {
   safelink_id: string;
   assigned_reviewer_id?: string | null;
+  gps_location?: {
+    latitude: number;
+    longitude: number;
+    accuracy: number;
+    timestamp: string;
+  } | null;
+  gps_location_shared?: boolean;
   screening?: {
     answers: ScreeningAnswers;
     outcome: Exclude<ScreeningOutcome, "not_within_scope">;
@@ -308,6 +323,12 @@ export async function submitUrgentReport(payload: {
   preferred_safe_contact?: string;
   reporter_role?: ReporterRole;
   reporter_role_other?: string;
+  gps_location?: {
+    latitude: number;
+    longitude: number;
+    accuracy: number;
+    timestamp: number;
+  };
 }): Promise<ReportDetail> {
   const res = await reportAxios.post<{ report: ReportDetail }>("/reports/submit", {
     type: "urgent",

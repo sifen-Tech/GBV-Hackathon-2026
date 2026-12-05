@@ -58,6 +58,13 @@ export interface IInternalReviewerAction {
   created_at: Date;
 }
 
+export interface IUrgentGpsLocation {
+  latitude: number;
+  longitude: number;
+  accuracy: number;
+  timestamp: Date;
+}
+
 export interface IReport extends Document {
   report_id: string;
   reference_number: string;
@@ -89,6 +96,7 @@ export interface IReport extends Document {
     chat_summary?: string;
   };
   attachments: IReportAttachment[];
+  gps_location?: IUrgentGpsLocation | null;
   status: ReportStatus;
   urgent: boolean;
   needs_human_review: boolean;
@@ -274,6 +282,16 @@ const InternalActionSchema = new Schema<IInternalReviewerAction>(
   { _id: false },
 );
 
+const UrgentGpsLocationSchema = new Schema<IUrgentGpsLocation>(
+  {
+    latitude: { type: Number, required: true, min: -90, max: 90 },
+    longitude: { type: Number, required: true, min: -180, max: 180 },
+    accuracy: { type: Number, required: true, min: 0, max: 1_000_000 },
+    timestamp: { type: Date, required: true },
+  },
+  { _id: false },
+);
+
 const reportSchema = new Schema<IReport>(
   {
     report_id: {
@@ -352,6 +370,10 @@ const reportSchema = new Schema<IReport>(
     attachments: {
       type: [ReportAttachmentSchema],
       default: [],
+    },
+    gps_location: {
+      type: UrgentGpsLocationSchema,
+      default: null,
     },
     status: {
       type: String,
