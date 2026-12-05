@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   LogOut,
   MessageSquare,
+  MessageSquareWarning,
   Megaphone,
   PhoneCall,
   Scale,
@@ -65,6 +66,11 @@ const navItems = [
     labelKey: "admin.navigation.messages",
     path: "/admin/messages",
     icon: MessageSquare,
+  },
+  {
+    labelKey: "admin.navigation.chatReports",
+    path: "/admin/chat-reports",
+    icon: MessageSquareWarning,
   },
   {
     labelKey: "admin.navigation.civicReports",

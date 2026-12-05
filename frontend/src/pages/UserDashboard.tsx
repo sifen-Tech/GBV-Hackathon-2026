@@ -25,6 +25,7 @@ import {
   type AdvisorTypeSummary,
 } from "../api/advisorApi";
 import { formatAudioDuration } from "../api/voiceAudioApi";
+import { openRagAdvisorWidget } from "../utils/ragWidgetEvent";
 
 /*
   SafeLink Dashboard
@@ -149,7 +150,7 @@ export default function UserDashboard() {
   };
 
   const openRagSupport = () => {
-    navigate("/user/support");
+    openRagAdvisorWidget();
   };
 
   /* ======================================================================== */

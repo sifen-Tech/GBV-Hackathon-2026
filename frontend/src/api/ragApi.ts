@@ -59,6 +59,8 @@ export interface RagDocumentItem {
 export interface RagChunkPreview {
   _id: string;
   chunkIndex: number;
+  sectionTitle?: string;
+  topic?: string;
   content: string;
   language: Language;
   category: RagCategory;
@@ -67,6 +69,15 @@ export interface RagChunkPreview {
   charCount: number;
   tokenEstimate: number;
   embeddingModel: string;
+  embeddingDimensions?: number;
+  metadata?: {
+    pageNumber?: number | null;
+    pageEnd?: number | null;
+    pageCount?: number | null;
+    sectionTitle?: string;
+    topic?: string;
+    [key: string]: unknown;
+  };
 }
 
 export interface RagDocumentsSummary {
@@ -120,6 +131,7 @@ export interface RagCitation {
   documentId: string;
   title: string;
   sectionTitle?: string;
+  pageNumber?: number | null;
   category: RagCategory;
   language: Language;
   chunkIndex: number;
@@ -200,6 +212,8 @@ export interface RagChatResponse {
   clarifying_question: string | null;
   immediate_danger: boolean;
   insufficient_documentation: boolean;
+  partial_coverage?: boolean;
+  conflicting_information?: boolean;
   identified_needs: string[];
   llm_provider: string;
 }
@@ -499,13 +513,15 @@ export async function transcribeRagVoiceNote(params: {
   signal?: AbortSignal;
 }): Promise<VoiceTranscriptionResponse> {
   const formData = new FormData();
-  const ext = params.mimeType.includes("mp4")
-    ? "m4a"
-    : params.mimeType.includes("ogg")
-      ? "ogg"
-      : params.mimeType.includes("mpeg")
-        ? "mp3"
-        : "webm";
+  const ext = params.mimeType.includes("wav")
+    ? "wav"
+    : params.mimeType.includes("mp4")
+      ? "m4a"
+      : params.mimeType.includes("ogg")
+        ? "ogg"
+        : params.mimeType.includes("mpeg")
+          ? "mp3"
+          : "webm";
 
   formData.append("audio", params.blob, `voice.${ext}`);
   formData.append("preferred_language", params.preferredLanguage);

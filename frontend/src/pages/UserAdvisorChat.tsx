@@ -3,20 +3,37 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
+  Bookmark,
+  BookmarkCheck,
   Bot,
   Check,
   CheckCheck,
   Edit3,
+  Flag,
   MessageCircle,
   MoreVertical,
   Reply,
   Send,
+  Share2,
+  Sparkles,
   Trash2,
   UserRound,
   X,
 } from "lucide-react";
 
 import QuickExit from "../components/QuickExit";
+import { openRagAdvisorWidget } from "../utils/ragWidgetEvent";
+import ReportChatModal, {
+  type ReportTargetMessage,
+} from "../components/chat/ReportChatModal";
+import ShareSavedInfoModal from "../components/chat/ShareSavedInfoModal";
+import {
+  getSavedInformation,
+  getSuggestedInformation,
+  saveMessageInformation,
+  type SavedInformationItem,
+  type SuggestedInformationItem,
+} from "../api/savedInfoApi";
 import socket from "../services/socket";
 import {
   formatAudioDuration,
@@ -105,6 +122,22 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
   const [deleteConvoTargetId, setDeleteConvoTargetId] = useState<string | null>(
     null,
   );
+  const [reportModalOpen, setReportModalOpen] = useState(false);
+  const [reportTargetMessage, setReportTargetMessage] =
+    useState<ReportTargetMessage | null>(null);
+  const [savedItems, setSavedItems] = useState<SavedInformationItem[]>([]);
+  const [suggestions, setSuggestions] = useState<SuggestedInformationItem[]>(
+    [],
+  );
+  const [dismissedSuggestions, setDismissedSuggestions] = useState<Set<string>>(
+    new Set(),
+  );
+  const [sharePromptDismissed, setSharePromptDismissed] = useState<
+    Record<string, boolean>
+  >({});
+  const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [savingMsgId, setSavingMsgId] = useState<string | null>(null);
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
   const [deletingAction, setDeletingAction] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [availabilitySummary, setAvailabilitySummary] = useState<
@@ -351,7 +384,9 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
     const joinRooms = () => {
       socket.emit("join_session", sessionId);
       if (conversation?.conversation_id) {
-        socket.emit("join_conversation", conversation.conversation_id);
+        socket.emit("advisor_user_join", {
+          conversation_id: conversation.conversation_id,
+        });
       }
     };
 
@@ -570,6 +605,80 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
       );
     } finally {
       setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!sessionId) return;
+    let cancelled = false;
+    async function loadSavedAndSuggestions() {
+      try {
+        const [saved, suggested] = await Promise.all([
+          getSavedInformation(),
+          getSuggestedInformation({
+            target_advisor_type: conversation?.advisor_type,
+          }),
+        ]);
+        if (cancelled) return;
+        setSavedItems(saved);
+        setSuggestions(suggested.filter((s) => !s.already_saved));
+      } catch {
+        // Non-blocking: ignore if session is not ready yet
+      }
+    }
+    void loadSavedAndSuggestions();
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    sessionId,
+    conversation?.conversation_id,
+    conversation?.advisor_type,
+    conversation?.messages.length,
+  ]);
+
+  const savedMessageIds = new Set(
+    savedItems
+      .map((item) => item.original_message_id)
+      .filter((id): id is string => Boolean(id)),
+  );
+
+  const handleSaveMessage = async (msg: Message) => {
+    if (!conversation || !msg.message_id || msg.type === "audio" || msg.deleted) {
+      return;
+    }
+    try {
+      setSavingMsgId(msg.message_id);
+      setActionError(null);
+      const saved = await saveMessageInformation({
+        source_conversation_id: conversation.conversation_id,
+        original_message_id: msg.message_id,
+        saved_content: msg.text,
+      });
+      setSavedItems((prev) => {
+        const idx = prev.findIndex(
+          (item) => item.saved_info_id === saved.saved_info_id,
+        );
+        if (idx >= 0) {
+          const next = [...prev];
+          next[idx] = saved;
+          return next;
+        }
+        return [saved, ...prev];
+      });
+      setSuggestions((prev) =>
+        prev.filter((s) => s.message_id !== msg.message_id),
+      );
+      setSaveNotice("Message saved to your private Saved Information list.");
+      window.setTimeout(() => setSaveNotice(null), 3500);
+    } catch (error) {
+      setActionError(
+        error instanceof Error
+          ? error.message
+          : "Unable to save message right now.",
+      );
+    } finally {
+      setSavingMsgId(null);
     }
   };
 
@@ -1122,7 +1231,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
         <div className="shrink-0 space-y-2.5 border-t border-[#DCE8DD] p-4">
           <button
             type="button"
-            onClick={() => navigate("/user/support")}
+            onClick={() => openRagAdvisorWidget()}
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#2F8F4E]/30 bg-[#E7F1E3] px-3 py-2.5 text-xs font-semibold text-[#176B3A] transition hover:bg-[#d8ead3]"
           >
             <Bot size={15} />
@@ -1185,7 +1294,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
 
           <button
             type="button"
-            onClick={() => navigate("/user/support")}
+            onClick={() => openRagAdvisorWidget()}
             className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] px-3 py-1.5 text-xs font-semibold text-[#176B3A] transition hover:bg-[#E7F1E3]"
           >
             <Bot size={14} />
@@ -1193,52 +1302,112 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
           </button>
 
           {conversation && (
-            <div className="relative">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => setClearMenuOpen((prev) => !prev)}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#173B28] transition hover:bg-[#F3F7F1]"
-                aria-label={t("conversation.moreOptions")}
+                onClick={() => setShareModalOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8DDC2] bg-[#E7F1E3] px-2.5 py-1.5 text-xs font-semibold text-[#176B3A] transition hover:bg-[#d8e8d3]"
+                aria-label="Share saved information"
+                title="Share saved information from another advisor"
               >
-                <MoreVertical size={18} />
+                <Share2 size={14} />
+                <span className="hidden md:inline">Share Saved Info</span>
               </button>
 
-              {clearMenuOpen && (
-                <>
-                  <div
-                    className="fixed inset-0 z-30"
-                    onClick={() => setClearMenuOpen(false)}
-                  />
-                  <div className="absolute right-0 top-11 z-40 w-48 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setClearMenuOpen(false);
-                        setClearModalOpen(true);
-                      }}
-                      className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-xs font-medium text-[#173B28] transition hover:bg-[#F3F7F1]"
-                    >
-                      <Trash2 size={14} className="text-[#6B7C70]" />
-                      <span>{t("voice.clearChat")}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setClearMenuOpen(false);
-                        setDeleteConvoTargetId(conversation.conversation_id);
-                      }}
-                      className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3.5 py-2.5 text-left text-xs font-medium text-red-600 transition hover:bg-red-50"
-                    >
-                      <Trash2 size={14} />
-                      <span>
-                        {t("advisorMessages.deleteConversation", {
-                          defaultValue: "Delete conversation",
-                        })}
-                      </span>
-                    </button>
-                  </div>
-                </>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setReportTargetMessage(null);
+                  setReportModalOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100"
+                aria-label="Report advisor"
+              >
+                <Flag size={14} />
+                <span className="hidden sm:inline">Report</span>
+              </button>
+
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setClearMenuOpen((prev) => !prev)}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#173B28] transition hover:bg-[#F3F7F1]"
+                  aria-label={t("conversation.moreOptions")}
+                >
+                  <MoreVertical size={18} />
+                </button>
+
+                {clearMenuOpen && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-30"
+                      onClick={() => setClearMenuOpen(false)}
+                    />
+                    <div className="absolute right-0 top-11 z-40 w-52 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setClearMenuOpen(false);
+                          setShareModalOpen(true);
+                        }}
+                        className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-xs font-medium text-[#176B3A] transition hover:bg-[#F3F7F1]"
+                      >
+                        <Share2 size={14} />
+                        <span>Share saved information</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setClearMenuOpen(false);
+                          navigate("/user/saved-info");
+                        }}
+                        className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3.5 py-2.5 text-left text-xs font-medium text-[#173B28] transition hover:bg-[#F3F7F1]"
+                      >
+                        <Bookmark size={14} className="text-[#176B3A]" />
+                        <span>Manage saved information</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setClearMenuOpen(false);
+                          setReportTargetMessage(null);
+                          setReportModalOpen(true);
+                        }}
+                        className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3.5 py-2.5 text-left text-xs font-medium text-red-600 transition hover:bg-red-50"
+                      >
+                        <Flag size={14} />
+                        <span>Report advisor</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setClearMenuOpen(false);
+                          setClearModalOpen(true);
+                        }}
+                        className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3.5 py-2.5 text-left text-xs font-medium text-[#173B28] transition hover:bg-[#F3F7F1]"
+                      >
+                        <Trash2 size={14} className="text-[#6B7C70]" />
+                        <span>{t("voice.clearChat")}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setClearMenuOpen(false);
+                          setDeleteConvoTargetId(conversation.conversation_id);
+                        }}
+                        className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3.5 py-2.5 text-left text-xs font-medium text-red-600 transition hover:bg-red-50"
+                      >
+                        <Trash2 size={14} />
+                        <span>
+                          {t("advisorMessages.deleteConversation", {
+                            defaultValue: "Delete conversation",
+                          })}
+                        </span>
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
           )}
 
@@ -1359,6 +1528,150 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                     </div>
                   )}
                 </div>
+
+                {saveNotice && (
+                  <div className="mb-3 flex items-center justify-between rounded-xl border border-[#C8DDC2] bg-[#E7F1E3] px-3.5 py-2 text-xs font-medium text-[#176B3A]">
+                    <span>{saveNotice}</span>
+                    <button
+                      type="button"
+                      onClick={() => navigate("/user/saved-info")}
+                      className="underline font-semibold"
+                    >
+                      View Saved Info
+                    </button>
+                  </div>
+                )}
+
+                {/* Consent-based Share Saved Information prompt when opening another advisor */}
+                {!sharePromptDismissed[conversation.conversation_id] &&
+                  (!conversation.shared_advisor_contexts ||
+                    conversation.shared_advisor_contexts.length === 0) &&
+                  (savedItems.some(
+                    (item) =>
+                      item.source_conversation_id !==
+                      conversation.conversation_id,
+                  ) ||
+                    suggestions.some(
+                      (s) =>
+                        s.source_conversation_id !==
+                        conversation.conversation_id,
+                    )) && (
+                    <div className="mb-4 rounded-2xl border border-[#C8DDC2] bg-white p-4 shadow-sm">
+                      <div className="flex items-start gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+                          <Share2 size={17} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-semibold text-[#173B28]">
+                            Share saved information from another advisor?
+                          </p>
+                          <p className="mt-1 text-xs leading-5 text-[#55705D]">
+                            You can select specific details you saved earlier
+                            without sharing your full previous conversation, or
+                            continue privately without sharing anything.
+                          </p>
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setShareModalOpen(true)}
+                              className="inline-flex items-center gap-1.5 rounded-xl bg-[#176B3A] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#12552E]"
+                            >
+                              <Share2 size={13} />
+                              <span>Share saved information</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setSharePromptDismissed((prev) => ({
+                                  ...prev,
+                                  [conversation.conversation_id]: true,
+                                }))
+                              }
+                              className="rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] px-3.5 py-2 text-xs font-medium text-[#173B28] transition hover:bg-[#F3F7F1]"
+                            >
+                              Continue without sharing
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                {/* Non-diagnostic Smart Suggestions for the active conversation */}
+                {(() => {
+                  const convoSuggestions = suggestions.filter(
+                    (s) =>
+                      s.source_conversation_id ===
+                        conversation.conversation_id &&
+                      !dismissedSuggestions.has(s.message_id),
+                  );
+                  if (convoSuggestions.length === 0) return null;
+                  const topSuggestion = convoSuggestions[0];
+                  return (
+                    <div className="mb-4 rounded-2xl border border-[#DCE8DD] bg-white p-3.5 text-xs">
+                      <div className="flex items-start gap-2.5">
+                        <Sparkles
+                          size={15}
+                          className="mt-0.5 shrink-0 text-[#176B3A]"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="font-semibold text-[#173B28]">
+                            Suggested detail to save for future support (optional)
+                          </p>
+                          <p className="mt-1 line-clamp-2 text-[#43614E]">
+                            “{topSuggestion.suggested_text}”
+                          </p>
+                          <p className="mt-1 text-[11px] text-[#6B7C70]">
+                            {topSuggestion.reason}
+                          </p>
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                void saveMessageInformation({
+                                  source_conversation_id:
+                                    topSuggestion.source_conversation_id,
+                                  original_message_id:
+                                    topSuggestion.message_id,
+                                  saved_content: topSuggestion.suggested_text,
+                                  suggestion_tags:
+                                    topSuggestion.suggestion_tags,
+                                }).then((saved) => {
+                                  setSavedItems((prev) => [saved, ...prev]);
+                                  setSuggestions((prev) =>
+                                    prev.filter(
+                                      (s) =>
+                                        s.message_id !==
+                                        topSuggestion.message_id,
+                                    ),
+                                  );
+                                  setSaveNotice(
+                                    "Suggested detail saved. Nothing is shared until you confirm.",
+                                  );
+                                })
+                              }
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#E7F1E3] px-2.5 py-1 font-semibold text-[#176B3A] hover:bg-[#d8e8d3]"
+                            >
+                              <Bookmark size={12} />
+                              <span>Save detail</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setDismissedSuggestions((prev) =>
+                                  new Set(prev).add(topSuggestion.message_id),
+                                )
+                              }
+                              className="rounded-lg px-2.5 py-1 text-[#6B7C70] hover:bg-[#F3F7F1]"
+                            >
+                              Dismiss
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* No messages */}
                 {conversation.messages.length === 0 ? (
@@ -1653,8 +1966,8 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                     flex
                                     items-center
                                     gap-1
-                                    opacity-100
-                                    sm:opacity-0
+                                    opacity-85
+                                    sm:opacity-75
                                     sm:group-hover:opacity-100
                                     transition
                                     ${isUser ? "justify-end" : "justify-start"}
@@ -1731,6 +2044,76 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                     {t("conversation.delete")}
                                   </button>
                                 )}
+
+                                {/* Save message for potential future advisor sharing */}
+                                {!isAudio &&
+                                  item.message_id &&
+                                  !item.text.startsWith(
+                                    "Shared Information from Previous Advisor",
+                                  ) && (
+                                    <button
+                                      type="button"
+                                      disabled={
+                                        savingMsgId === item.message_id
+                                      }
+                                      onClick={() =>
+                                        void handleSaveMessage(item)
+                                      }
+                                      className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium transition ${
+                                        savedMessageIds.has(item.message_id)
+                                          ? "bg-[#E7F1E3] text-[#176B3A]"
+                                          : "text-[#176B3A] hover:bg-[#E7F1E3]"
+                                      }`}
+                                      title="Save this message to your private Saved Information list"
+                                    >
+                                      {savedMessageIds.has(item.message_id) ? (
+                                        <>
+                                          <BookmarkCheck size={11} />
+                                          <span>Saved</span>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <Bookmark size={11} />
+                                          <span>
+                                            {savingMsgId === item.message_id
+                                              ? "Saving..."
+                                              : "Save"}
+                                          </span>
+                                        </>
+                                      )}
+                                    </button>
+                                  )}
+
+                                {/* Report advisor message */}
+                                {!isUser && item.message_id && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setReportTargetMessage({
+                                        message_id: item.message_id!,
+                                        sender: "advisor",
+                                        text: item.text,
+                                        type: item.type,
+                                      });
+                                      setReportModalOpen(true);
+                                    }}
+                                    className="
+                                        inline-flex
+                                        items-center
+                                        gap-1
+                                        px-2
+                                        py-1
+                                        rounded-md
+                                        text-[10px]
+                                        font-medium
+                                        text-red-600
+                                        hover:bg-red-50
+                                      "
+                                  >
+                                    <Flag size={11} />
+                                    Report
+                                  </button>
+                                )}
                               </div>
                             )}
                           </div>
@@ -1799,6 +2182,15 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
 
             <footer className="shrink-0 bg-white border-t border-[#DCE8DD] px-2.5 sm:px-4 md:px-6 py-2.5 sm:py-3">
               <div className="w-full max-w-4xl mx-auto">
+                {conversation.blocked_by_advisor && (
+                  <div
+                    role="alert"
+                    className="mb-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-xs font-medium text-red-700"
+                  >
+                    This conversation has been restricted by the advisor and is
+                    under administrator review.
+                  </div>
+                )}
                 {actionError && (
                   <div
                     role="alert"
@@ -2103,6 +2495,43 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
             </div>
           </div>
         </div>
+      )}
+      {conversation && (
+        <ReportChatModal
+          open={reportModalOpen}
+          onClose={() => {
+            setReportModalOpen(false);
+            setReportTargetMessage(null);
+          }}
+          conversationId={conversation.conversation_id}
+          reporterRole="user"
+          reportedLabel={`${advisorLabels[selectedAdvisor]} (${conversation.advisor_id})`}
+          targetMessage={reportTargetMessage}
+        />
+      )}
+      {conversation && (
+        <ShareSavedInfoModal
+          open={shareModalOpen}
+          onClose={() => setShareModalOpen(false)}
+          recipientConversation={conversation}
+          onShared={(updatedConversation) => {
+            setConversation(updatedConversation);
+            setConversations((prev) =>
+              prev.map((c) =>
+                c.conversation_id === updatedConversation.conversation_id
+                  ? updatedConversation
+                  : c,
+              ),
+            );
+            setSharePromptDismissed((prev) => ({
+              ...prev,
+              [updatedConversation.conversation_id]: true,
+            }));
+            setSaveNotice(
+              "Selected information shared with your advisor.",
+            );
+          }}
+        />
       )}
     </div>
   );

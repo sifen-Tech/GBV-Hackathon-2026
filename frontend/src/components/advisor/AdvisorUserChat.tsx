@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, MessageCircle, Send, User } from "lucide-react";
+import { ArrowLeft, Ban, Flag, MessageCircle, Send, User } from "lucide-react";
 import axios from "axios";
 import socket, { connectSocket } from "../../services/socket";
+import ReportChatModal from "../chat/ReportChatModal";
 
 type AdvisorType = "legal" | "medical" | "psychological";
 
@@ -51,6 +52,8 @@ export default function AdvisorUserChat({
   const [sending, setSending] = useState(false);
 
   const [error, setError] = useState("");
+  const [reportOpen, setReportOpen] = useState(false);
+  const [defaultBlock, setDefaultBlock] = useState(false);
 
   const conversationIdRef = useRef(conversationId);
 
@@ -278,7 +281,7 @@ export default function AdvisorUserChat({
           <User className="h-5 w-5 text-[#3e1919]" />
         </div>
 
-        <div>
+        <div className="min-w-0 flex-1">
           <h2 className="font-semibold text-[#3e1919]">
             {t("conversation.user")}
           </h2>
@@ -294,6 +297,33 @@ export default function AdvisorUserChat({
               defaultValue: conversation.advisor_type,
             })}
           </p>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              setDefaultBlock(false);
+              setReportOpen(true);
+            }}
+            className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
+            aria-label="Report user"
+          >
+            <Flag className="h-3.5 w-3.5" />
+            <span>Report</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setDefaultBlock(true);
+              setReportOpen(true);
+            }}
+            className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+            aria-label="Block and report user"
+          >
+            <Ban className="h-3.5 w-3.5" />
+            <span>Block</span>
+          </button>
         </div>
       </div>
 
@@ -338,11 +368,24 @@ export default function AdvisorUserChat({
             >
               <div
                 className={`max-w-[75%] rounded-2xl px-4 py-2 ${
-                  isAdvisor
-                    ? "rounded-br-md bg-[#3e1919] text-[#f7f5f6]"
-                    : "rounded-bl-md bg-[#f0e2d6] text-[#3e1919]"
+                  !isDeleted &&
+                  message.text.startsWith(
+                    "Shared Information from Previous Advisor",
+                  )
+                    ? "border border-[#C8DDC2] bg-[#E7F1E3] text-[#173B28]"
+                    : isAdvisor
+                      ? "rounded-br-md bg-[#3e1919] text-[#f7f5f6]"
+                      : "rounded-bl-md bg-[#f0e2d6] text-[#3e1919]"
                 }`}
               >
+                {!isDeleted &&
+                  message.text.startsWith(
+                    "Shared Information from Previous Advisor",
+                  ) && (
+                    <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#176B3A]">
+                      Shared Information from Previous Advisor
+                    </p>
+                  )}
                 <p
                   className={`whitespace-pre-wrap break-words text-sm ${
                     isDeleted
@@ -352,7 +395,14 @@ export default function AdvisorUserChat({
                 >
                   {isDeleted
                     ? t("conversation.messageDeleted")
-                    : message.text}
+                    : message.text.startsWith(
+                          "Shared Information from Previous Advisor\n",
+                        )
+                      ? message.text.replace(
+                          "Shared Information from Previous Advisor\n",
+                          "",
+                        )
+                      : message.text}
                 </p>
 
                 <div
@@ -448,6 +498,15 @@ export default function AdvisorUserChat({
           {t("conversation.status.closed")}
         </div>
       )}
+
+      <ReportChatModal
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        conversationId={conversation.conversation_id}
+        reporterRole="advisor"
+        reportedLabel={conversation.session_id}
+        defaultBlockUser={defaultBlock}
+      />
     </div>
   );
 }

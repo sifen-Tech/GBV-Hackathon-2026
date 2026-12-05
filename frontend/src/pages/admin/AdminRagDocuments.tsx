@@ -622,6 +622,7 @@ export default function AdminRagDocuments() {
                         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#718575]">
                           <span>File: {doc.originalFileName}</span>
                           <span>Chunks: {doc.chunkCount}</span>
+                          <span>Chars: {doc.extractedCharCount ?? 0}</span>
                           <span>
                             Embedder: {doc.embeddingModel || "pending"}
                           </span>
@@ -766,13 +767,35 @@ export default function AdminRagDocuments() {
                       key={chunk._id}
                       className="rounded-xl border border-[#DCE9D8] bg-white p-4"
                     >
-                      <div className="mb-2 flex items-center justify-between text-xs text-[#718575]">
-                        <span className="font-semibold text-[#176B3A]">
-                          Chunk #{chunk.chunkIndex + 1}
-                        </span>
+                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#718575]">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-semibold text-[#176B3A]">
+                            Chunk #{chunk.chunkIndex + 1}
+                          </span>
+                          {chunk.sectionTitle && (
+                            <span className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-[10px] font-semibold text-[#176B3A]">
+                              {chunk.sectionTitle}
+                            </span>
+                          )}
+                          <span className="rounded-full border border-[#DCE9D8] bg-[#FAFBF7] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#5C7764]">
+                            {chunk.category}
+                          </span>
+                          {chunk.metadata?.pageNumber && (
+                            <span className="rounded-full border border-[#DCE9D8] bg-white px-2 py-0.5 text-[10px] font-semibold text-[#5C7764]">
+                              Page {chunk.metadata.pageNumber}
+                              {chunk.metadata?.pageEnd &&
+                              chunk.metadata.pageEnd !== chunk.metadata.pageNumber
+                                ? `–${chunk.metadata.pageEnd}`
+                                : ""}
+                            </span>
+                          )}
+                        </div>
                         <span>
                           {chunk.charCount} chars · ~{chunk.tokenEstimate} tokens ·{" "}
                           {chunk.embeddingModel}
+                          {chunk.embeddingDimensions
+                            ? ` (${chunk.embeddingDimensions}d)`
+                            : ""}
                         </span>
                       </div>
                       <p className="whitespace-pre-wrap text-sm leading-6 text-[#173B28]">

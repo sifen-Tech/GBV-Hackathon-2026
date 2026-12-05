@@ -63,6 +63,8 @@ export interface Conversation {
   urgent?: boolean;
   hidden_for_user?: boolean;
   hidden_for_advisor?: boolean;
+  blocked_by_advisor?: boolean;
+  blocked_reason?: string;
   created_at?: string;
   messages: Message[];
   recommendation: Recommendation | null;

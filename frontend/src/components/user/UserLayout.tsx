@@ -6,6 +6,7 @@ import QuickExit from "../QuickExit";
 import { getUserConversations } from "../../api/conversationApi";
 import { fetchSurvivorNotifications } from "../../api/reportApi";
 import UserSidebar from "./UserSidebar";
+import FloatingRagAdvisor from "../rag/FloatingRagAdvisor";
 import { getSafelinkId } from "../../services/session";
 import { logoutSession } from "../../api/sessionApi";
 import { logoutUnified } from "../../api/authApi";
@@ -174,6 +175,7 @@ export default function UserLayout() {
         </header>
         <Outlet />
       </div>
+      <FloatingRagAdvisor />
     </div>
   );
 }

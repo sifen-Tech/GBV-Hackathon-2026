@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   BookOpen,
-  Bot,
+  Bookmark,
   FileCheck2,
   LayoutDashboard,
   MessageCircle,
@@ -15,9 +15,9 @@ import QuickExit from "../QuickExit";
 
 const navItems = [
   { label: "common.dashboard", path: "/user/dashboard", icon: LayoutDashboard },
-  { label: "common.aiSupport", path: "/user/support", icon: Bot },
   { label: "common.profile", path: "/user/profile", icon: User },
   { label: "common.advisorChat", path: "/user/dashboard/chat", icon: MessageCircle },
+  { label: "common.savedInformation", path: "/user/saved-info", icon: Bookmark },
   { label: "report.nav.reportGbv", path: "/user/report", icon: ShieldAlert },
   { label: "report.myReports.title", path: "/user/reports", icon: FileCheck2 },
   { label: "common.awareness", path: "/awareness", icon: BookOpen },
