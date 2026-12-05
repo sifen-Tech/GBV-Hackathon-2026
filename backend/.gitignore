@@ -1,21 +1,20 @@
-# Dependencies
 node_modules/
-
-# Environment variables
+dist/
 .env
-.env.*
+storage/kora-videos/
+uploads/
+
+# Environment files and secrets
+.env*
 !.env.example
 
-# Build files
+# Dependencies and generated files
+node_modules/
 dist/
-build/
-
-# Logs
-*.log
-
-# IDE
-.vscode/
-.idea/
-
-# Coverage
 coverage/
+.venv/
+*.tsbuildinfo
+
+# Local uploads and storage
+storage/
+uploads/
