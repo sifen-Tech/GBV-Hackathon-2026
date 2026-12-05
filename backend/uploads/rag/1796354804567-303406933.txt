@@ -1,0 +1,9 @@
+SafePath RAG Test Document
+
+Medical Support: Survivors of gender-based violence may need medical care. Recommended advisor: Medical Advisor.
+
+Psychological Support: Survivors may experience fear, stress, anxiety, or trauma. Recommended advisor: Psychological Advisor.
+
+Legal Support: Survivors have the right to seek legal assistance. Recommended advisor: Legal Advisor.
+
+Multiple Support Needs: A survivor may need medical, psychological, and legal assistance. Recommended advisors: Medical, Psychological, and Legal Advisors.

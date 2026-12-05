@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+.civic-scope {
+  font-family: "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
+}
+
+.civic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: transform 80ms ease;
+}
+
+.civic-btn-primary {
+  background-color: #2f8f4e;
+  border-color: #176b3a;
+  color: #ffffff;
+  box-shadow: 0 3px 0 #14532d;
+}
+
+.civic-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #14532d;
+}
+
+.civic-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #14532d;
+}
+
+.civic-btn-secondary {
+  background-color: #fafbf7;
+  border-color: #2f8f4e;
+  color: #176b3a;
+  box-shadow: 0 3px 0 #246f3d;
+}
+
+.civic-btn-secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #246f3d;
+}
+
+.civic-btn-secondary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #246f3d;
+}
+
+.civic-btn-danger {
+  background-color: #fff7f3;
+  border-color: #9a4733;
+  color: #844431;
+  box-shadow: 0 3px 0 #6e3121;
+}
+
+.civic-btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #6e3121;
+}
+
+.civic-btn-danger:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #6e3121;
+}
+
+.civic-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .civic-btn {
+    transition: none;
+  }
+  .civic-btn-primary:hover:not(:disabled),
+  .civic-btn-primary:active:not(:disabled),
+  .civic-btn-secondary:hover:not(:disabled),
+  .civic-btn-secondary:active:not(:disabled),
+  .civic-btn-danger:hover:not(:disabled),
+  .civic-btn-danger:active:not(:disabled) {
+    transform: none;
+  }
+}
