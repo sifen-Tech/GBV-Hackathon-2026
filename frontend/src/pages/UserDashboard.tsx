@@ -20,7 +20,12 @@ import {
   type AdvisorType,
   type Conversation,
 } from "../api/conversationApi";
+import {
+  getAvailableAdvisors,
+  type AdvisorTypeSummary,
+} from "../api/advisorApi";
 import { formatAudioDuration } from "../api/voiceAudioApi";
+import { openRagAdvisorWidget } from "../utils/ragWidgetEvent";
 
 /*
   SafeLink Dashboard
@@ -67,6 +72,9 @@ export default function UserDashboard() {
   const [loadingConversation, setLoadingConversation] = useState(true);
 
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [availabilitySummary, setAvailabilitySummary] = useState<
+    Record<AdvisorType, AdvisorTypeSummary> | null
+  >(null);
 
   /* ======================================================================== */
   /* LOAD SAVED SESSION                                                       */
@@ -119,6 +127,10 @@ export default function UserDashboard() {
     };
 
     loadConversations();
+
+    getAvailableAdvisors()
+      .then((res) => setAvailabilitySummary(res.summary))
+      .catch(() => {});
   }, [sessionId]);
 
   /* ======================================================================== */
@@ -138,7 +150,7 @@ export default function UserDashboard() {
   };
 
   const openRagSupport = () => {
-    navigate("/user/support");
+    openRagAdvisorWidget();
   };
 
   /* ======================================================================== */
@@ -382,7 +394,11 @@ export default function UserDashboard() {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => navigate("/user/report/urgent")}
+                    onClick={() =>
+                      navigate("/user/report/urgent", {
+                        state: { from: "/user/dashboard" },
+                      })
+                    }
                     className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800 transition hover:bg-red-100"
                   >
                     <ShieldAlert size={16} />
@@ -457,6 +473,7 @@ export default function UserDashboard() {
                   const conversation = getConversationForAdvisor(advisor.type);
                   const unread = hasUnreadAdvisorMessage(conversation);
                   const AdvisorIcon = advisor.icon;
+                  const typeSummary = availabilitySummary?.[advisor.type];
 
                   return (
                     <button
@@ -474,10 +491,36 @@ export default function UserDashboard() {
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <h3 className="font-semibold text-[#173B28]">
                             {t(advisor.title)}
                           </h3>
+
+                          {typeSummary && (
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                typeSummary.status === "available"
+                                  ? "bg-[#E7F1E3] text-[#176B3A]"
+                                  : typeSummary.status === "active_outside_hours"
+                                    ? "bg-amber-50 text-amber-800"
+                                    : "bg-gray-100 text-gray-600"
+                              }`}
+                            >
+                              {typeSummary.active_count > 0
+                                ? typeSummary.status === "available"
+                                  ? t("dashboard.advisorAvailableNow", {
+                                      count: typeSummary.in_hours_count,
+                                      defaultValue: "{{count}} available now",
+                                    })
+                                  : t("dashboard.advisorActiveCount", {
+                                      count: typeSummary.active_count,
+                                      defaultValue: "{{count}} active (off-hours)",
+                                    })
+                                : t("dashboard.advisorUnavailable", {
+                                    defaultValue: "No active advisor",
+                                  })}
+                            </span>
+                          )}
 
                           {unread && (
                             <span className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-[10px] font-bold text-[#176B3A]">
@@ -488,6 +531,13 @@ export default function UserDashboard() {
 
                         <p className="mt-1 text-sm text-[#7B8F82]">
                           {t(advisor.description)}
+                          {typeSummary?.sample_advisor_name
+                            ? ` • ${typeSummary.sample_advisor_name}${
+                                typeSummary.working_hours
+                                  ? ` (${typeSummary.working_hours.start}–${typeSummary.working_hours.end})`
+                                  : ""
+                              }`
+                            : ""}
                         </p>
                       </div>
 

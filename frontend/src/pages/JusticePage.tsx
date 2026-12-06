@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ExternalLink, Scale, Search, ShieldCheck } from "lucide-react";
 import { API_BASE_URL } from "../features/civic/constants";
 import TranslatedText from "../features/civic/TranslatedText";
+import { getAuthRole } from "../services/auth";
 import "../features/civic/civic.css";
 
 interface JusticeEntryItem {
@@ -71,7 +72,7 @@ export default function JusticePage() {
           className="mb-6 flex flex-wrap items-center justify-between gap-2"
         >
           <Link
-            to="/"
+            to={getAuthRole() === "survivor" ? "/user/dashboard" : "/"}
             className="inline-flex min-h-[44px] items-center rounded-xl border border-[#DCE9D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#176B3A] hover:bg-[#E7F1E3] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
           >
             &larr; SafeLink

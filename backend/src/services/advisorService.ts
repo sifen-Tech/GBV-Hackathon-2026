@@ -81,7 +81,7 @@ function currentHHMM(): string {
 
 // Zero-padded "HH:MM" strings compare correctly as strings.
 // Handles overnight windows (e.g. 22:00 -> 06:00).
-function isWithinWorkingHours(
+export function isWithinWorkingHours(
   start: string,
   end: string,
   now = currentHHMM(),
@@ -120,12 +120,18 @@ export interface AdvisorAvailabilityInfo {
 export async function getAdvisorAvailabilitySummary(): Promise<
   Record<AdvisorType, AdvisorAvailabilityInfo>
 > {
-  const advisors = await Advisor.find({
+  const rawAdvisors = await Advisor.find({
     type: { $in: SUPPORTED_TYPES },
     active: true,
   })
-    .select("advisor_id name type working_hours active")
+    .select("advisor_id name type working_hours active createdAt")
     .lean();
+
+  const advisors = [...rawAdvisors].sort(
+    (a, b) =>
+      new Date((b as { createdAt?: string | Date }).createdAt || 0).getTime() -
+      new Date((a as { createdAt?: string | Date }).createdAt || 0).getTime(),
+  );
 
   const now = currentHHMM();
   const result = {} as Record<AdvisorType, AdvisorAvailabilityInfo>;

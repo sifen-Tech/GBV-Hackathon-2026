@@ -1,7 +1,8 @@
 import axios from "axios";
+import { API_ROOT } from "./apiConfig";
 import { getAuthToken } from "../services/auth";
 
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = API_ROOT;
 
 export type VoiceConversationKind =
   | "conversation"

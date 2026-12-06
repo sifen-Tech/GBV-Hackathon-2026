@@ -185,7 +185,7 @@ export default function AdminAdvisorChat() {
         if (axios.isAxiosError(err)) {
           if (err.response?.status === 401) {
             localStorage.removeItem("adminToken");
-            navigate("/admin/login");
+            navigate("/login", { replace: true });
             return;
           }
 

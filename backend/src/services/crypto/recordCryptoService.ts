@@ -13,7 +13,11 @@ import type {
   ConfidentialGender,
   ISafeContactPreferences,
 } from "../../models/ConfidentialProfile";
-import type { IRecommendation, IRagHandoffContext } from "../../models/Conversation";
+import type {
+  IRecommendation,
+  IRagHandoffContext,
+  ISharedAdvisorContext,
+} from "../../models/Conversation";
 
 export function encryptConversationMessageText(
   text: string,
@@ -110,6 +114,27 @@ export function decryptRagHandoff(
     consent_scope: handoff.consent_scope,
     shared_summary: decrypted,
   };
+}
+
+export function decryptSharedAdvisorContexts(
+  contexts: ISharedAdvisorContext[] | null | undefined,
+  conversationId: string,
+): ISharedAdvisorContext[] {
+  if (!Array.isArray(contexts) || contexts.length === 0) return [];
+  return contexts.map((ctx) => ({
+    share_id: ctx.share_id,
+    source_advisor_types: Array.isArray(ctx.source_advisor_types)
+      ? ctx.source_advisor_types
+      : [],
+    selected_information_ids: Array.isArray(ctx.selected_information_ids)
+      ? ctx.selected_information_ids
+      : [],
+    shared_content: ctx.shared_content
+      ? decryptConversationMessageText(ctx.shared_content, conversationId)
+      : "",
+    user_consent: Boolean(ctx.user_consent),
+    shared_at: ctx.shared_at,
+  }));
 }
 
 export function encryptRagMessageForStorage(

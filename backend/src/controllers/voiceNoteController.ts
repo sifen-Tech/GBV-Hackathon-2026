@@ -251,6 +251,15 @@ export async function uploadConversationVoiceNote(
       return;
     }
 
+    if (conversation.blocked_by_advisor) {
+      res.status(403).json({
+        success: false,
+        message:
+          "This conversation has been restricted by the advisor and reported for administrator review.",
+      });
+      return;
+    }
+
     if (
       req.body?.sender &&
       req.body.sender !== actor.role
@@ -351,7 +360,7 @@ export async function uploadConversationVoiceNote(
 
     const io = getIO();
     if (io) {
-      io.to(id).emit("new_message", {
+      io.to(id).to(`user-advisor:${id}`).emit("new_message", {
         conversation_id: id,
         message: safeMessage,
       });
@@ -679,7 +688,7 @@ export async function uploadAdminAdvisorVoiceNote(
 
     const io = getIO();
     if (io) {
-      io.to(conversationId).emit("new_message", {
+      io.to(conversationId).to(`admin-advisor:${conversationId}`).emit("new_message", {
         conversation_id: conversationId,
         message: safeMessage,
       });

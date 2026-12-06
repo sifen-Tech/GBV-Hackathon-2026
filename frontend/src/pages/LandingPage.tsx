@@ -130,6 +130,9 @@ function LandingPage({
 
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activePolicyModal, setActivePolicyModal] = useState<
+    "privacy" | "terms" | "safety" | "accessibility" | null
+  >(null);
 
   const handleLogin = () => navigate("/login");
 
@@ -191,7 +194,9 @@ function LandingPage({
 
                 <button
                   type="button"
-                  onClick={() => navigate("/report/urgent")}
+                  onClick={() =>
+                    navigate("/report/urgent", { state: { from: "/support" } })
+                  }
                   className="rounded-full border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-800 transition hover:bg-red-100"
                 >
                   {t("report.dashboard.urgentButton")}
@@ -250,7 +255,9 @@ function LandingPage({
 
                   <button
                     type="button"
-                    onClick={() => navigate("/report/urgent")}
+                    onClick={() =>
+                      navigate("/report/urgent", { state: { from: "/support" } })
+                    }
                     className="mt-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800"
                   >
                     {t("report.dashboard.urgentButton")}
@@ -779,6 +786,7 @@ function LandingPage({
 
           <button
             type="button"
+            onClick={() => setActivePolicyModal("privacy")}
             className="text-left text-sm text-white/60 transition hover:text-[#2F8F4E]"
           >
             {t("landing.privacyPolicy")}
@@ -786,6 +794,7 @@ function LandingPage({
 
           <button
             type="button"
+            onClick={() => setActivePolicyModal("terms")}
             className="text-left text-sm text-white/60 transition hover:text-[#2F8F4E]"
           >
             {t("landing.terms")}
@@ -793,6 +802,7 @@ function LandingPage({
 
           <button
             type="button"
+            onClick={() => setActivePolicyModal("safety")}
             className="text-left text-sm text-white/60 transition hover:text-[#2F8F4E]"
           >
             {t("landing.safetySecurity")}
@@ -800,6 +810,7 @@ function LandingPage({
 
           <button
             type="button"
+            onClick={() => setActivePolicyModal("accessibility")}
             className="text-left text-sm text-white/60 transition hover:text-[#2F8F4E]"
           >
             {t("landing.accessibility")}
@@ -809,6 +820,73 @@ function LandingPage({
 
       </div>
     </div>
+
+    {/* =================================================
+        POLICY / SAFETY MODAL
+    ================================================== */}
+
+    {activePolicyModal && (
+      <div
+        role="dialog"
+        aria-modal="true"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/55 p-4 backdrop-blur-xs"
+        onClick={() => setActivePolicyModal(null)}
+      >
+        <div
+          className="w-full max-w-lg rounded-3xl border border-[#DCE8D9] bg-white p-6 text-[#173B28] shadow-2xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-center justify-between border-b border-[#E7F1E3] pb-3">
+            <h3 className="text-lg font-bold text-[#176B3A]">
+              {activePolicyModal === "privacy"
+                ? t("landing.privacyPolicy")
+                : activePolicyModal === "terms"
+                  ? t("landing.terms")
+                  : activePolicyModal === "safety"
+                    ? t("landing.safetySecurity")
+                    : t("landing.accessibility")}
+            </h3>
+            <button
+              type="button"
+              onClick={() => setActivePolicyModal(null)}
+              className="rounded-lg px-2.5 py-1 text-sm font-semibold text-[#176B3A] hover:bg-[#E7F1E3]"
+            >
+              ✕
+            </button>
+          </div>
+          <p className="mt-4 text-sm leading-7 text-[#173B28]/80">
+            {activePolicyModal === "privacy"
+              ? t("landing.privacyModalBody", {
+                  defaultValue:
+                    "SafeLink supports anonymous participation without collecting personal names or contact details. Confidential accounts encrypt sensitive contact records and allow external contact only with explicit permission.",
+                })
+              : activePolicyModal === "terms"
+                ? t("landing.termsModalBody", {
+                    defaultValue:
+                      "SafeLink provides survivor-centered information, AI-assisted guidance from verified resources, and referral pathways. It does not replace emergency services during active danger.",
+                  })
+                : activePolicyModal === "safety"
+                  ? t("landing.safetyModalBody", {
+                      defaultValue:
+                        "Use Quick Exit at any time to leave immediately. You may also mute notifications or mark external contact unsafe inside your profile settings.",
+                    })
+                  : t("landing.accessibilityModalBody", {
+                      defaultValue:
+                        "SafeLink supports English, Amharic, Afaan Oromo, and Tigrigna, high-contrast readable typography, keyboard navigation, and optional voice notes.",
+                    })}
+          </p>
+          <div className="mt-6 flex justify-end">
+            <button
+              type="button"
+              onClick={() => setActivePolicyModal(null)}
+              className="rounded-xl bg-[#2F8F4E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176B3A]"
+            >
+              {t("common.close", { defaultValue: "Close" })}
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
 
     {/* =================================================
         DIVIDER

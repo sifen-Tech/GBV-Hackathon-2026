@@ -6,6 +6,7 @@ import {
   decryptConversationMessageText,
   decryptRagHandoff,
   decryptRecommendation,
+  decryptSharedAdvisorContexts,
 } from "./crypto/recordCryptoService";
 
 export const ALLOWED_AUDIO_MIME_TYPES = [
@@ -264,6 +265,12 @@ export function sanitizeConversationForClient(
 
   if (convo.rag_handoff) {
     convo.rag_handoff = decryptRagHandoff(convo.rag_handoff, convoId);
+  }
+  if (Array.isArray(convo.shared_advisor_contexts)) {
+    convo.shared_advisor_contexts = decryptSharedAdvisorContexts(
+      convo.shared_advisor_contexts,
+      convoId,
+    );
   }
   if (convo.recommendation) {
     convo.recommendation = decryptRecommendation(convo.recommendation, convoId);

@@ -5,9 +5,10 @@ import {
   getAuthToken,
   type AccountRole,
 } from "../services/auth";
+import { API_ROOT } from "./apiConfig";
 import { disconnectSocket } from "../services/socket";
 
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = API_ROOT;
 
 const authAxios = axios.create({
   baseURL: API_BASE,

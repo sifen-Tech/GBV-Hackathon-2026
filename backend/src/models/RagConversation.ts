@@ -7,6 +7,7 @@ export interface IRagCitation {
   documentId: string;
   title: string;
   sectionTitle?: string;
+  pageNumber?: number | null;
   category: RagCategory;
   language: RagLanguage;
   chunkIndex: number;
@@ -64,6 +65,7 @@ const ragCitationSchema = new Schema<IRagCitation>(
     documentId: { type: String, required: true },
     title: { type: String, required: true },
     sectionTitle: { type: String, trim: true, default: "" },
+    pageNumber: { type: Number, default: null },
     category: {
       type: String,
       enum: ["legal", "psychological", "medical", "safety", "general_support"],

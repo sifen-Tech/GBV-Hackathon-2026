@@ -1005,12 +1005,16 @@
       "logOut": "Log out",
       "dashboard": "Dashboard",
       "awareness": "Awareness posts",
+      "koraVideos": "Kora videos",
       "createAdvisor": "Create advisor",
       "advisors": "Advisors",
       "messages": "Messages",
       "civicReports": "ሲቪካዊ ጸብጻባት",
       "justiceEntries": "መዝገባት ፍትሒ",
-      "ragDocuments": "መሰረት ፍልጠት RAG"
+      "createReviewer": "Create reviewer",
+      "reviewers": "Reviewers",
+      "ragDocuments": "መሰረት ፍልጠት RAG",
+      "emergencyContacts": "ህጹጽ ሓገዝ"
     },
     "placeholders": {
       "users": "Users page coming soon",

@@ -1,7 +1,17 @@
 import type { Request, Response } from "express";
 import { randomUUID } from "crypto";
-import type { AuthenticatedRequest } from "../middleware/authMiddleware";
+import {
+  extractAuthToken,
+  verifyAndLoadActor,
+  type AuthenticatedRequest,
+} from "../middleware/authMiddleware";
+import type { AdminRequest } from "../middleware/adminAuthMiddleware";
 import { DEFAULT_EMERGENCY_CONTACTS } from "../config/emergencyContacts";
+import {
+  EmergencyAssistanceRequest,
+  type EmergencyRequestStatus,
+  type IEmergencyAssistanceRequest,
+} from "../models/EmergencyAssistanceRequest";
 import { EmergencyContact } from "../models/EmergencyContact";
 import {
   Report,
@@ -11,6 +21,7 @@ import {
 } from "../models/Report";
 import { ReportConversation } from "../models/ReportConversation";
 import { ReportDraft } from "../models/ReportDraft";
+import { Session } from "../models/Session";
 import { UserNotification } from "../models/UserNotification";
 import {
   MAX_AUDIO_BYTES,
@@ -224,17 +235,24 @@ async function processUploadedEvidenceFiles(
 // PUBLIC EMERGENCY CONTACTS (accessible without login)
 // ============================================================================
 
+async function ensureDefaultEmergencyContacts(): Promise<void> {
+  await Promise.all(
+    DEFAULT_EMERGENCY_CONTACTS.map((contact) =>
+      EmergencyContact.updateOne(
+        { contact_id: contact.contact_id },
+        { $setOnInsert: { ...contact, active: true } },
+        { upsert: true },
+      ).catch(() => {}),
+    ),
+  );
+}
+
 export async function getEmergencyContacts(
   _req: Request,
   res: Response,
 ): Promise<void> {
   try {
-    const existingCount = await EmergencyContact.countDocuments();
-    if (existingCount === 0) {
-      await EmergencyContact.insertMany(
-        DEFAULT_EMERGENCY_CONTACTS.map((c) => ({ ...c, active: true })),
-      ).catch(() => {});
-    }
+    await ensureDefaultEmergencyContacts();
 
     const contacts = await EmergencyContact.find({ active: true })
       .sort({ sort_order: 1, name: 1 })
@@ -258,12 +276,7 @@ export async function adminGetEmergencyContacts(
   res: Response,
 ): Promise<void> {
   try {
-    const existingCount = await EmergencyContact.countDocuments();
-    if (existingCount === 0) {
-      await EmergencyContact.insertMany(
-        DEFAULT_EMERGENCY_CONTACTS.map((c) => ({ ...c, active: true })),
-      ).catch(() => {});
-    }
+    await ensureDefaultEmergencyContacts();
 
     const contacts = await EmergencyContact.find()
       .sort({ sort_order: 1, name: 1 })
@@ -284,6 +297,7 @@ export async function adminUpdateEmergencyContact(
     const number = sanitizeText(req.body?.number, 60);
     const availability = sanitizeText(req.body?.availability, 60) || "24/7";
     const notes = sanitizeText(req.body?.notes, 300);
+    const labelKey = sanitizeText(req.body?.label_key, 40) || "general";
     const active = req.body?.active !== undefined ? Boolean(req.body.active) : true;
 
     if (!contactId || !name || !number) {
@@ -293,13 +307,191 @@ export async function adminUpdateEmergencyContact(
 
     const updated = await EmergencyContact.findOneAndUpdate(
       { contact_id: contactId },
-      { $set: { name, number, availability, notes, active } },
+      { $set: { name, number, availability, notes, active, label_key: labelKey } },
       { new: true, upsert: true },
     ).lean();
 
     res.status(200).json({ success: true, contact: updated });
   } catch {
     res.status(500).json({ message: "Failed to update emergency contact." });
+  }
+}
+
+export async function submitEmergencyAssistanceRequest(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  try {
+    await ensureDefaultEmergencyContacts();
+
+    const contactId = sanitizeText(req.body?.contact_id, 80);
+    const message = sanitizeText(req.body?.message, 1000);
+    const locationText = sanitizeText(req.body?.location_text, 300);
+    const preferredSafeContact = sanitizeText(req.body?.preferred_safe_contact, 180);
+
+    if (!contactId) {
+      res.status(400).json({ message: "Please select an emergency support sector." });
+      return;
+    }
+
+    if (!message) {
+      res.status(400).json({
+        message: "Please describe the urgent assistance needed so administrators can respond.",
+      });
+      return;
+    }
+
+    const sector =
+      (await EmergencyContact.findOne({ contact_id: contactId, active: true }).lean()) ||
+      DEFAULT_EMERGENCY_CONTACTS.find((c) => c.contact_id === contactId);
+
+    if (!sector) {
+      res.status(404).json({ message: "Selected emergency sector was not found." });
+      return;
+    }
+
+    let safelinkId: string | null = null;
+    let accountType: "anonymous" | "confidential" | null = null;
+
+    const token = extractAuthToken(req);
+    if (token) {
+      const actor = await verifyAndLoadActor(token).catch(() => null);
+      if (actor?.role === "survivor") {
+        safelinkId = actor.id;
+        const sessionDoc = await Session.findOne({ safelink_id: actor.id })
+          .select("account_type")
+          .lean();
+        accountType =
+          sessionDoc?.account_type === "confidential"
+            ? "confidential"
+            : sessionDoc?.account_type === "anonymous"
+              ? "anonymous"
+              : null;
+      }
+    }
+
+    const created = await createWithUniqueId<IEmergencyAssistanceRequest>(
+      "EMR",
+      async (request_id) =>
+        EmergencyAssistanceRequest.create({
+          request_id,
+          contact_id: sector.contact_id,
+          sector_name: sector.name,
+          sector_key: sector.label_key || "general",
+          message,
+          location_text: locationText,
+          preferred_safe_contact: preferredSafeContact,
+          safelink_id: safelinkId,
+          account_type: accountType,
+          status: "pending",
+        }),
+      "request_id",
+    );
+
+    const io = getIO();
+    if (io) {
+      io.to("admins").emit("emergency_assistance_request", {
+        request_id: created.request_id,
+        contact_id: created.contact_id,
+        sector_name: created.sector_name,
+        status: created.status,
+        created_at: created.created_at,
+      });
+    }
+
+    res.status(201).json({
+      success: true,
+      message:
+        "Your emergency assistance notification has been logged and sent to authorized SafeLink administrators.",
+      request: {
+        request_id: created.request_id,
+        contact_id: created.contact_id,
+        sector_name: created.sector_name,
+        sector_key: created.sector_key,
+        status: created.status,
+        created_at: created.created_at,
+      },
+    });
+  } catch (error) {
+    console.error("Emergency assistance request error:", error);
+    res.status(500).json({
+      message: "Failed to send emergency assistance notification. Please try again.",
+    });
+  }
+}
+
+export async function adminGetEmergencyAssistanceRequests(
+  _req: AdminRequest,
+  res: Response,
+): Promise<void> {
+  try {
+    const requests = await EmergencyAssistanceRequest.find()
+      .sort({ created_at: -1 })
+      .limit(100)
+      .lean();
+
+    res.status(200).json({
+      success: true,
+      requests,
+    });
+  } catch (error) {
+    console.error("Admin fetch emergency requests error:", error);
+    res.status(500).json({
+      message: "Failed to load emergency assistance requests.",
+    });
+  }
+}
+
+export async function adminUpdateEmergencyAssistanceRequest(
+  req: AdminRequest,
+  res: Response,
+): Promise<void> {
+  try {
+    const requestId = sanitizeText(req.params.request_id, 60);
+    const status = req.body?.status as EmergencyRequestStatus | undefined;
+    const adminNotes = sanitizeText(req.body?.admin_notes, 500);
+
+    const validStatuses: EmergencyRequestStatus[] = [
+      "pending",
+      "acknowledged",
+      "dispatched",
+      "resolved",
+    ];
+
+    if (!requestId || !status || !validStatuses.includes(status)) {
+      res.status(400).json({
+        message: "Valid request ID and status are required.",
+      });
+      return;
+    }
+
+    const updated = await EmergencyAssistanceRequest.findOneAndUpdate(
+      { request_id: requestId },
+      {
+        $set: {
+          status,
+          ...(req.body?.admin_notes !== undefined ? { admin_notes: adminNotes } : {}),
+          handled_by_admin_id: req.admin?.admin_id || null,
+          handled_at: new Date(),
+        },
+      },
+      { new: true },
+    ).lean();
+
+    if (!updated) {
+      res.status(404).json({ message: "Emergency request not found." });
+      return;
+    }
+
+    res.status(200).json({
+      success: true,
+      request: updated,
+    });
+  } catch (error) {
+    console.error("Admin update emergency request error:", error);
+    res.status(500).json({
+      message: "Failed to update emergency assistance request.",
+    });
   }
 }
 
@@ -1629,22 +1821,68 @@ export async function getSurvivorNotifications(
       return;
     }
 
-    const [unreadCount, notifications] = await Promise.all([
+    const [unreadCount, notifications, sessionDoc] = await Promise.all([
       UserNotification.countDocuments({ safelink_id: safelinkId, read: false }),
       UserNotification.find({ safelink_id: safelinkId })
         .select("notification_id type read created_at")
         .sort({ created_at: -1 })
         .limit(20)
         .lean(),
+      Session.findOne({ safelink_id: safelinkId })
+        .select("notifications_muted")
+        .lean(),
     ]);
 
     res.status(200).json({
       success: true,
       unread_count: unreadCount,
+      notifications_muted: Boolean(sessionDoc?.notifications_muted),
       notifications,
     });
   } catch {
     res.status(500).json({ message: "Failed to load notifications." });
+  }
+}
+
+export async function updateSurvivorNotificationPreferences(
+  req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> {
+  try {
+    const safelinkId = req.auth?.id;
+    if (!safelinkId) {
+      res.status(401).json({ message: "Authentication required." });
+      return;
+    }
+
+    if (typeof req.body?.notifications_muted !== "boolean") {
+      res.status(400).json({
+        message: "notifications_muted must be a boolean.",
+      });
+      return;
+    }
+
+    const session = await Session.findOneAndUpdate(
+      { safelink_id: safelinkId },
+      { $set: { notifications_muted: req.body.notifications_muted } },
+      { new: true },
+    )
+      .select("notifications_muted")
+      .lean();
+
+    if (!session) {
+      res.status(404).json({ message: "Session not found." });
+      return;
+    }
+
+    res.status(200).json({
+      success: true,
+      notifications_muted: Boolean(session.notifications_muted),
+    });
+  } catch {
+    res.status(500).json({
+      message: "Failed to update notification preferences.",
+    });
   }
 }
 

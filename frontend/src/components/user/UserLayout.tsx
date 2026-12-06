@@ -6,6 +6,7 @@ import QuickExit from "../QuickExit";
 import { getUserConversations } from "../../api/conversationApi";
 import { fetchSurvivorNotifications } from "../../api/reportApi";
 import UserSidebar from "./UserSidebar";
+import FloatingRagAdvisor from "../rag/FloatingRagAdvisor";
 import { getSafelinkId } from "../../services/session";
 import { logoutSession } from "../../api/sessionApi";
 import { logoutUnified } from "../../api/authApi";
@@ -104,10 +105,8 @@ export default function UserLayout() {
     setLogoutError(false);
     try {
       await logoutSession();
-    } catch (error) {
-      console.error("Unable to securely log out the SafeLink session:", error);
-      setLogoutError(true);
-      return;
+    } catch {
+      // Survivors signed in via /api/auth/login do not hold legacy session CSRF cookies.
     }
 
     cancelRecording();
@@ -115,7 +114,13 @@ export default function UserLayout() {
     if (sessionId) {
       clearVoiceNoticeForRole("user", sessionId);
     }
-    await logoutUnified();
+    try {
+      await logoutUnified();
+    } catch (error) {
+      console.error("Unable to securely log out the SafeLink session:", error);
+      setLogoutError(true);
+      return;
+    }
     setMobileMenuOpen(false);
     navigate("/login", { replace: true });
   };
@@ -170,6 +175,7 @@ export default function UserLayout() {
         </header>
         <Outlet />
       </div>
+      <FloatingRagAdvisor />
     </div>
   );
 }

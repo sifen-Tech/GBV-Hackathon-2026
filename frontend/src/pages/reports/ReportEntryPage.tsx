@@ -53,7 +53,9 @@ export default function ReportEntryPage() {
 
             <button
               type="button"
-              onClick={() => navigate("/user/report/urgent")}
+              onClick={() =>
+                navigate("/user/report/urgent", { state: { from: "/user/report" } })
+              }
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-700 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-red-800"
             >
               <AlertCircle size={17} />

@@ -24,7 +24,7 @@ import RoleProtectedRoute from "./components/auth/RoleProtectedRoute";
 
 import UserDashboard from "./pages/UserDashboard";
 import UserAdvisorChat from "./pages/UserAdvisorChat";
-import UserRagSupport from "./pages/UserRagSupport";
+import UserSavedInfoPage from "./pages/UserSavedInfoPage";
 import ReportEntryPage from "./pages/reports/ReportEntryPage";
 import UrgentReportPage from "./pages/reports/UrgentReportPage";
 import ReportScreeningPage from "./pages/reports/ReportScreeningPage";
@@ -33,6 +33,7 @@ import MyReportsPage from "./pages/reports/MyReportsPage";
 import ReportDetailPage from "./pages/reports/ReportDetailPage";
 
 import AwarenessPage from "./pages/AwarenessPage";
+import InformationPage from "./pages/InformationPage";
 import LandingPage from "./pages/LandingPage";
 import PublicFeedPage from "./pages/PublicFeedPage";
 import FeedPreferencesPage from "./pages/FeedPreferencesPage";
@@ -82,8 +83,10 @@ import CreateReviewer from "./pages/admin/CreateReviewer";
 import Reviewers from "./pages/admin/Reviewers";
 import AdminAdvisorChat from "./pages/admin/AdminAdvisorChat";
 import AdminMessages from "./pages/admin/AdminMessages";
+import AdminChatReports from "./pages/admin/AdminChatReports";
 import AdminCivicReports from "./pages/admin/AdminCivicReports";
 import AdminJustice from "./pages/admin/AdminJustice";
+import AdminEmergencyContacts from "./pages/admin/AdminEmergencyContacts";
 import ReportInjusticePage from "./pages/ReportInjusticePage";
 import ReportInjusticeStatusPage from "./pages/ReportInjusticeStatusPage";
 import JusticePage from "./pages/JusticePage";
@@ -180,6 +183,10 @@ function AppContent({
     location.pathname === "/explore" ||
     isContinueRoute ||
     isFeedPreferencesRoute;
+  const isUserShellRoute =
+    location.pathname.startsWith("/user") ||
+    location.pathname === "/awareness" ||
+    location.pathname === "/information";
 
   useEffect(() => {
     void loadActionSequence().then(({ error }) => {
@@ -264,12 +271,16 @@ function AppContent({
         <Route element={<UserLayout />}>
           <Route element={<RoleProtectedRoute allowedRoles={["survivor"]} />}>
             <Route path="/user/dashboard" element={<UserDashboard />} />
-            <Route path="/user/support" element={<UserRagSupport />} />
+            <Route
+              path="/user/support"
+              element={<Navigate to="/user/dashboard?openRag=1" replace />}
+            />
             <Route path="/user/profile" element={<UserProfile />} />
             <Route
               path="/user/dashboard/chat"
               element={<UserAdvisorChat />}
             />
+            <Route path="/user/saved-info" element={<UserSavedInfoPage />} />
             <Route
               path="/user/advisor-chat"
               element={<Navigate to="/user/dashboard/chat" replace />}
@@ -291,6 +302,7 @@ function AppContent({
             />
           </Route>
           <Route path="/awareness" element={<AwarenessPage />} />
+          <Route path="/information" element={<InformationPage />} />
         </Route>
 
         {/* =====================================================
@@ -345,6 +357,10 @@ function AppContent({
             <Route path="civic" element={<AdminCivicReports />} />
             <Route path="justice" element={<AdminJustice />} />
             <Route
+              path="emergency-contacts"
+              element={<AdminEmergencyContacts />}
+            />
+            <Route
               path="users"
               element={<div>{t("admin.placeholders.users")}</div>}
             />
@@ -358,7 +374,7 @@ function AppContent({
             />
             <Route
               path="settings"
-              element={<div>{t("admin.placeholders.settings")}</div>}
+              element={<AdminEmergencyContacts />}
             />
             <Route path="advisors/create" element={<CreateAdvisor />} />
             <Route path="advisors" element={<Advisors />} />
@@ -369,6 +385,7 @@ function AppContent({
               element={<AdminAdvisorChat />}
             />
             <Route path="messages" element={<AdminMessages />} />
+            <Route path="chat-reports" element={<AdminChatReports />} />
           </Route>
         </Route>
 
@@ -397,7 +414,7 @@ function AppContent({
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      {!isKoraRoute && !isSafeLinkWelcomeRoute && <Assistant />}
+      {!isKoraRoute && !isUserShellRoute && !isSafeLinkWelcomeRoute && <Assistant />}
     </>
   );
 }

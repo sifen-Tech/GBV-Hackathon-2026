@@ -52,6 +52,15 @@ export interface IRagHandoffContext {
   shared_summary?: string;
 }
 
+export interface ISharedAdvisorContext {
+  share_id: string;
+  source_advisor_types: AdvisorType[];
+  selected_information_ids: string[];
+  shared_content: string;
+  user_consent: boolean;
+  shared_at: Date;
+}
+
 export interface IConversation extends Document {
   conversation_id: string;
   session_id: string;
@@ -62,11 +71,15 @@ export interface IConversation extends Document {
   urgent: boolean;
   hidden_for_user: boolean;
   hidden_for_advisor: boolean;
+  blocked_by_advisor?: boolean;
+  blocked_at?: Date | null;
+  blocked_reason?: string;
   created_at: Date;
   messages: IMessage[];
   recommendation: IRecommendation | null;
   suggested_advisor_types: AdvisorType[];
   rag_handoff?: IRagHandoffContext | null;
+  shared_advisor_contexts?: ISharedAdvisorContext[];
 }
 
 const AudioSchema = new Schema<IAudioMetadata>(
@@ -283,6 +296,21 @@ const conversationSchema = new Schema<IConversation>({
     default: false,
   },
 
+  blocked_by_advisor: {
+    type: Boolean,
+    default: false,
+  },
+
+  blocked_at: {
+    type: Date,
+    default: null,
+  },
+
+  blocked_reason: {
+    type: String,
+    default: "",
+  },
+
   created_at: {
     type: Date,
     default: Date.now,
@@ -320,6 +348,27 @@ const conversationSchema = new Schema<IConversation>({
       { _id: false },
     ),
     default: null,
+  },
+
+  shared_advisor_contexts: {
+    type: [
+      new Schema<ISharedAdvisorContext>(
+        {
+          share_id: { type: String, required: true },
+          source_advisor_types: {
+            type: [String],
+            enum: ["medical", "legal", "psychological"],
+            default: [],
+          },
+          selected_information_ids: { type: [String], default: [] },
+          shared_content: { type: String, required: true },
+          user_consent: { type: Boolean, required: true },
+          shared_at: { type: Date, default: Date.now },
+        },
+        { _id: false },
+      ),
+    ],
+    default: [],
   },
 });
 

@@ -2,9 +2,10 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { MoreVertical, X, MessageCircle, Eye, Pencil, Trash2 } from "lucide-react";
+import { MoreVertical, X, MessageCircle, Eye, Pencil, Trash2, UserPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { API_ROOT } from "../../api/apiConfig";
+import { getAuthToken } from "../../services/auth";
 
 interface Advisor {
   _id?: string;
@@ -33,6 +34,8 @@ export default function Advisors() {
   const [advisors, setAdvisors] = useState<Advisor[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+  const [editError, setEditError] = useState("");
 
   const [selectedAdvisor, setSelectedAdvisor] = useState<Advisor | null>(null);
   const [editingAdvisor, setEditingAdvisor] = useState<Advisor | null>(null);
@@ -50,7 +53,7 @@ export default function Advisors() {
       setLoading(true);
       setError("");
 
-      const token = localStorage.getItem("adminToken");
+      const token = localStorage.getItem("adminToken") || getAuthToken();
 
       if (!token) {
         setError(t("admin.common.errors.authRequired"));
@@ -60,6 +63,7 @@ export default function Advisors() {
       const response = await axios.get<AdvisorsResponse>(
         `${API_URL}/advisors`,
         {
+          withCredentials: true,
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -95,9 +99,10 @@ export default function Advisors() {
     try {
       setIsUpdating(true);
       setError("");
+      setSuccessMessage("");
       setOpenMenu(null);
 
-      const token = localStorage.getItem("adminToken");
+      const token = localStorage.getItem("adminToken") || getAuthToken();
 
       if (!token) {
         setError(t("admin.common.errors.authRequired"));
@@ -110,6 +115,7 @@ export default function Advisors() {
           active: !advisor.active,
         },
         {
+          withCredentials: true,
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -127,6 +133,11 @@ export default function Advisors() {
               }
             : item,
         ),
+      );
+
+      setSuccessMessage(
+        response.data?.message ||
+          t("admin.advisors.statusUpdated", { defaultValue: "Advisor status updated." }),
       );
     } catch (error) {
       console.error("Failed to update advisor status:", error);
@@ -153,8 +164,9 @@ export default function Advisors() {
     try {
       setIsDeleting(true);
       setError("");
+      setSuccessMessage("");
 
-      const token = localStorage.getItem("adminToken");
+      const token = localStorage.getItem("adminToken") || getAuthToken();
 
       if (!token) {
         setError(t("admin.common.errors.authRequired"));
@@ -164,6 +176,7 @@ export default function Advisors() {
       await axios.delete(
         `${API_URL}/advisors/${advisorToDelete.advisor_id}`,
         {
+          withCredentials: true,
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -178,6 +191,9 @@ export default function Advisors() {
       );
 
       setAdvisorToDelete(null);
+      setSuccessMessage(
+        t("admin.advisors.deletedSuccess", { defaultValue: "Advisor deleted successfully." }),
+      );
     } catch (error) {
       console.error("Failed to delete advisor:", error);
 
@@ -196,34 +212,72 @@ export default function Advisors() {
 
   const handleUpdateAdvisor = async () => {
     if (!editingAdvisor?.advisor_id) {
-      setError(t("admin.advisors.errors.missingId"));
+      setEditError(t("admin.advisors.errors.missingId"));
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!editingAdvisor.name?.trim()) {
+      setEditError(t("admin.createAdvisor.validation.name"));
+      return;
+    }
+    if (!editingAdvisor.email?.trim() || !emailRegex.test(editingAdvisor.email.trim())) {
+      setEditError(t("admin.createAdvisor.validation.email"));
+      return;
+    }
+    if (editingAdvisor.gender !== "male" && editingAdvisor.gender !== "female") {
+      setEditError(t("admin.createAdvisor.validation.gender"));
+      return;
+    }
+    if (!["medical", "legal", "psychological"].includes(editingAdvisor.type)) {
+      setEditError(t("admin.createAdvisor.validation.type"));
+      return;
+    }
+    if (!editingAdvisor.phone_number?.trim()) {
+      setEditError(t("admin.createAdvisor.validation.phone"));
+      return;
+    }
+    if (!editingAdvisor.location?.trim()) {
+      setEditError(t("admin.createAdvisor.validation.location"));
+      return;
+    }
+    if (
+      !editingAdvisor.working_hours?.start ||
+      !editingAdvisor.working_hours?.end ||
+      editingAdvisor.working_hours.start === editingAdvisor.working_hours.end
+    ) {
+      setEditError(t("admin.createAdvisor.validation.hours"));
       return;
     }
 
     try {
       setIsUpdating(true);
       setError("");
+      setEditError("");
+      setSuccessMessage("");
 
-      const token = localStorage.getItem("adminToken");
+      const token =
+        localStorage.getItem("adminToken") || getAuthToken();
 
       if (!token) {
-        setError(t("admin.common.errors.authRequired"));
+        setEditError(t("admin.common.errors.authRequired"));
         return;
       }
 
       const response = await axios.patch(
         `${API_URL}/advisors/${editingAdvisor.advisor_id}`,
         {
-          name: editingAdvisor.name,
-          email: editingAdvisor.email,
+          name: editingAdvisor.name.trim(),
+          email: editingAdvisor.email.trim(),
           gender: editingAdvisor.gender,
           type: editingAdvisor.type,
-          phone_number: editingAdvisor.phone_number,
-          location: editingAdvisor.location,
+          phone_number: editingAdvisor.phone_number.trim(),
+          location: editingAdvisor.location.trim(),
           working_hours: editingAdvisor.working_hours,
           active: editingAdvisor.active,
         },
         {
+          withCredentials: true,
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -244,16 +298,19 @@ export default function Advisors() {
       );
 
       setEditingAdvisor(null);
+      setSuccessMessage(
+        response.data?.message || t("admin.advisors.updatedSuccess", { defaultValue: "Advisor updated successfully." }),
+      );
     } catch (error) {
       console.error("Failed to update advisor:", error);
 
       if (axios.isAxiosError(error)) {
-        setError(
+        setEditError(
           error.response?.data?.message ||
             t("admin.advisors.errors.update"),
         );
       } else {
-        setError(t("admin.advisors.errors.updateUnexpected"));
+        setEditError(t("admin.advisors.errors.updateUnexpected"));
       }
     } finally {
       setIsUpdating(false);
@@ -272,6 +329,7 @@ export default function Advisors() {
 
   const openEdit = (advisor: Advisor) => {
     setOpenMenu(null);
+    setEditError("");
 
     setEditingAdvisor({
       ...advisor,
@@ -321,19 +379,47 @@ export default function Advisors() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3 border-l-2 border-[#2F8F4E] pl-4">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#176B3A]/60">
-                  {t("admin.advisors.directory")}
-                </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-3 border-l-2 border-[#2F8F4E] pl-4">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#176B3A]/60">
+                    {t("admin.advisors.directory")}
+                  </p>
 
-                <p className="mt-1 text-sm font-semibold text-[#173B28]">
-                  {t("admin.advisors.advisorCount", { count: advisors.length })}
-                </p>
+                  <p className="mt-1 text-sm font-semibold text-[#173B28]">
+                    {t("admin.advisors.advisorCount", { count: advisors.length })}
+                  </p>
+                </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => navigate("/admin/advisors/create")}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2F8F4E] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#176B3A]"
+              >
+                <UserPlus size={16} />
+                <span>{t("admin.nav.createAdvisor", { defaultValue: "Create Advisor" })}</span>
+              </button>
             </div>
           </div>
         </header>
+
+        {successMessage && (
+          <div
+            role="status"
+            className="mt-6 flex items-start justify-between gap-4 border-l-4 border-[#2F8F4E] bg-[#E7F1E3] px-4 py-3.5 sm:px-5"
+          >
+            <p className="text-sm font-medium text-[#173B28]">{successMessage}</p>
+            <button
+              type="button"
+              onClick={() => setSuccessMessage("")}
+              className="rounded-lg p-1 text-[#176B3A] hover:bg-white/60"
+              aria-label={t("admin.common.close")}
+            >
+              <X size={16} />
+            </button>
+          </div>
+        )}
 
         {/* Error */}
         {error && (
@@ -382,6 +468,15 @@ export default function Advisors() {
               <p className="mt-3 max-w-xl text-sm leading-6 text-[#176B3A]/70">
                 {t("admin.advisors.emptyDescription")}
               </p>
+
+              <button
+                type="button"
+                onClick={() => navigate("/admin/advisors/create")}
+                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#2F8F4E] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A]"
+              >
+                <UserPlus size={16} />
+                <span>{t("admin.nav.createAdvisor", { defaultValue: "Create Advisor" })}</span>
+              </button>
             </div>
           ) : (
             <div>
@@ -733,6 +828,14 @@ export default function Advisors() {
               </div>
 
               <div className="grid gap-5 px-5 py-6 sm:grid-cols-2 sm:px-6">
+                {editError && (
+                  <div
+                    role="alert"
+                    className="sm:col-span-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+                  >
+                    {editError}
+                  </div>
+                )}
 
                 {/* Advisor ID */}
                 <div>
@@ -805,7 +908,6 @@ export default function Advisors() {
                     <option value="">{t("admin.createAdvisor.options.selectGender")}</option>
                     <option value="male">{t("admin.createAdvisor.options.male")}</option>
                     <option value="female">{t("admin.createAdvisor.options.female")}</option>
-                    <option value="other">{t("admin.createAdvisor.options.other")}</option>
                   </select>
                 </div>
 

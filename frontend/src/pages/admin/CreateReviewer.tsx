@@ -10,8 +10,10 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { API_ROOT } from "../../api/apiConfig";
+import { getAuthToken } from "../../services/auth";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = API_ROOT;
 
 type ReviewerGender = "male" | "female";
 
@@ -91,7 +93,7 @@ export default function CreateReviewer() {
     try {
       setLoading(true);
 
-      const token = localStorage.getItem("adminToken");
+      const token = localStorage.getItem("adminToken") || getAuthToken();
 
       const response = await axios.post(
         `${API_URL}/admin/reviewers`,

@@ -134,7 +134,11 @@ export default function ReportScreeningPage() {
 
                 <button
                   type="button"
-                  onClick={() => navigate("/user/report/urgent")}
+                  onClick={() =>
+                    navigate("/user/report/urgent", {
+                      state: { from: "/user/report/screen" },
+                    })
+                  }
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-5 py-3 text-sm font-semibold text-red-800 hover:bg-red-100"
                 >
                   <ShieldAlert size={16} />
@@ -329,7 +333,11 @@ export default function ReportScreeningPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <button
               type="button"
-              onClick={() => navigate("/user/report/urgent")}
+              onClick={() =>
+                navigate("/user/report/urgent", {
+                  state: { from: "/user/report/screen" },
+                })
+              }
               className="text-xs font-semibold text-red-700 hover:underline"
             >
               {t("report.screening.needUrgentInstead")}

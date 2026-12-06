@@ -20,22 +20,32 @@ export async function notifySurvivorOfReportUpdate(params: {
   safelink_id: string;
   report_id: string;
 }): Promise<void> {
+  let notificationsMuted = false;
+  let accountType: string | undefined;
+
+  try {
+    const session = await Session.findOne({ safelink_id: params.safelink_id })
+      .select("account_type notifications_muted")
+      .lean();
+    notificationsMuted = Boolean(session?.notifications_muted);
+    accountType = session?.account_type;
+  } catch {
+    // Fall back to default unmuted in-app recording
+  }
+
   try {
     await UserNotification.create({
       safelink_id: params.safelink_id,
       report_id: params.report_id,
       type: "report_update",
-      read: false,
+      read: notificationsMuted,
     });
   } catch {
     console.error("[ReportNotification] Failed to persist in-app notification.");
   }
 
   try {
-    const session = await Session.findOne({ safelink_id: params.safelink_id })
-      .select("account_type")
-      .lean();
-    if (!session || session.account_type !== "confidential") {
+    if (notificationsMuted || accountType !== "confidential") {
       return;
     }
 

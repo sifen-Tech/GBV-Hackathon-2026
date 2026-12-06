@@ -12,6 +12,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { API_ROOT } from "../../api/apiConfig";
+import { getAuthToken } from "../../services/auth";
 
 const API_URL = API_ROOT;
 
@@ -37,6 +38,7 @@ export default function CreateAdvisor() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [createdAdvisorId, setCreatedAdvisorId] = useState("");
 
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -54,13 +56,16 @@ export default function CreateAdvisor() {
 
     setError("");
     setSuccess("");
+    setCreatedAdvisorId("");
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!formData.name.trim()) {
       setError(t("admin.createAdvisor.validation.name"));
       return;
     }
 
-    if (!formData.email.trim()) {
+    if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
       setError(t("admin.createAdvisor.validation.email"));
       return;
     }
@@ -75,7 +80,7 @@ export default function CreateAdvisor() {
       return;
     }
 
-    if (!formData.phone_number.trim()) {
+    if (!formData.phone_number.trim() || formData.phone_number.trim().length < 7) {
       setError(t("admin.createAdvisor.validation.phone"));
       return;
     }
@@ -90,7 +95,7 @@ export default function CreateAdvisor() {
       return;
     }
 
-    if (formData.start >= formData.end) {
+    if (formData.start === formData.end) {
       setError(t("admin.createAdvisor.validation.timeOrder"));
       return;
     }
@@ -98,7 +103,8 @@ export default function CreateAdvisor() {
     try {
       setLoading(true);
 
-      const token = localStorage.getItem("adminToken");
+      const token =
+        localStorage.getItem("adminToken") || getAuthToken();
 
       const response = await axios.post(
         `${API_URL}/advisors`,
@@ -116,8 +122,9 @@ export default function CreateAdvisor() {
           active: formData.active,
         },
         {
+          withCredentials: true,
           headers: {
-            Authorization: `Bearer ${token}`,
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
             "Content-Type": "application/json",
           },
         },
@@ -126,6 +133,7 @@ export default function CreateAdvisor() {
       setSuccess(
         response.data?.message || t("admin.createAdvisor.success"),
       );
+      setCreatedAdvisorId(response.data?.advisor?.advisor_id || "");
 
       setFormData({
         name: "",
@@ -165,7 +173,7 @@ export default function CreateAdvisor() {
         <div className="mb-8 flex items-center justify-between">
           <button
             type="button"
-            onClick={() => navigate("/admin/dashboard")}
+            onClick={() => navigate("/admin/advisors")}
             disabled={loading}
             className="group flex items-center gap-2 text-sm font-medium text-[#176B3A] transition hover:text-[#2F8F4E] disabled:opacity-50"
           >
@@ -219,16 +227,33 @@ export default function CreateAdvisor() {
         {success && (
           <div
             role="status"
-            className="mb-6 flex items-start gap-3 rounded-lg border border-[#B8D4BC] bg-[#E7F1E3] px-4 py-3"
+            className="mb-6 flex flex-col gap-3 rounded-lg border border-[#B8D4BC] bg-[#E7F1E3] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
           >
-            <Check
-              size={18}
-              className="mt-0.5 shrink-0 text-[#2F8F4E]"
-            />
+            <div className="flex items-start gap-3">
+              <Check
+                size={18}
+                className="mt-0.5 shrink-0 text-[#2F8F4E]"
+              />
 
-            <p className="text-sm font-medium text-[#173B28]">
-              {success}
-            </p>
+              <div>
+                <p className="text-sm font-medium text-[#173B28]">
+                  {success}
+                </p>
+                {createdAdvisorId && (
+                  <p className="mt-0.5 text-xs font-semibold text-[#176B3A]">
+                    ID: {createdAdvisorId}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => navigate("/admin/advisors")}
+              className="shrink-0 rounded-lg bg-[#2F8F4E] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#176B3A]"
+            >
+              {t("admin.advisors.title")}
+            </button>
           </div>
         )}
 
@@ -550,7 +575,7 @@ export default function CreateAdvisor() {
             <div className="flex flex-col-reverse gap-3 sm:flex-row">
               <button
                 type="button"
-                onClick={() => navigate("/admin/dashboard")}
+                onClick={() => navigate("/admin/advisors")}
                 disabled={loading}
                 className="rounded-lg px-6 py-3 text-sm font-semibold text-[#176B3A] transition hover:bg-[#E7F1E3] disabled:cursor-not-allowed disabled:opacity-50"
               >

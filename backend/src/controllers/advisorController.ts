@@ -330,23 +330,26 @@ export const createAdvisor = async (
       active,
     } = req.body;
 
-    if (!name || typeof name !== "string") {
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const TIME_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+    if (!name || typeof name !== "string" || !name.trim()) {
       res.status(400).json({
         message: "Advisor name is required.",
       });
       return;
     }
 
-    if (!email || typeof email !== "string") {
+    if (!email || typeof email !== "string" || !EMAIL_REGEX.test(email.trim())) {
       res.status(400).json({
-        message: "Advisor email is required.",
+        message: "A valid advisor email address is required.",
       });
       return;
     }
 
-    if (!gender) {
+    if (!gender || !["male", "female"].includes(gender)) {
       res.status(400).json({
-        message: "Advisor gender is required.",
+        message: "Advisor gender must be male or female.",
       });
       return;
     }
@@ -359,14 +362,14 @@ export const createAdvisor = async (
       return;
     }
 
-    if (!phone_number || typeof phone_number !== "string") {
+    if (!phone_number || typeof phone_number !== "string" || !phone_number.trim()) {
       res.status(400).json({
         message: "Phone number is required.",
       });
       return;
     }
 
-    if (!location || typeof location !== "string") {
+    if (!location || typeof location !== "string" || !location.trim()) {
       res.status(400).json({
         message: "Location is required.",
       });
@@ -376,11 +379,20 @@ export const createAdvisor = async (
     if (
       !working_hours ||
       typeof working_hours !== "object" ||
-      !working_hours.start ||
-      !working_hours.end
+      typeof working_hours.start !== "string" ||
+      typeof working_hours.end !== "string" ||
+      !TIME_REGEX.test(working_hours.start.trim()) ||
+      !TIME_REGEX.test(working_hours.end.trim())
     ) {
       res.status(400).json({
-        message: "Working hours are required.",
+        message: "Valid working hours (HH:MM start and end) are required.",
+      });
+      return;
+    }
+
+    if (working_hours.start.trim() === working_hours.end.trim()) {
+      res.status(400).json({
+        message: "Working hours start and end times cannot be the same.",
       });
       return;
     }
@@ -413,10 +425,10 @@ export const createAdvisor = async (
           phone_number: phone_number.trim(),
           location: location.trim(),
           working_hours: {
-            start: working_hours.start,
-            end: working_hours.end,
+            start: working_hours.start.trim(),
+            end: working_hours.end.trim(),
           },
-          active: active !== undefined ? active : true,
+          active: typeof active === "boolean" ? active : true,
           passwordHash,
           mustChangePassword: true,
           token_version: 0,
@@ -1194,26 +1206,37 @@ export const updateAdvisor = async (
       return;
     }
 
-    const { name, email, gender, type, phone_number, location, working_hours } =
-      req.body;
+    const {
+      name,
+      email,
+      gender,
+      type,
+      phone_number,
+      location,
+      working_hours,
+      active,
+    } = req.body;
 
-    if (!name || typeof name !== "string") {
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const TIME_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+    if (!name || typeof name !== "string" || !name.trim()) {
       res.status(400).json({
         message: "Advisor name is required.",
       });
       return;
     }
 
-    if (!email || typeof email !== "string") {
+    if (!email || typeof email !== "string" || !EMAIL_REGEX.test(email.trim())) {
       res.status(400).json({
-        message: "Advisor email is required.",
+        message: "A valid advisor email address is required.",
       });
       return;
     }
 
-    if (!gender) {
+    if (!gender || !["male", "female"].includes(gender)) {
       res.status(400).json({
-        message: "Advisor gender is required.",
+        message: "Advisor gender must be male or female.",
       });
       return;
     }
@@ -1226,14 +1249,14 @@ export const updateAdvisor = async (
       return;
     }
 
-    if (!phone_number || typeof phone_number !== "string") {
+    if (!phone_number || typeof phone_number !== "string" || !phone_number.trim()) {
       res.status(400).json({
         message: "Phone number is required.",
       });
       return;
     }
 
-    if (!location || typeof location !== "string") {
+    if (!location || typeof location !== "string" || !location.trim()) {
       res.status(400).json({
         message: "Location is required.",
       });
@@ -1243,11 +1266,20 @@ export const updateAdvisor = async (
     if (
       !working_hours ||
       typeof working_hours !== "object" ||
-      !working_hours.start ||
-      !working_hours.end
+      typeof working_hours.start !== "string" ||
+      typeof working_hours.end !== "string" ||
+      !TIME_REGEX.test(working_hours.start.trim()) ||
+      !TIME_REGEX.test(working_hours.end.trim())
     ) {
       res.status(400).json({
-        message: "Working hours are required.",
+        message: "Valid working hours (HH:MM start and end) are required.",
+      });
+      return;
+    }
+
+    if (working_hours.start.trim() === working_hours.end.trim()) {
+      res.status(400).json({
+        message: "Working hours start and end times cannot be the same.",
       });
       return;
     }
@@ -1285,9 +1317,15 @@ export const updateAdvisor = async (
     advisor.phone_number = phone_number.trim();
     advisor.location = location.trim();
     advisor.working_hours = {
-      start: working_hours.start,
-      end: working_hours.end,
+      start: working_hours.start.trim(),
+      end: working_hours.end.trim(),
     };
+    if (typeof active === "boolean") {
+      if (advisor.active && !active) {
+        advisor.token_version = (advisor.token_version ?? 0) + 1;
+      }
+      advisor.active = active;
+    }
 
     await advisor.save();
 
@@ -1311,6 +1349,46 @@ export const updateAdvisor = async (
 
     res.status(500).json({
       message: "Failed to update advisor.",
+    });
+  }
+};
+
+export const getAvailableAdvisors = async (
+  _req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const [summary, advisors] = await Promise.all([
+      advisorService.getAdvisorAvailabilitySummary(),
+      Advisor.find({
+        type: { $in: ["medical", "legal", "psychological"] },
+        active: true,
+      })
+        .select("advisor_id name type location working_hours active")
+        .sort({ createdAt: -1 })
+        .lean(),
+    ]);
+
+    const items = advisors.map((advisor) => ({
+      advisor_id: advisor.advisor_id,
+      name: advisor.name,
+      type: advisor.type,
+      location: advisor.location,
+      working_hours: advisor.working_hours ?? null,
+      available_now: advisorService.isWithinWorkingHours(
+        advisor.working_hours?.start ?? "00:00",
+        advisor.working_hours?.end ?? "23:59",
+      ),
+    }));
+
+    res.status(200).json({
+      summary,
+      advisors: items,
+    });
+  } catch (error) {
+    console.error("Get available advisors error:", error);
+    res.status(500).json({
+      message: "Failed to load advisor availability.",
     });
   }
 };

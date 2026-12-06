@@ -66,6 +66,14 @@ export default function PublicFeedPage({
   const [activeBottomTab, setActiveBottomTab] = useState<BottomNavTab>(initialBottomTab);
   const [activeTopTab, setActiveTopTab] = useState<TopFeedTab>(initialTopTab);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+
+  useEffect(() => {
+    setActiveBottomTab(initialBottomTab);
+  }, [initialBottomTab]);
+
+  useEffect(() => {
+    setActiveTopTab(initialTopTab);
+  }, [initialTopTab]);
   const [isMuted, setIsMuted] = useState(true);
 
   const [likedIds, setLikedIds] = useState<Set<string>>(() => new Set());

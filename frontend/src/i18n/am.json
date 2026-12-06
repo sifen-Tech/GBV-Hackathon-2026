@@ -863,7 +863,8 @@
       "justiceEntries": "የፍትሕ መዝገቦች",
       "createReviewer": "ገምጋሚ ፍጠር",
       "reviewers": "ገምጋሚዎች",
-      "ragDocuments": "የRAG እውቀት መሠረት"
+      "ragDocuments": "የRAG እውቀት መሠረት",
+      "emergencyContacts": "የአስቸኳይ ጊዜ እርዳታ"
     },
     "placeholders": {
       "users": "የተጠቃሚዎች ገጽ በቅርቡ ይመጣል",

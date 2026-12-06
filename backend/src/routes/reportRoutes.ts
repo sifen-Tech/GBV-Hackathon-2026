@@ -21,7 +21,9 @@ import {
   streamDraftAudio,
   streamReportAudio,
   streamReportEvidence,
+  submitEmergencyAssistanceRequest,
   submitReport,
+  updateSurvivorNotificationPreferences,
   uploadDraftAttachment,
   uploadDraftVoiceNote,
   uploadSurvivorReportVoiceNote,
@@ -43,8 +45,9 @@ const router = Router();
 const survivorOnly = [authenticate, requireRole("survivor")];
 const reportParticipantOnly = [authenticate, requireRole("survivor", "reviewer")];
 
-// Public emergency contacts (accessible without logging in)
+// Public emergency contacts & assistance requests (accessible without logging in)
 router.get("/emergency-contacts", getEmergencyContacts);
+router.post("/emergency-assistance", submitEmergencyAssistanceRequest);
 
 // Signed-URL streaming endpoints (short-lived token verified inside handler)
 router.get("/evidence/stream", streamReportEvidence);
@@ -119,6 +122,11 @@ router.patch(
   "/notifications/read-all",
   ...survivorOnly,
   markAllNotificationsRead,
+);
+router.patch(
+  "/notifications/preferences",
+  ...survivorOnly,
+  updateSurvivorNotificationPreferences,
 );
 
 // Shared signed-URL generators (strictly owner survivor or assigned reviewer only)

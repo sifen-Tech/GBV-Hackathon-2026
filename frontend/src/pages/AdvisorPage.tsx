@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   Check,
   CheckCheck,
+  Flag,
   MoreVertical,
   Search,
   Send,
@@ -27,6 +28,9 @@ import {
   useVoiceComposer,
 } from "../components/voice/VoiceComposerControls";
 import VoiceNotePlayer from "../components/voice/VoiceNotePlayer";
+import ReportChatModal, {
+  type ReportTargetMessage,
+} from "../components/chat/ReportChatModal";
 
 import {
   Conversation,
@@ -152,6 +156,9 @@ export default function AdvisorPage() {
   const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
 
   const [editingText, setEditingText] = useState("");
+  const [reportModalOpen, setReportModalOpen] = useState(false);
+  const [reportTargetMessage, setReportTargetMessage] =
+    useState<ReportTargetMessage | null>(null);
 
   const [openMessageMenu, setOpenMessageMenu] = useState<string | null>(null);
 
@@ -364,7 +371,9 @@ export default function AdvisorPage() {
         socket.emit("join_advisor", advisorId);
       }
       if (selectedConversation?.conversation_id) {
-        socket.emit("join_conversation", selectedConversation.conversation_id);
+        socket.emit("advisor_user_join", {
+          conversation_id: selectedConversation.conversation_id,
+        });
       }
     };
 
@@ -1377,37 +1386,64 @@ export default function AdvisorPage() {
                   </p>
                 </div>
 
-                <div className="relative">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setShowHeaderMenu((current) => !current)}
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-[#173B28] transition hover:bg-[#F3F7F1]"
-                    aria-label={t("advisorWorkspace.conversationMenu")}
+                    onClick={() => {
+                      setReportTargetMessage(null);
+                      setReportModalOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100"
+                    aria-label="Report user"
                   >
-                    <MoreVertical size={19} />
+                    <Flag size={14} />
+                    <span className="hidden sm:inline">Report user</span>
                   </button>
 
-                  {showHeaderMenu && (
-                    <>
-                      <div
-                        className="fixed inset-0 z-30"
-                        onClick={() => setShowHeaderMenu(false)}
-                      />
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setShowHeaderMenu((current) => !current)}
+                      className="flex h-10 w-10 items-center justify-center rounded-full text-[#173B28] transition hover:bg-[#F3F7F1]"
+                      aria-label={t("advisorWorkspace.conversationMenu")}
+                    >
+                      <MoreVertical size={19} />
+                    </button>
 
-                      <div className="absolute right-0 top-12 z-40 w-52 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setShowHeaderMenu(false);
+                    {showHeaderMenu && (
+                      <>
+                        <div
+                          className="fixed inset-0 z-30"
+                          onClick={() => setShowHeaderMenu(false)}
+                        />
 
-                            setDeleteMode(true);
+                        <div className="absolute right-0 top-12 z-40 w-52 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowHeaderMenu(false);
+                              setReportTargetMessage(null);
+                              setReportModalOpen(true);
+                            }}
+                            className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium text-red-600 transition hover:bg-red-50"
+                          >
+                            <Flag size={15} />
+                            <span>Report user</span>
+                          </button>
 
-                            setSelectedMessageIds([]);
-                          }}
-                          className="w-full px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
-                        >
-                          {t("advisorWorkspace.deleteMessages")}
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowHeaderMenu(false);
+
+                              setDeleteMode(true);
+
+                              setSelectedMessageIds([]);
+                            }}
+                            className="w-full border-t border-[#EEF4EB] px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                          >
+                            {t("advisorWorkspace.deleteMessages")}
+                          </button>
 
                         <button
                           type="button"
@@ -1456,6 +1492,7 @@ export default function AdvisorPage() {
                       </div>
                     </>
                   )}
+                  </div>
                 </div>
               </header>
 
@@ -1694,6 +1731,29 @@ export default function AdvisorPage() {
                                             <Trash2 size={15} />
 
                                             <span>{t("advisorWorkspace.delete")}</span>
+                                          </button>
+                                        )}
+
+                                        {/* Report user message */}
+
+                                        {!isAdvisor && !currentMessage.deleted && (
+                                          <button
+                                            type="button"
+                                            onClick={() => {
+                                              setOpenMessageMenu(null);
+                                              setReportTargetMessage({
+                                                message_id:
+                                                  currentMessage.message_id,
+                                                sender: "user",
+                                                text: currentMessage.text,
+                                                type: currentMessage.type,
+                                              });
+                                              setReportModalOpen(true);
+                                            }}
+                                            className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3 py-2.5 text-left text-sm text-red-600 hover:bg-red-50"
+                                          >
+                                            <Flag size={15} />
+                                            <span>Report</span>
                                           </button>
                                         )}
                                       </div>
@@ -2253,6 +2313,20 @@ export default function AdvisorPage() {
               </div>
             </div>
           </div>
+        )}
+
+        {selectedConversation && (
+          <ReportChatModal
+            open={reportModalOpen}
+            onClose={() => {
+              setReportModalOpen(false);
+              setReportTargetMessage(null);
+            }}
+            conversationId={selectedConversation.conversation_id}
+            reporterRole="advisor"
+            reportedLabel={sessionDisplay}
+            targetMessage={reportTargetMessage}
+          />
         )}
       </div>
     </div>

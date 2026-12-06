@@ -9,9 +9,9 @@ export const createAwarenessPost = async (
   try {
     const { language, title, content } = req.body;
 
-    if (!language || !["en", "am", "om"].includes(language)) {
+    if (!language || !["en", "am", "om", "ti"].includes(language)) {
       res.status(400).json({
-        message: "Language is required and must be en, am, or om.",
+        message: "Language is required and must be en, am, om, or ti.",
       });
       return;
     }
@@ -78,9 +78,9 @@ export const updateAwarenessPost = async (
     const { id } = req.params;
     const { language, title, content } = req.body;
 
-    if (!language || !["en", "am", "om"].includes(language)) {
+    if (!language || !["en", "am", "om", "ti"].includes(language)) {
       res.status(400).json({
-        message: "Language is required and must be en, am, or om.",
+        message: "Language is required and must be en, am, om, or ti.",
       });
       return;
     }

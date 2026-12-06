@@ -7,9 +7,15 @@ import {
   getConfidentialProfile,
   logoutUnified,
   sendConfidentialVerification,
+  updateConfidentialProfile,
   verifyConfidentialContact,
   type ConfidentialProfileData,
+  type SafeContactMethod,
 } from "../api/authApi";
+import {
+  fetchSurvivorNotifications,
+  updateSurvivorNotificationPreferences,
+} from "../api/reportApi";
 
 interface UserSession {
   safelink_id: string;
@@ -66,6 +72,11 @@ function UserProfile() {
 
   const [copied, setCopied] = useState(false);
   const [showLanguageMenu, setShowLanguageMenu] = useState(false);
+  const [notificationsMuted, setNotificationsMuted] = useState(false);
+  const [notifSaving, setNotifSaving] = useState(false);
+  const [notifFeedback, setNotifFeedback] = useState("");
+  const [prefSaving, setPrefSaving] = useState(false);
+  const [prefStatus, setPrefStatus] = useState("");
 
   useEffect(() => {
     const savedSession = localStorage.getItem("safelink_session");
@@ -92,6 +103,12 @@ function UserProfile() {
           })
           .catch(() => {});
       }
+
+      void fetchSurvivorNotifications()
+        .then((notif) => {
+          setNotificationsMuted(Boolean(notif.notifications_muted));
+        })
+        .catch(() => {});
 
       const savedAdvisor = localStorage.getItem(
         `safelink_selected_advisor_${parsedSession.safelink_id}`,
@@ -189,6 +206,59 @@ function UserProfile() {
       setVerifyStatus(t("auth.verify.verifiedSuccess"));
     } catch {
       setVerifyError(t("auth.verify.invalidCode"));
+    }
+  };
+
+  const handleToggleNotificationMute = async () => {
+    try {
+      setNotifSaving(true);
+      setNotifFeedback("");
+      const next = !notificationsMuted;
+      const res = await updateSurvivorNotificationPreferences(next);
+      setNotificationsMuted(res.notifications_muted);
+      setNotifFeedback(
+        res.notifications_muted
+          ? t("profile.notificationsMutedSaved", {
+              defaultValue: "Notifications muted. Report updates are recorded silently.",
+            })
+          : t("profile.notificationsEnabledSaved", {
+              defaultValue: "Notifications enabled for account and report updates.",
+            }),
+      );
+    } catch {
+      setNotifFeedback(
+        t("profile.notificationsSaveFailed", {
+          defaultValue: "Could not save notification preference.",
+        }),
+      );
+    } finally {
+      setNotifSaving(false);
+    }
+  };
+
+  const handleSaveSafeContactPrefs = async (
+    nextPrefs: ConfidentialProfileData["safe_contact_preferences"],
+  ) => {
+    try {
+      setPrefSaving(true);
+      setPrefStatus("");
+      const res = await updateConfidentialProfile({
+        safe_contact_preferences: nextPrefs,
+      });
+      setConfidentialProfile(res.profile);
+      setPrefStatus(
+        t("profile.safeContactSaved", {
+          defaultValue: "Safe contact preferences saved.",
+        }),
+      );
+    } catch {
+      setPrefStatus(
+        t("profile.safeContactFailed", {
+          defaultValue: "Could not save safe contact preferences.",
+        }),
+      );
+    } finally {
+      setPrefSaving(false);
     }
   };
 
@@ -462,9 +532,133 @@ function UserProfile() {
                   {verifyError}
                 </p>
               )}
+
+              {/* Safe Contact & Alert Preferences */}
+              <div className="mt-6 border-t border-[#E6EFE5] pt-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#2F8F4E]">
+                  {t("profile.safeContactPrefsTitle", {
+                    defaultValue: "Contact Safety Preferences",
+                  })}
+                </p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <label className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-[#DDE8DC] bg-[#FAFBF7] px-3.5 py-2.5">
+                    <input
+                      type="checkbox"
+                      disabled={prefSaving}
+                      checked={confidentialProfile.safe_contact_preferences.do_not_contact}
+                      onChange={(e) =>
+                        void handleSaveSafeContactPrefs({
+                          ...confidentialProfile.safe_contact_preferences,
+                          do_not_contact: e.target.checked,
+                          preferred_method: e.target.checked
+                            ? "none"
+                            : confidentialProfile.safe_contact_preferences.preferred_method,
+                        })
+                      }
+                      className="h-4 w-4 accent-[#2F8F4E]"
+                    />
+                    <span className="text-xs font-semibold text-[#173B28]">
+                      {t("auth.confidential.doNotContact", {
+                        defaultValue: "Do not contact me externally",
+                      })}
+                    </span>
+                  </label>
+
+                  <div>
+                    <select
+                      disabled={
+                        prefSaving ||
+                        confidentialProfile.safe_contact_preferences.do_not_contact
+                      }
+                      value={confidentialProfile.safe_contact_preferences.preferred_method}
+                      onChange={(e) =>
+                        void handleSaveSafeContactPrefs({
+                          ...confidentialProfile.safe_contact_preferences,
+                          preferred_method: e.target.value as SafeContactMethod,
+                        })
+                      }
+                      aria-label={t("auth.confidential.preferredMethod", {
+                        defaultValue: "Preferred contact method",
+                      })}
+                      className="w-full rounded-lg border border-[#DDE8DC] bg-[#FAFBF7] px-3 py-2 text-xs font-semibold text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                    >
+                      <option value="in_app_only">In-app updates only</option>
+                      <option value="email">Email (verified)</option>
+                      <option value="sms">SMS (verified)</option>
+                      <option value="phone">Phone call</option>
+                      <option value="none">None / Do not contact</option>
+                    </select>
+                  </div>
+                </div>
+                {prefStatus && (
+                  <p className="mt-2 text-xs font-medium text-[#176B3A]">
+                    {prefStatus}
+                  </p>
+                )}
+              </div>
             </div>
           </section>
         )}
+
+        {/* Notification Preference (Mute / Notify) */}
+        <section className="mt-10">
+          <div className="mb-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+              {t("profile.notificationsSectionEyebrow", {
+                defaultValue: "ALERTS & PRIVACY",
+              })}
+            </p>
+            <h3 className="mt-1 text-lg font-semibold">
+              {t("profile.notificationsSectionTitle", {
+                defaultValue: "Notification Preferences",
+              })}
+            </h3>
+          </div>
+
+          <div className="flex flex-col gap-4 rounded-xl border border-[#DDE8DC] bg-white px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-[#173B28]">
+                {notificationsMuted
+                  ? t("report.notifications.mutedLabel", {
+                      defaultValue: "Notifications Muted",
+                    })
+                  : t("report.notifications.activeLabel", {
+                      defaultValue: "Notifications On",
+                    })}
+              </p>
+              <p className="mt-1 max-w-xl text-xs leading-5 text-[#607568]">
+                {t("profile.notificationsMuteDescription", {
+                  defaultValue:
+                    "Mute notifications to pause external alerts and keep report updates quiet inside your private report list.",
+                })}
+              </p>
+              {notifFeedback && (
+                <p className="mt-2 text-xs font-medium text-[#176B3A]">
+                  {notifFeedback}
+                </p>
+              )}
+            </div>
+
+            <button
+              type="button"
+              disabled={notifSaving}
+              onClick={() => void handleToggleNotificationMute()}
+              className={`shrink-0 rounded-lg px-4 py-2.5 text-xs font-semibold transition ${
+                notificationsMuted
+                  ? "border border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100"
+                  : "bg-[#2F8F4E] text-white hover:bg-[#176B3A]"
+              } disabled:opacity-60`}
+            >
+              {notificationsMuted
+                ? t("profile.unmuteNotifications", {
+                    defaultValue: "Enable Notifications",
+                  })
+                : t("profile.muteNotifications", {
+                    defaultValue: "Mute Notifications",
+                  })}
+            </button>
+          </div>
+        </section>
 
         {/* Support */}
         <section className="mt-10">

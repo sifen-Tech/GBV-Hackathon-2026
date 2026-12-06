@@ -242,7 +242,9 @@ export async function getRagDocument(
     }
 
     const chunks = await RagChunk.find({ documentId: document._id })
-      .select("chunkIndex sectionTitle topic content language category approved active charCount tokenEstimate embeddingModel")
+      .select(
+        "chunkIndex sectionTitle topic content language category approved active charCount tokenEstimate embeddingModel embeddingDimensions metadata",
+      )
       .sort({ chunkIndex: 1 })
       .limit(50)
       .lean();

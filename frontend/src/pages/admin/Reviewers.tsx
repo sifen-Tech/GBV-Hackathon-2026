@@ -3,6 +3,8 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Eye, MoreVertical, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { API_ROOT } from "../../api/apiConfig";
+import { getAuthToken } from "../../services/auth";
 
 interface Reviewer {
   _id?: string;
@@ -39,14 +41,14 @@ export default function Reviewers() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
-  const API_URL = "http://localhost:5000/api";
+  const API_URL = API_ROOT;
 
   const fetchReviewers = async () => {
     try {
       setLoading(true);
       setError("");
 
-      const token = localStorage.getItem("adminToken");
+      const token = localStorage.getItem("adminToken") || getAuthToken();
       if (!token) {
         setError(t("admin.common.errors.authRequired"));
         return;

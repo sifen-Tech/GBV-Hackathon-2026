@@ -31,6 +31,38 @@ async function handle<T>(res: Response): Promise<T> {
   return res.json();
 }
 
+export interface PublicAdvisorItem {
+  advisor_id: string;
+  name: string;
+  type: AdvisorType;
+  location: string;
+  working_hours: { start: string; end: string } | null;
+  available_now: boolean;
+}
+
+export interface AdvisorTypeSummary {
+  advisor_type: AdvisorType;
+  available_now: boolean;
+  active_count: number;
+  in_hours_count: number;
+  status: "available" | "active_outside_hours" | "unavailable";
+  sample_advisor_name: string | null;
+  working_hours: { start: string; end: string } | null;
+}
+
+export async function getAvailableAdvisors(): Promise<{
+  summary: Record<AdvisorType, AdvisorTypeSummary>;
+  advisors: PublicAdvisorItem[];
+}> {
+  const result = await fetch(`${API_URL}/advisors/available`, {
+    credentials: "include",
+  });
+  return handle<{
+    summary: Record<AdvisorType, AdvisorTypeSummary>;
+    advisors: PublicAdvisorItem[];
+  }>(result);
+}
+
 export async function requestAdvisor(
   _sessionId: string,
   advisorType: AdvisorType,

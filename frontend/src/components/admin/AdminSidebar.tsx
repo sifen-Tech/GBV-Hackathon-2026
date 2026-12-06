@@ -1,10 +1,13 @@
 import {
+  BookOpen,
   ChevronRight,
   Film,
   LayoutDashboard,
   LogOut,
   MessageSquare,
+  MessageSquareWarning,
   Megaphone,
+  PhoneCall,
   Scale,
   Shield,
   ShieldCheck,
@@ -65,6 +68,11 @@ const navItems = [
     icon: MessageSquare,
   },
   {
+    labelKey: "admin.navigation.chatReports",
+    path: "/admin/chat-reports",
+    icon: MessageSquareWarning,
+  },
+  {
     labelKey: "admin.navigation.civicReports",
     path: "/admin/civic",
     icon: Shield,
@@ -73,6 +81,16 @@ const navItems = [
     labelKey: "admin.navigation.justiceEntries",
     path: "/admin/justice",
     icon: Scale,
+  },
+  {
+    labelKey: "admin.navigation.ragDocuments",
+    path: "/admin/rag-documents",
+    icon: BookOpen,
+  },
+  {
+    labelKey: "admin.navigation.emergencyContacts",
+    path: "/admin/emergency-contacts",
+    icon: PhoneCall,
   },
 ];
 

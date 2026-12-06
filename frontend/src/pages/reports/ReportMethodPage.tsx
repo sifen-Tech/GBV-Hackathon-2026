@@ -243,7 +243,11 @@ export default function ReportMethodPage() {
               </button>
               <button
                 type="button"
-                onClick={() => navigate("/user/report/urgent")}
+                onClick={() =>
+                  navigate("/user/report/urgent", {
+                    state: { from: "/user/report/new" },
+                  })
+                }
                 className="rounded-xl border border-red-200 bg-red-50 px-5 py-3 text-sm font-semibold text-red-800 hover:bg-red-100"
               >
                 {t("report.entry.urgentAction")}

@@ -21,6 +21,8 @@ export interface TextChunk {
   category: RagCategory;
   charCount: number;
   tokenEstimate: number;
+  pageNumber?: number | null;
+  pageEnd?: number | null;
 }
 
 export interface ChunkingOptions {
@@ -34,6 +36,8 @@ export interface ChunkingOptions {
   chunkOverlap?: number;
   /** Document-level category fallback when a section is generic. */
   defaultCategory?: RagCategory;
+  /** Optional extracted pages (e.g. from PDF) to preserve page number metadata per chunk. */
+  pages?: Array<{ pageNumber: number; text: string }>;
 }
 
 // ~4 chars/token approximation for multilingual Latin + Ethiopic scripts
@@ -45,6 +49,7 @@ interface ParsedBlock {
   kind: "heading" | "section_inline" | "paragraph";
   heading?: string;
   text: string;
+  pageNumber?: number | null;
 }
 
 function splitSentences(text: string): string[] {
@@ -317,13 +322,25 @@ export function createSemanticChunks(
       : overlapTokens * CHARS_PER_TOKEN; // 200-320 chars (~50-80 tokens)
   const defaultCategory = options.defaultCategory ?? "general_support";
 
-  const blocks = parseDocumentBlocks(normalized);
+  const blocks: ParsedBlock[] =
+    Array.isArray(options.pages) && options.pages.length > 0
+      ? options.pages.flatMap((page) => {
+          const cleanedPage = normalizeText(page.text || "");
+          if (!cleanedPage) return [];
+          return parseDocumentBlocks(cleanedPage).map((b) => ({
+            ...b,
+            pageNumber: page.pageNumber,
+          }));
+        })
+      : parseDocumentBlocks(normalized);
 
   interface SectionGroup {
     sectionTitle: string;
     paragraphs: string[];
     topic: ChunkTopic;
     category: RagCategory;
+    pageStart: number | null;
+    pageEnd: number | null;
   }
 
   const groups: SectionGroup[] = [];
@@ -346,6 +363,7 @@ export function createSemanticChunks(
       defaultCategory,
     );
 
+    const blockPage = block.pageNumber ?? null;
     const last = groups[groups.length - 1];
     const isNewInlineSection = block.kind === "section_inline";
 
@@ -368,6 +386,12 @@ export function createSemanticChunks(
       `${last.paragraphs.join("\n\n")}\n\n${block.text}`.length <= maxChars
     ) {
       last.paragraphs.push(block.text);
+      if (blockPage !== null) {
+        last.pageStart =
+          last.pageStart !== null ? Math.min(last.pageStart, blockPage) : blockPage;
+        last.pageEnd =
+          last.pageEnd !== null ? Math.max(last.pageEnd, blockPage) : blockPage;
+      }
       if (last.topic === "general_support" && topic !== "general_support") {
         last.topic = topic;
         last.category = category;
@@ -378,6 +402,8 @@ export function createSemanticChunks(
         paragraphs: [block.text],
         topic,
         category,
+        pageStart: blockPage,
+        pageEnd: blockPage,
       });
     }
   }
@@ -389,11 +415,18 @@ export function createSemanticChunks(
       "",
       defaultCategory,
     );
+    const firstPage = options.pages?.[0]?.pageNumber ?? null;
+    const lastPage =
+      options.pages && options.pages.length > 0
+        ? options.pages[options.pages.length - 1].pageNumber
+        : firstPage;
     groups.push({
       sectionTitle: "",
       paragraphs: [normalized],
       topic,
       category,
+      pageStart: firstPage,
+      pageEnd: lastPage,
     });
   }
 
@@ -420,7 +453,8 @@ export function createSemanticChunks(
             overlapChars,
           );
 
-    for (const piece of pieces) {
+    for (let pieceIdx = 0; pieceIdx < pieces.length; pieceIdx++) {
+      const piece = pieces[pieceIdx];
       const cleanPiece = piece.trim();
       const dedupeKey = cleanPiece.toLowerCase().replace(/\s+/g, " ");
       if (!cleanPiece || seenContentKeys.has(dedupeKey)) {
@@ -434,6 +468,19 @@ export function createSemanticChunks(
         group.category,
       );
 
+      let slicePageNumber = group.pageStart;
+      if (
+        group.pageStart !== null &&
+        group.pageEnd !== null &&
+        group.pageEnd > group.pageStart &&
+        pieces.length > 1
+      ) {
+        const ratio = pieceIdx / Math.max(1, pieces.length - 1);
+        slicePageNumber = Math.round(
+          group.pageStart + ratio * (group.pageEnd - group.pageStart),
+        );
+      }
+
       finalChunks.push({
         chunkIndex: finalChunks.length,
         content: cleanPiece,
@@ -443,6 +490,8 @@ export function createSemanticChunks(
         category,
         charCount: cleanPiece.length,
         tokenEstimate: Math.max(1, Math.ceil(cleanPiece.length / CHARS_PER_TOKEN)),
+        pageNumber: slicePageNumber,
+        pageEnd: pieces.length === 1 ? group.pageEnd : slicePageNumber,
       });
     }
   }

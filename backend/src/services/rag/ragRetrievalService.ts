@@ -24,6 +24,8 @@ export interface RetrievedChunk {
   language: RagLanguage;
   category: RagCategory;
   chunkIndex: number;
+  pageNumber?: number | null;
+  pageEnd?: number | null;
   score: number;
   vectorScore: number;
   lexicalScore: number;
@@ -272,6 +274,8 @@ export async function retrieveRelevantChunks(
               language: c.language,
               category: c.category,
               chunkIndex: c.chunkIndex,
+              pageNumber: c.metadata?.pageNumber ?? null,
+              pageEnd: c.metadata?.pageEnd ?? null,
               score,
               vectorScore: Number(vectorScore.toFixed(4)),
               lexicalScore: Number(lexicalScore.toFixed(4)),
@@ -357,6 +361,8 @@ export async function retrieveRelevantChunks(
       language: chunk.language,
       category: chunk.category,
       chunkIndex: chunk.chunkIndex,
+      pageNumber: chunk.metadata?.pageNumber ?? null,
+      pageEnd: chunk.metadata?.pageEnd ?? null,
       score,
       vectorScore: Number(vectorScore.toFixed(4)),
       lexicalScore: Number(lexicalScore.toFixed(4)),
@@ -364,4 +370,140 @@ export async function retrieveRelevantChunks(
   }
 
   return selectRelevantTopK(scored, concepts.advisorSignals, topK, minScore);
+}
+
+/**
+ * Detects conflicting factual/procedural statements across retrieved chunks
+ * from distinct documents/sections covering the same topic.
+ */
+export function detectConflictingSources(chunks: RetrievedChunk[]): {
+  hasConflict: boolean;
+  conflictDetail: string | null;
+} {
+  if (chunks.length < 2) {
+    return { hasConflict: false, conflictDetail: null };
+  }
+
+  const timeUnitRegex =
+    /\b(\d{1,3})\s*(hour|hours|hr|hrs|day|days|week|weeks|ሰዓት|ቀን|ቀናት|sa'aa|guyyaa)\b/giu;
+  const costFreeRegex =
+    /\b(free of charge|free|no cost|without fee|at no fee|ነጻ|ነፃ|bilisa)\b/i;
+  const costPaidRegex =
+    /\b(fee is required|must pay|requires payment|paid service|charge a fee|service fee|ክፍያ አለው|kaffaltii)\b/i;
+  const mandatoryRegex =
+    /\b(mandatory|must report|required to report|must obtain|always required|ግዴታ)\b/i;
+  const optionalRegex =
+    /\b(not required|optional|never forced|need not report|no requirement to report|ግዴታ አይደለም|dirqama miti)\b/i;
+
+  for (let i = 0; i < chunks.length; i++) {
+    for (let j = i + 1; j < chunks.length; j++) {
+      const a = chunks[i];
+      const b = chunks[j];
+      if (a.documentId === b.documentId) continue;
+
+      const sameTopic =
+        a.category === b.category ||
+        (a.topic && b.topic && a.topic === b.topic);
+      if (!sameTopic) continue;
+
+      const aText = a.content.toLowerCase();
+      const bText = b.content.toLowerCase();
+
+      // 1. Conflicting timeframes for same domain (e.g., 48 hours vs 72 hours)
+      const aTimes = Array.from(aText.matchAll(timeUnitRegex)).map(
+        (m) => `${m[1]} ${m[2].replace(/s$/, "")}`,
+      );
+      const bTimes = Array.from(bText.matchAll(timeUnitRegex)).map(
+        (m) => `${m[1]} ${m[2].replace(/s$/, "")}`,
+      );
+      if (aTimes.length > 0 && bTimes.length > 0) {
+        const bSet = new Set(bTimes);
+        const mismatch = aTimes.find((t) => !bSet.has(t));
+        if (mismatch) {
+          return {
+            hasConflict: true,
+            conflictDetail: `"${a.documentTitle}" and "${b.documentTitle}" mention different timeframes (${mismatch} vs ${bTimes[0]}).`,
+          };
+        }
+      }
+
+      // 2. Cost contradiction (free vs fee required)
+      if (
+        (costFreeRegex.test(aText) && costPaidRegex.test(bText)) ||
+        (costPaidRegex.test(aText) && costFreeRegex.test(bText))
+      ) {
+        return {
+          hasConflict: true,
+          conflictDetail: `"${a.documentTitle}" and "${b.documentTitle}" state differing fee/cost requirements.`,
+        };
+      }
+
+      // 3. Reporting / procedural requirement contradiction (mandatory vs optional)
+      if (
+        (mandatoryRegex.test(aText) && optionalRegex.test(bText)) ||
+        (optionalRegex.test(aText) && mandatoryRegex.test(bText))
+      ) {
+        return {
+          hasConflict: true,
+          conflictDetail: `"${a.documentTitle}" and "${b.documentTitle}" differ on whether a step is mandatory or optional.`,
+        };
+      }
+    }
+  }
+
+  return { hasConflict: false, conflictDetail: null };
+}
+
+/**
+ * Checks whether the user asked about multiple distinct needs/topics where retrieved
+ * approved chunks only cover part of the request.
+ */
+export function detectPartialCoverage(
+  userMessage: string,
+  chunks: RetrievedChunk[],
+): {
+  isPartial: boolean;
+  uncoveredNeeds: AdvisorType[];
+} {
+  if (chunks.length === 0) {
+    return { isPartial: false, uncoveredNeeds: [] };
+  }
+
+  const queryConcepts = extractSemanticConcepts(userMessage);
+  const requestedNeeds = (["medical", "psychological", "legal"] as AdvisorType[]).filter(
+    (need) => queryConcepts.advisorSignals[need] > 0,
+  );
+
+  if (requestedNeeds.length < 2) {
+    return { isPartial: false, uncoveredNeeds: [] };
+  }
+
+  const coveredNeeds = new Set<AdvisorType>();
+  for (const chunk of chunks) {
+    if (
+      chunk.category === "medical" ||
+      chunk.category === "psychological" ||
+      chunk.category === "legal"
+    ) {
+      coveredNeeds.add(chunk.category);
+    }
+    const cConcepts = extractSemanticConcepts(chunk.content);
+    for (const need of requestedNeeds) {
+      const specialtyConceptId =
+        need === "legal"
+          ? "legal_rights_reporting"
+          : need === "medical"
+            ? "medical_care_injury"
+            : "psychological_trauma_support";
+      if (cConcepts.conceptIds.includes(specialtyConceptId)) {
+        coveredNeeds.add(need);
+      }
+    }
+  }
+
+  const uncoveredNeeds = requestedNeeds.filter((need) => !coveredNeeds.has(need));
+  return {
+    isPartial: uncoveredNeeds.length > 0 && coveredNeeds.size > 0,
+    uncoveredNeeds,
+  };
 }

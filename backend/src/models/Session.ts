@@ -14,6 +14,7 @@ export interface ISession extends Document {
   failed_recovery_attempts: number;
   recovery_lockout_until?: Date | null;
   language: Language;
+  notifications_muted?: boolean;
   revoked_at: Date | null;
   expires_at: Date;
   consent_accepted_at: Date | null;
@@ -81,6 +82,11 @@ const sessionSchema = new Schema<ISession>(
       enum: ["am", "om", "ti", "en"],
       required: true,
       default: "en",
+    },
+
+    notifications_muted: {
+      type: Boolean,
+      default: false,
     },
 
     revoked_at: {

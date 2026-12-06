@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { randomUUID } from "crypto";
 import type { RagLanguage } from "../../models/RagDocument";
 import {
   LANGUAGE_LABELS,
@@ -6,6 +6,9 @@ import {
   isSupportedLanguage,
   normalizeText,
 } from "./languageService";
+
+const DEFAULT_ADDIS_STT_URL =
+  "https://api.addisassistant.com/api/v1/scribe/transcribe";
 
 export type SttSupportLevel =
   | "supported"
@@ -39,16 +42,50 @@ export interface VoiceTranscriptionResult {
 }
 
 export function getActiveSttProvider():
-  | "gemini_multimodal"
+  | "addis_scribe"
   | "openai_whisper"
   | "none" {
-  if (process.env.GEMINI_API_KEY?.trim()) return "gemini_multimodal";
+  if (process.env.ADDIS_API_KEY?.trim()) return "addis_scribe";
   if (process.env.OPENAI_API_KEY?.trim()) return "openai_whisper";
   return "none";
 }
 
+function getAddisSttEndpoint(): string {
+  const explicit = process.env.ADDIS_STT_URL?.trim();
+  const baseUrl = explicit
+    ? explicit
+    : process.env.ADDIS_API_URL?.trim()
+      ? new URL("/api/v1/scribe/transcribe", process.env.ADDIS_API_URL.trim()).toString()
+      : DEFAULT_ADDIS_STT_URL;
+
+  const parsed = new URL(baseUrl);
+  const isLocalTestHost =
+    parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost";
+  if (parsed.protocol !== "https:" && !isLocalTestHost) {
+    throw new Error("ADDIS_STT_URL must use HTTPS.");
+  }
+  return parsed.toString();
+}
+
+function resolveAudioExtension(mimeType: string): { cleanMime: string; ext: string } {
+  const cleanMime = mimeType.split(";")[0].trim().toLowerCase() || "audio/webm";
+  const ext = cleanMime.includes("wav")
+    ? "wav"
+    : cleanMime.includes("mp4") || cleanMime.includes("m4a")
+      ? "m4a"
+      : cleanMime.includes("ogg")
+        ? "ogg"
+        : cleanMime.includes("mpeg") || cleanMime.includes("mp3")
+          ? "mp3"
+          : cleanMime.includes("flac")
+            ? "flac"
+            : "webm";
+  return { cleanMime, ext };
+}
+
 /**
- * Returns verified, honest capabilities for all 4 languages without overclaiming.
+ * Returns verified capabilities for all 4 languages (`en`, `am`, `om`, `ti`)
+ * using Addis AI Scribe when ADDIS_API_KEY is configured.
  */
 export function getVoiceAndLanguageCapabilities(): {
   stt_provider: string;
@@ -60,7 +97,7 @@ export function getVoiceAndLanguageCapabilities(): {
   const buildCapability = (
     language: RagLanguage,
     webSpeechLocale: string | null,
-    geminiNote: string,
+    addisNote: string,
     whisperSupported: boolean,
     whisperNote: string,
     ttsNote: string,
@@ -68,15 +105,12 @@ export function getVoiceAndLanguageCapabilities(): {
     let stt_server_supported = false;
     let stt_support_level: SttSupportLevel = "unconfigured";
     let stt_note =
-      "No server STT provider configured (set GEMINI_API_KEY). Users can type or use browser dictation where supported.";
+      "No server STT provider configured (set ADDIS_API_KEY). Users can type or edit text manually.";
 
-    if (sttProvider === "gemini_multimodal") {
+    if (sttProvider === "addis_scribe") {
       stt_server_supported = true;
-      stt_support_level =
-        language === "en" || language === "am"
-          ? "supported"
-          : "best_effort_review_recommended";
-      stt_note = geminiNote;
+      stt_support_level = "supported";
+      stt_note = addisNote;
     } else if (sttProvider === "openai_whisper") {
       stt_server_supported = whisperSupported;
       stt_support_level = whisperSupported ? "supported" : "unsupported";
@@ -105,7 +139,7 @@ export function getVoiceAndLanguageCapabilities(): {
       buildCapability(
         "en",
         "en-US",
-        "Supported via Gemini multimodal audio transcription. User review is always available.",
+        "Supported via Addis AI Scribe speech-to-text. Review and edit before sending.",
         true,
         "Supported via OpenAI Whisper.",
         "Uses browser SpeechSynthesis when an English voice is installed on the device.",
@@ -113,7 +147,7 @@ export function getVoiceAndLanguageCapabilities(): {
       buildCapability(
         "am",
         "am-ET",
-        "Supported via Gemini multimodal audio transcription. User review/editing is recommended.",
+        "Supported via Addis AI Scribe speech-to-text. Review and edit before sending.",
         true,
         "Supported via OpenAI Whisper (accuracy may vary by dialect/noise; review recommended).",
         "Uses browser SpeechSynthesis ONLY if an Amharic (am-ET) voice is installed on the user's OS/browser.",
@@ -121,20 +155,151 @@ export function getVoiceAndLanguageCapabilities(): {
       buildCapability(
         "om",
         null,
-        "Best-effort via Gemini multimodal audio understanding (low-resource language). Users are prompted to review and edit the transcript before submitting.",
+        "Supported via Addis AI Scribe (Afaan Oromo speech-to-text). Review and edit before sending.",
         false,
-        "Not officially supported by OpenAI Whisper. Use text input or review/edit manually.",
-        "No server TTS configured; standard browsers typically lack Afaan Oromo SpeechSynthesis voices (hidden unless device reports an om voice).",
+        "Not officially supported by OpenAI Whisper. Configure ADDIS_API_KEY or type your message.",
+        "No server TTS configured; standard browsers typically lack Afaan Oromo SpeechSynthesis voices.",
       ),
       buildCapability(
         "ti",
         null,
-        "Best-effort via Gemini multimodal audio understanding (low-resource language). Users are prompted to review and edit the transcript before submitting.",
+        "Supported via Addis AI Scribe (Tigrigna speech-to-text). Review and edit before sending.",
         false,
-        "Not officially supported by OpenAI Whisper. Use text input or review/edit manually.",
-        "No server TTS configured; standard browsers typically lack Tigrigna SpeechSynthesis voices (hidden unless device reports a ti voice).",
+        "Not officially supported by OpenAI Whisper. Configure ADDIS_API_KEY or type your message.",
+        "No server TTS configured; standard browsers typically lack Tigrigna SpeechSynthesis voices.",
       ),
     ],
+  };
+}
+
+async function transcribeWithAddisScribe(params: {
+  buffer: Buffer;
+  mimeType: string;
+  preferredLanguage: RagLanguage | "auto";
+}): Promise<VoiceTranscriptionResult> {
+  const apiKey = process.env.ADDIS_API_KEY!.trim();
+  const { cleanMime, ext } = resolveAudioExtension(params.mimeType);
+  const requestId = `safepath-${randomUUID()}`;
+  const backend = process.env.ADDIS_STT_BACKEND?.trim() || "turbo";
+  const timeoutMs = Number(process.env.ADDIS_STT_TIMEOUT_MS) || 30000;
+
+  const endpoint = new URL(getAddisSttEndpoint());
+  endpoint.searchParams.set("backend", backend);
+  endpoint.searchParams.set("request_id", requestId);
+  if (
+    params.preferredLanguage !== "auto" &&
+    isSupportedLanguage(params.preferredLanguage)
+  ) {
+    endpoint.searchParams.set("language", params.preferredLanguage);
+  }
+
+  const form = new FormData();
+  const audioBlob = new Blob([new Uint8Array(params.buffer)], {
+    type: cleanMime,
+  });
+  form.append("audio", audioBlob, `recording.${ext}`);
+
+  const response = await fetch(endpoint.toString(), {
+    method: "POST",
+    headers: {
+      "x-api-key": apiKey,
+    },
+    body: form,
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+
+  const payload = (await response.json().catch(() => ({}))) as Record<
+    string,
+    any
+  >;
+
+  if (!response.ok) {
+    const apiErrMsg =
+      payload?.error?.message ||
+      payload?.message ||
+      `Addis AI Scribe HTTP ${response.status}`;
+    throw new Error(String(apiErrMsg));
+  }
+
+  let rawTranscript =
+    payload?.data?.text ??
+    payload?.text ??
+    payload?.data?.transcription ??
+    payload?.transcript ??
+    "";
+
+  // Handle asynchronous HTTP 202 Scribe jobs if ever returned for longer audio
+  if (
+    response.status === 202 &&
+    !rawTranscript &&
+    typeof payload?.data?.poll_url === "string"
+  ) {
+    const pollUrl = new URL(payload.data.poll_url, endpoint.origin).toString();
+    for (let attempt = 0; attempt < 8; attempt++) {
+      await new Promise((r) => setTimeout(r, 1500));
+      const pollRes = await fetch(pollUrl, {
+        headers: { "x-api-key": apiKey },
+        signal: AbortSignal.timeout(10000),
+      });
+      const pollJson = (await pollRes.json().catch(() => ({}))) as Record<
+        string,
+        any
+      >;
+      const status = pollJson?.data?.status;
+      if (status === "failed" || status === "error") {
+        throw new Error(
+          pollJson?.error?.message || "Addis AI Scribe transcription failed.",
+        );
+      }
+      const candidate =
+        pollJson?.data?.text ??
+        pollJson?.text ??
+        pollJson?.data?.transcription ??
+        "";
+      if (candidate || status === "completed" || status === "done") {
+        rawTranscript = candidate;
+        break;
+      }
+    }
+  }
+
+  const transcript = normalizeText(String(rawTranscript || ""));
+  const fallbackLang: RagLanguage =
+    params.preferredLanguage !== "auto" &&
+    isSupportedLanguage(params.preferredLanguage)
+      ? params.preferredLanguage
+      : "am";
+
+  const detectedLanguage: RagLanguage | null = transcript
+    ? detectLanguage(transcript, fallbackLang).language
+    : params.preferredLanguage !== "auto"
+      ? params.preferredLanguage
+      : null;
+
+  if (!transcript) {
+    return {
+      ok: false,
+      transcriptionSupported: true,
+      provider: "addis_scribe",
+      supportLevel: "supported",
+      transcript: "",
+      detectedLanguage,
+      needsReview: true,
+      message:
+        "No clear speech was detected in the recording. Please record again or type your message below.",
+    };
+  }
+
+  return {
+    ok: true,
+    transcriptionSupported: true,
+    provider: "addis_scribe",
+    supportLevel: "supported",
+    transcript,
+    detectedLanguage,
+    needsReview: true,
+    message:
+      "Transcribed via Addis AI Scribe. Please review and edit before clicking Send.",
   };
 }
 
@@ -157,102 +322,23 @@ export async function transcribeVoiceAudio(params: {
         preferredLanguage !== "auto" ? preferredLanguage : null,
       needsReview: true,
       message:
-        "Server speech-to-text is not configured (GEMINI_API_KEY not set). Please review, dictate via browser (if supported), or type your message below.",
+        "Server speech-to-text is not configured (ADDIS_API_KEY not set). Please type your message below.",
     };
   }
 
-  if (provider === "gemini_multimodal") {
+  if (provider === "addis_scribe") {
     try {
-      const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!.trim());
-      const model = genAI.getGenerativeModel({
-        model: process.env.GEMINI_STT_MODEL?.trim() || "gemini-2.5-flash",
+      return await transcribeWithAddisScribe({
+        buffer,
+        mimeType,
+        preferredLanguage,
       });
-
-      const langHint =
-        preferredLanguage !== "auto" && isSupportedLanguage(preferredLanguage)
-          ? `Expected language hint: ${LANGUAGE_LABELS[preferredLanguage]} (${preferredLanguage}).`
-          : "The speaker may speak English (en), Amharic (am), Afaan Oromo (om), or Tigrigna (ti).";
-
-      const result = await model.generateContent([
-        {
-          inlineData: {
-            mimeType: mimeType.split(";")[0].trim(),
-            data: buffer.toString("base64"),
-          },
-        },
-        {
-          text: `Transcribe the spoken audio accurately in its original script and language. ${langHint}
-Return ONLY valid JSON:
-{
-  "transcript": "verbatim transcription text",
-  "detected_language": "en" | "am" | "om" | "ti"
-}
-If the audio is silent or unintelligible, return {"transcript": "", "detected_language": "en"}.`,
-        },
-      ]);
-
-      const rawText = result.response.text()?.trim() || "";
-      let transcript = "";
-      let detectedLanguage: RagLanguage | null =
-        preferredLanguage !== "auto" ? preferredLanguage : null;
-
-      try {
-        const cleaned = rawText
-          .replace(/^```(?:json)?/i, "")
-          .replace(/```$/i, "")
-          .trim();
-        const parsed = JSON.parse(cleaned);
-        transcript = normalizeText(String(parsed.transcript || ""));
-        if (isSupportedLanguage(parsed.detected_language)) {
-          detectedLanguage = parsed.detected_language;
-        }
-      } catch {
-        transcript = normalizeText(rawText);
-      }
-
-      if (transcript && !detectedLanguage) {
-        detectedLanguage = detectLanguage(transcript).language;
-      }
-
-      const activeLang = detectedLanguage ?? "en";
-      const supportLevel: SttSupportLevel =
-        activeLang === "en" || activeLang === "am"
-          ? "supported"
-          : "best_effort_review_recommended";
-
-      if (!transcript) {
-        return {
-          ok: false,
-          transcriptionSupported: true,
-          provider: "gemini_multimodal",
-          supportLevel,
-          transcript: "",
-          detectedLanguage,
-          needsReview: true,
-          message:
-            "No clear speech was detected in the recording. Please record again or type your message below.",
-        };
-      }
-
-      return {
-        ok: true,
-        transcriptionSupported: true,
-        provider: "gemini_multimodal",
-        supportLevel,
-        transcript,
-        detectedLanguage,
-        needsReview: true,
-        message:
-          supportLevel === "best_effort_review_recommended"
-            ? "Transcription generated (best-effort for this language). Please review and correct any words before sending."
-            : "Transcription ready. You can review or edit it before sending.",
-      };
     } catch (err) {
       return {
         ok: false,
         transcriptionSupported: true,
-        provider: "gemini_multimodal",
-        supportLevel: "best_effort_review_recommended",
+        provider: "addis_scribe",
+        supportLevel: "supported",
         transcript: "",
         detectedLanguage:
           preferredLanguage !== "auto" ? preferredLanguage : null,
@@ -265,7 +351,7 @@ If the audio is silent or unintelligible, return {"transcript": "", "detected_la
     }
   }
 
-  // OpenAI Whisper path: explicitly refuse unsupported om/ti rather than pretending support
+  // OpenAI Whisper fallback (used only when ADDIS_API_KEY is absent and OPENAI_API_KEY is set)
   if (preferredLanguage === "om" || preferredLanguage === "ti") {
     return {
       ok: false,
@@ -275,20 +361,12 @@ If the audio is silent or unintelligible, return {"transcript": "", "detected_la
       transcript: "",
       detectedLanguage: preferredLanguage,
       needsReview: true,
-      message: `OpenAI Whisper does not officially support ${LANGUAGE_LABELS[preferredLanguage]}. Please type your message or configure GEMINI_API_KEY.`,
+      message: `OpenAI Whisper does not officially support ${LANGUAGE_LABELS[preferredLanguage]}. Please configure ADDIS_API_KEY or type your message directly.`,
     };
   }
 
   try {
-    const cleanMime = mimeType.split(";")[0].trim() || "audio/webm";
-    const ext = cleanMime.includes("mp4")
-      ? "m4a"
-      : cleanMime.includes("ogg")
-        ? "ogg"
-        : cleanMime.includes("mpeg")
-          ? "mp3"
-          : "webm";
-
+    const { cleanMime, ext } = resolveAudioExtension(mimeType);
     const form = new FormData();
     const audioBlob = new Blob([new Uint8Array(buffer)], { type: cleanMime });
     form.append("file", audioBlob, `recording.${ext}`);
@@ -305,14 +383,18 @@ If the audio is silent or unintelligible, return {"transcript": "", "detected_la
       body: form,
     });
 
-    const data = (await res.json()) as { text?: string; error?: { message?: string } };
+    const data = (await res.json()) as {
+      text?: string;
+      error?: { message?: string };
+    };
     if (!res.ok) {
       throw new Error(data?.error?.message || `OpenAI Whisper HTTP ${res.status}`);
     }
 
     const transcript = normalizeText(data.text || "");
     const detectedLanguage = transcript
-      ? detectLanguage(transcript, preferredLanguage === "am" ? "am" : "en").language
+      ? detectLanguage(transcript, preferredLanguage === "am" ? "am" : "en")
+          .language
       : preferredLanguage === "am"
         ? "am"
         : "en";
@@ -336,7 +418,8 @@ If the audio is silent or unintelligible, return {"transcript": "", "detected_la
       provider: "openai_whisper",
       supportLevel: "supported",
       transcript: "",
-      detectedLanguage: preferredLanguage !== "auto" ? preferredLanguage : null,
+      detectedLanguage:
+        preferredLanguage !== "auto" ? preferredLanguage : null,
       needsReview: true,
       message:
         err instanceof Error

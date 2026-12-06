@@ -658,6 +658,7 @@ export async function chatWithRagSupport(
           documentId: c.documentId,
           title: c.documentTitle,
           sectionTitle: c.sectionTitle || "",
+          pageNumber: c.pageNumber ?? null,
           category: c.category,
           language: c.language,
           chunkIndex: c.chunkIndex,
@@ -721,6 +722,8 @@ export async function chatWithRagSupport(
       clarifying_question: recResult.clarifying_question,
       immediate_danger: recResult.immediate_danger,
       insufficient_documentation: llmOutcome.insufficientDocumentation,
+      partial_coverage: llmOutcome.partialCoverage,
+      conflicting_information: llmOutcome.conflictingInformation,
       identified_needs: recResult.identified_needs,
       llm_provider: llmOutcome.provider,
     });

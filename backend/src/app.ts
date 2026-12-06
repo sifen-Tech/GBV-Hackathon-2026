@@ -29,6 +29,8 @@ import {
   adminTranslateRouter,
 } from "./modules/civic/translationRoutes";
 import ragRoutes from "./routes/ragRoutes";
+import chatReportRoutes from "./routes/chatReportRoutes";
+import savedInfoRoutes from "./routes/savedInfoRoutes";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -139,6 +141,8 @@ app.use("/api/translate", publicTranslateRouter);
 app.use("/api/admin/civic-reports", adminCivicRouter);
 app.use("/api/admin/justice", adminJusticeRouter);
 app.use("/api/admin/translate", adminTranslateRouter);
+app.use("/api/chat-reports", chatReportRoutes);
+app.use("/api/saved-info", savedInfoRoutes);
 app.use("/api", ragRoutes);
 
 export default app;

@@ -64,6 +64,8 @@ export interface Conversation {
   urgent: boolean;
   hidden_for_user: boolean;
   hidden_for_advisor: boolean;
+  blocked_by_advisor?: boolean;
+  blocked_reason?: string;
   created_at: string;
   messages: Message[];
   recommendation: Recommendation | null;
@@ -75,6 +77,14 @@ export interface Conversation {
     consent_scope: "none" | "summary" | "selected_messages";
     shared_summary?: string;
   } | null;
+  shared_advisor_contexts?: Array<{
+    share_id: string;
+    source_advisor_types: AdvisorType[];
+    selected_information_ids: string[];
+    shared_content: string;
+    user_consent: boolean;
+    shared_at: string;
+  }>;
 }
 
 interface ConversationResponse {

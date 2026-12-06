@@ -11,10 +11,13 @@ import {
   getAwarenessPosts,
   type AwarenessPost,
 } from "../api/awarenessApi";
+import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import { useTranslation } from "react-i18next";
+import { getAuthRole } from "../services/auth";
 
 export default function AwarenessPage() {
+  const navigate = useNavigate();
   const [posts, setPosts] = useState<AwarenessPost[]>([]);
   const { language, setLanguage } = useLanguage();
   const { t } = useTranslation();
@@ -182,6 +185,34 @@ function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
           <nav className="flex items-center justify-between rounded-2xl border border-[#2F8F4E]/30 bg-white/85 px-4 py-3 shadow-lg backdrop-blur-md">
             <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  const idx =
+                    typeof window !== "undefined" &&
+                    window.history.state &&
+                    typeof window.history.state.idx === "number"
+                      ? window.history.state.idx
+                      : 0;
+                  if (idx > 0) {
+                    navigate(-1);
+                  } else {
+                    const role = getAuthRole();
+                    navigate(
+                      role === "survivor"
+                        ? "/user/dashboard"
+                        : role === "advisor"
+                          ? "/advisor/dashboard"
+                          : "/support",
+                    );
+                  }
+                }}
+                aria-label={t("back")}
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2F8F4E]/25 bg-[#E7F1E3]/70 text-[#176B3A] transition hover:bg-[#E7F1E3]"
+              >
+                <ArrowLeft size={18} />
+              </button>
+
               <LogoMark className="h-10 w-10" />
 
               <div className="text-left">

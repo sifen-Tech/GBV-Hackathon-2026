@@ -14,7 +14,9 @@ import {
   updateReviewer,
 } from "../controllers/reviewerController";
 import {
+  adminGetEmergencyAssistanceRequests,
   adminGetEmergencyContacts,
+  adminUpdateEmergencyAssistanceRequest,
   adminUpdateEmergencyContact,
 } from "../controllers/reportController";
 
@@ -48,6 +50,8 @@ router.patch("/reviewers/:reviewer_id", adminAuthMiddleware, updateReviewer);
 router.delete("/reviewers/:reviewer_id", adminAuthMiddleware, deleteReviewer);
 router.get("/emergency-contacts", adminAuthMiddleware, adminGetEmergencyContacts);
 router.put("/emergency-contacts/:contact_id", adminAuthMiddleware, adminUpdateEmergencyContact);
+router.get("/emergency-requests", adminAuthMiddleware, adminGetEmergencyAssistanceRequests);
+router.patch("/emergency-requests/:request_id", adminAuthMiddleware, adminUpdateEmergencyAssistanceRequest);
 
 router.get("/test", adminAuthMiddleware, (req: AdminRequest, res) => {
   res.status(200).json({

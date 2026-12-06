@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
   Bell,
+  BellOff,
   FileCheck2,
   Loader2,
   Plus,
@@ -12,6 +13,7 @@ import {
   fetchMyReports,
   fetchSurvivorNotifications,
   markAllSurvivorNotificationsRead,
+  updateSurvivorNotificationPreferences,
   type ReportSummary,
 } from "../../api/reportApi";
 import {
@@ -26,6 +28,8 @@ export default function MyReportsPage() {
 
   const [reports, setReports] = useState<ReportSummary[]>([]);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
+  const [notificationsMuted, setNotificationsMuted] = useState(false);
+  const [updatingMute, setUpdatingMute] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -36,6 +40,7 @@ export default function MyReportsPage() {
         if (cancelled) return;
         setReports(list);
         setUnreadNotifications(notif.unread_count || 0);
+        setNotificationsMuted(Boolean(notif.notifications_muted));
       })
       .catch(() => {
         if (!cancelled) setError(t("report.errors.loadReportsFailed"));
@@ -57,6 +62,23 @@ export default function MyReportsPage() {
     }
   };
 
+  const handleToggleMuted = async () => {
+    try {
+      setUpdatingMute(true);
+      const next = !notificationsMuted;
+      const res = await updateSurvivorNotificationPreferences(next);
+      setNotificationsMuted(res.notifications_muted);
+    } catch {
+      setError(
+        t("report.notifications.preferenceError", {
+          defaultValue: "Unable to update notification preference right now.",
+        }),
+      );
+    } finally {
+      setUpdatingMute(false);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
       <div className="mx-auto max-w-4xl px-4 py-7 sm:px-7 sm:py-9">
@@ -73,14 +95,34 @@ export default function MyReportsPage() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => navigate("/user/report")}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#176B3A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2F8F4E]"
-          >
-            <Plus size={16} />
-            <span>{t("report.myReports.newReport")}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              disabled={updatingMute}
+              onClick={() => void handleToggleMuted()}
+              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition ${
+                notificationsMuted
+                  ? "border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100"
+                  : "border-[#DCE8D9] bg-white text-[#173B28] hover:bg-[#E7F1E3]"
+              }`}
+            >
+              {notificationsMuted ? <BellOff size={15} /> : <Bell size={15} className="text-[#2F8F4E]" />}
+              <span>
+                {notificationsMuted
+                  ? t("report.notifications.mutedLabel", { defaultValue: "Notifications Muted" })
+                  : t("report.notifications.activeLabel", { defaultValue: "Notifications On" })}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate("/user/report")}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#176B3A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2F8F4E]"
+            >
+              <Plus size={16} />
+              <span>{t("report.myReports.newReport")}</span>
+            </button>
+          </div>
         </header>
 
         {unreadNotifications > 0 && (

@@ -1,7 +1,8 @@
 import { API_BASE_URL } from "../civic/constants";
+import { getAuthToken } from "../../services/auth";
 
 function getAdminHeaders(extra?: Record<string, string>): Record<string, string> {
-  const token = localStorage.getItem("adminToken");
+  const token = localStorage.getItem("adminToken") || getAuthToken();
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     ...extra,
@@ -20,7 +21,7 @@ export async function adminFetch<T>(
   const headers = isFormData
     ? (() => {
         const h: Record<string, string> = {};
-        const token = localStorage.getItem("adminToken");
+        const token = localStorage.getItem("adminToken") || getAuthToken();
         if (token) h.Authorization = `Bearer ${token}`;
         return h;
       })()
@@ -51,7 +52,7 @@ export async function publicFetch<T>(
     : { "Content-Type": "application/json" };
 
   const token =
-    localStorage.getItem("userToken") ||
+    getAuthToken() ||
     localStorage.getItem("adminToken") ||
     "";
   if (token) {

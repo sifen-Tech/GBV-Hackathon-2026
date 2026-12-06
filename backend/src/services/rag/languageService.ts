@@ -657,6 +657,15 @@ export const LOCALIZED_STRINGS: Record<
     urgentGuidance: string;
     recommendationHeader: string;
     groundedIntro: string;
+    generalGuidanceDisclaimer: string;
+    conflictingDocsNotice: string;
+    partialCoverageNotice: (uncoveredLabels: string) => string;
+    sections: {
+      understanding: string;
+      relevantInfo: string;
+      nextSteps: string;
+      safetyInfo: string;
+    };
     advisorTitles: Record<AdvisorType, string>;
     advisorDefaultReasons: Record<AdvisorType, string>;
     advisorFromDocReason: (advisor: AdvisorType, docTitle: string) => string;
@@ -676,6 +685,18 @@ export const LOCALIZED_STRINGS: Record<
     recommendationHeader:
       "Based on what you have shared, these advisors may be able to support you.",
     groundedIntro: "Based on SafeLink's verified support documentation:",
+    generalGuidanceDisclaimer:
+      "Note: This is general informational guidance based on SafeLink's uploaded resources and does not replace professional medical, legal, or mental health advice.",
+    conflictingDocsNotice:
+      "Notice on differing sources: SafeLink's verified documents contain differing details on this point, so I cannot confirm which rule applies to your situation. Please connect with a human advisor below for accurate guidance.",
+    partialCoverageNotice: (uncoveredLabels) =>
+      `Partial coverage notice: Our verified documents cover part of your question above, but do not currently include verified guidance on ${uncoveredLabels}. A human advisor can help with the remaining details.`,
+    sections: {
+      understanding: "Understanding Your Situation",
+      relevantInfo: "Relevant Information",
+      nextSteps: "Recommended Next Steps",
+      safetyInfo: "Important Safety Information",
+    },
     advisorTitles: {
       legal: "Legal Advisor",
       psychological: "Psychological Advisor",
@@ -706,6 +727,18 @@ export const LOCALIZED_STRINGS: Record<
     recommendationHeader:
       "ባጋሩት መረጃ መሠረት፣ እነዚህ አማካሪዎች ሊረዱዎት ይችላሉ።",
     groundedIntro: "በተረጋገጡ የSafeLink የድጋፍ ሰነዶች መሠረት፦",
+    generalGuidanceDisclaimer:
+      "ማሳሰቢያ፦ ይህ መረጃ ከተረጋገጡ የSafeLink ሰነዶች የተወሰደ አጠቃላይ መመሪያ እንጂ የባለሙያ የሕክምና፣ የሕግ ወይም የአእምሮ ጤና ምክርን አይተካም።",
+    conflictingDocsNotice:
+      "የተለያዩ ምንጮች ማሳሰቢያ፦ በSafeLink የተረጋገጡ ሰነዶች በዚህ ጉዳይ ላይ የተለያየ ዝርዝር ስለሚገልጹ ትክክለኛውን ሁኔታ ለመገምገም ከዚህ በታች ካለ የሰው አማካሪ ጋር ይገናኙ።",
+    partialCoverageNotice: (uncoveredLabels) =>
+      `ከፊል መረጃ ማሳሰቢያ፦ ከላይ ያለው መረጃ የተገኘው ከተረጋገጡ ሰነዶቻችን ነው፤ ነገር ግን ስለ ${uncoveredLabels} በቂ የተረጋገጠ ሰነድ አሁን አልተገኘም። ለተጨማሪ እገዛ ከሰው አማካሪ ጋር መገናኘት ይችላሉ።`,
+    sections: {
+      understanding: "ሁኔታዎን መረዳት",
+      relevantInfo: "ተዛማጅ መረጃ",
+      nextSteps: "የሚመከሩ ቀጣይ እርምጃዎች",
+      safetyInfo: "አስፈላጊ የደህንነት መረጃ",
+    },
     advisorTitles: {
       legal: "የሕግ አማካሪ",
       psychological: "የሥነ-ልቦና አማካሪ",
@@ -736,6 +769,18 @@ export const LOCALIZED_STRINGS: Record<
     recommendationHeader:
       "Waan qooddan irratti hundaa'uun, gorsitoonni kun isin deeggaruu danda'u.",
     groundedIntro: "Galmeewwan deeggarsa SafeLink mirkanaa'an irratti hundaa'uun:",
+    generalGuidanceDisclaimer:
+      "Hubachiisa: Kun qajeelfama odeeffannoo waliigalaa galmeewwan SafeLink irraa argame malee gorsa ogeessa yaalaa, seeraa ykn xiinsammuu bakka hin bu'u.",
+    conflictingDocsNotice:
+      "Hubachiisa garaagarummaa galmeewwanii: Galmeewwan mirkanaa'an SafeLink dhimma kana irratti odeeffannoo wal-faallessu qabatanii jiru; qajeelfama sirrii argachuuf gorsaa namaa waliin wal qunnamaa.",
+    partialCoverageNotice: (uncoveredLabels) =>
+      `Hubachiisa uwwisa gartokkee: Galmeewwan keenya mirkanaa'an kutaa tokko qofa uwwisu; garuu waa'ee ${uncoveredLabels} odeeffannoo mirkanaa'e amma hin qabnu. Gorsaa namaa waliin wal qunnamuun deeggarsa guutuu argachuu dandeessu.`,
+    sections: {
+      understanding: "Haala Keessan Hubachuu",
+      relevantInfo: "Odeeffannoo Barbaachisaa",
+      nextSteps: "Tarkaanfiiwwan Itti Aanan",
+      safetyInfo: "Odeeffannoo Nageenyaa Barbaachisaa",
+    },
     advisorTitles: {
       legal: "Gorsaa Seeraa",
       psychological: "Gorsaa Xiinsammuu",
@@ -766,6 +811,18 @@ export const LOCALIZED_STRINGS: Record<
     recommendationHeader:
       "ብመሰረት ዘካፈልኩምዎ፣ እዞም ኣማኸርቲ ክድግፉኹም ይኽእሉ እዮም።",
     groundedIntro: "ብመሰረት ዝተረጋገጹ ሰነዳት ደገፍ SafeLink፦",
+    generalGuidanceDisclaimer:
+      "መተሓሳሰቢ፦ እዚ ሓበሬታ ካብ ዝተረጋገጹ ሰነዳት SafeLink ዝተወስደ ሓፈሻዊ መምርሒ እምበር ናይ ክኢላ ሕክምና፣ ሕጊ ወይ ስነ-ልቦና ምኽሪ ኣይትክእን።",
+    conflictingDocsNotice:
+      "ናይ ዝተፈላለዩ ምንጭታት መተሓሳሰቢ፦ ዝተረጋገጹ ሰነዳት SafeLink ኣብዚ ጉዳይ ዝተፈላለየ ዝርዝር ስለዘለዎም፣ ልክዕ ምኽሪ ንምርካብ ምስ ሰብኣዊ ኣማኻሪ ተራኸቡ።",
+    partialCoverageNotice: (uncoveredLabels) =>
+      `ናይ ክፋል ሓበሬታ መተሓሳሰቢ፦ እቲ ኣብ ላዕሊ ዘሎ ካብ ዝተረጋገጹ ሰነዳትና ዝተረኽበ እዩ፤ ግን ብዛዕባ ${uncoveredLabels} እኹል ዝተረጋገጸ ሰነድ የብልናን። ንዝተረፈ ደገፍ ምስ ሰብኣዊ ኣማኻሪ ክትራኸቡ ትኽእሉ።`,
+    sections: {
+      understanding: "ኩነታትኩም ምርዳእ",
+      relevantInfo: "ኣገዳሲ ሓበሬታ",
+      nextSteps: "ዝምከሩ ቀጸልቲ ስጉምትታት",
+      safetyInfo: "ኣገዳሲ ናይ ድሕነት ሓበሬታ",
+    },
     advisorTitles: {
       legal: "ናይ ሕጊ ኣማኻሪ",
       psychological: "ናይ ስነ-ልቦና ኣማኻሪ",

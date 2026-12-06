@@ -6,7 +6,11 @@ import {
   LOCALIZED_STRINGS,
   RagLanguage,
 } from "./languageService";
-import { RetrievedChunk } from "./ragRetrievalService";
+import {
+  RetrievedChunk,
+  detectConflictingSources,
+  detectPartialCoverage,
+} from "./ragRetrievalService";
 import { LlmRecommendationSignal } from "./advisorRecommendationService";
 import { minimizePiiForExternalLlm } from "./piiMinimizationService";
 
@@ -17,6 +21,8 @@ export interface GeneratedRagOutcome {
   answer: string;
   translatedQuery: string | null;
   insufficientDocumentation: boolean;
+  partialCoverage: boolean;
+  conflictingInformation: boolean;
   immediateDanger: boolean;
   needsClarification: boolean;
   clarifyingQuestion: string | null;
@@ -232,8 +238,8 @@ function distillRelevantGuidance(
   const selected: string[] = [];
   let totalLen = 0;
   for (const item of candidateSentences) {
-    if (selected.length >= 2) break;
-    if (totalLen > 0 && totalLen + item.text.length > 260) break;
+    if (selected.length >= 3) break;
+    if (totalLen > 0 && totalLen + item.text.length > 360) break;
     selected.push(item.text);
     totalLen += item.text.length;
   }
@@ -284,8 +290,18 @@ function buildSynthesizedFallbackReply(params: {
   userMessage: string;
   preferredLanguage: RagLanguage;
   retrievedChunks: RetrievedChunk[];
+  hasConflict: boolean;
+  partialInfo: { isPartial: boolean; uncoveredNeeds: AdvisorType[] };
+  immediateDanger: boolean;
 }): string {
-  const { userMessage, preferredLanguage, retrievedChunks } = params;
+  const {
+    userMessage,
+    preferredLanguage,
+    retrievedChunks,
+    hasConflict,
+    partialInfo,
+    immediateDanger,
+  } = params;
   const langStrings = LOCALIZED_STRINGS[preferredLanguage];
   const primaryNeeds = getPrimaryNeedsFromQuery(userMessage);
 
@@ -311,33 +327,63 @@ function buildSynthesizedFallbackReply(params: {
     primaryNeeds,
   );
 
-  const advisorHint = (() => {
-    if (openerKey === "medical" || openerKey === "psychological" || openerKey === "legal") {
+  const sections: string[] = [];
+
+  // Section 1: Understanding Your Situation
+  sections.push(`**${langStrings.sections.understanding}**\n${opener}`);
+
+  // Section 2: Relevant Information (strictly grounded + conflict/partial notes + general guidance disclaimer)
+  const infoParts: string[] = [];
+  if (distilled) {
+    infoParts.push(`${langStrings.groundedIntro} ${distilled}`);
+  }
+  if (hasConflict) {
+    infoParts.push(langStrings.conflictingDocsNotice);
+  }
+  if (partialInfo.isPartial && partialInfo.uncoveredNeeds.length > 0) {
+    const uncoveredLabels = partialInfo.uncoveredNeeds
+      .map((n) => langStrings.advisorTitles[n])
+      .join(", ");
+    infoParts.push(langStrings.partialCoverageNotice(uncoveredLabels));
+  }
+  if (
+    openerKey === "medical" ||
+    openerKey === "legal" ||
+    openerKey === "multi"
+  ) {
+    infoParts.push(langStrings.generalGuidanceDisclaimer);
+  }
+
+  if (infoParts.length > 0) {
+    sections.push(`**${langStrings.sections.relevantInfo}**\n${infoParts.join("\n\n")}`);
+  }
+
+  // Section 3: Recommended Next Steps (connect to appropriate human specialist)
+  const advisorStep = (() => {
+    if (
+      openerKey === "medical" ||
+      openerKey === "psychological" ||
+      openerKey === "legal"
+    ) {
       const title = langStrings.advisorTitles[openerKey];
       const reason = langStrings.advisorDefaultReasons[openerKey];
       return preferredLanguage === "en"
-        ? `A human ${title} can support you next—they ${reason.charAt(0).toLowerCase()}${reason.slice(1)}`
+        ? `Consider connecting with a SafeLink ${title}—they ${reason.charAt(0).toLowerCase()}${reason.slice(1)}`
         : `${title}: ${reason}`;
     }
-    if (openerKey === "multi") {
+    if (openerKey === "multi" || hasConflict || partialInfo.isPartial) {
       return langStrings.recommendationHeader;
     }
     return "";
   })();
 
-  const sections: string[] = [opener];
-
-  if (distilled) {
-    // Frame the distilled guidance naturally rather than dumping bulleted excerpts
-    if (preferredLanguage === "en") {
-      sections.push(`Based on SafeLink's verified guidance, ${distilled.charAt(0).toLowerCase()}${distilled.slice(1)}`);
-    } else {
-      sections.push(`${langStrings.groundedIntro} ${distilled}`);
-    }
+  if (advisorStep) {
+    sections.push(`**${langStrings.sections.nextSteps}**\n${advisorStep}`);
   }
 
-  if (advisorHint) {
-    sections.push(advisorHint);
+  // Section 4: Important Safety Information (ONLY when safety/urgent situation applies)
+  if (immediateDanger) {
+    sections.push(`**${langStrings.sections.safetyInfo}**\n${langStrings.urgentGuidance}`);
   }
 
   return sections.join("\n\n");
@@ -366,6 +412,8 @@ export async function generateGroundedRagResponse(params: {
       answer: langStrings.vagueHelpResponse,
       translatedQuery: null,
       insufficientDocumentation: false,
+      partialCoverage: false,
+      conflictingInformation: false,
       immediateDanger: false,
       needsClarification: true,
       clarifyingQuestion: langStrings.vagueHelpResponse,
@@ -377,6 +425,12 @@ export async function generateGroundedRagResponse(params: {
   const minThreshold = Number(process.env.RAG_MIN_SCORE) || 0.34;
   const hasStrongDocs =
     retrievedChunks.length > 0 && retrievedChunks[0].score >= minThreshold;
+  const conflictCheck = hasStrongDocs
+    ? detectConflictingSources(retrievedChunks)
+    : { hasConflict: false, conflictDetail: null };
+  const partialCheck = hasStrongDocs
+    ? detectPartialCoverage(userMessage, retrievedChunks)
+    : { isPartial: false, uncoveredNeeds: [] };
 
   const addisKey = process.env.ADDIS_API_KEY?.trim();
 
@@ -387,7 +441,7 @@ export async function generateGroundedRagResponse(params: {
           ? retrievedChunks
               .map(
                 (c, i) =>
-                  `[Source ${i + 1}] Title: "${c.documentTitle}"${c.sectionTitle ? ` | Section: "${c.sectionTitle}"` : ""} | Topic: ${c.topic || c.category} | Language: ${c.language} | Relevance: ${c.score}\n${c.content}`,
+                  `[Source ${i + 1}] Title: "${c.documentTitle}"${c.sectionTitle ? ` | Section: "${c.sectionTitle}"` : ""}${c.pageNumber ? ` | Page: ${c.pageNumber}` : ""} | Topic: ${c.topic || c.category} | Language: ${c.language} | Relevance: ${c.score}\n${c.content}`,
               )
               .join("\n\n---\n\n")
           : "NO APPROVED DOCUMENTATION MATCHED THE QUERY.";
@@ -402,22 +456,30 @@ export async function generateGroundedRagResponse(params: {
         .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.content}`)
         .join("\n");
 
-      const systemInstruction = `You are SafeLink's AI Support & Advisor Recommendation Assistant (NOT a human professional).
+      const systemInstruction = `You are SafeLink's General AI Advisor Assistant (NOT a human professional).
 Strict rules:
-1. Respond ENTIRELY in ${LANGUAGE_LABELS[preferredLanguage]} (code: ${preferredLanguage}).
-2. Understand what the user is specifically asking and write a SHORT (2-4 sentences), natural, empathetic, non-judgmental response.
-3. Synthesize and summarize ONLY the relevant points from the Approved Documentation Excerpts below in your own natural phrasing. Do NOT copy-paste entire sections, raw document headers, or unrelated medical, psychological, or legal sections that the user did not ask about.
-4. Ground all factual claims strictly in the retrieved excerpts. NEVER invent facts, procedures, diagnoses, hotlines, or legal/medical claims.
-5. NEVER diagnose the user or claim to be a human doctor, lawyer, or psychologist.
-6. Distinguish carefully between (a) a vague or general help request (such as "Can I get help?", "I need help", "Can you help me?", "I have a problem", or an opening greeting without specific details) and (b) a specific question whose topic is not covered by the Approved Documentation Excerpts:
-   - For a vague or general help request: respond warmly, empathetically, and briefly (2-3 sentences); ask the user to explain what kind of help they need; tell them they can describe their situation in their own words without sharing personal identifying information (such as name, address, or phone number); do NOT assume which support category they need; do NOT retrieve or list all knowledge-base topics; do NOT recommend any advisor yet; set "needs_clarification": true, "insufficient_documentation": false, and "recommended_advisors": [].
-   - For a specific question when the Approved Documentation Excerpts are empty or do not cover the user's question: clearly state that SafeLink does not have verified documentation covering that topic, do not fabricate an answer, and set "insufficient_documentation": true.
-7. SafeLink has ONLY THREE human advisors: "legal", "psychological", "medical". The AI assistant is the first point of contact, not a fourth human advisor. Recommend ONLY the advisor(s) relevant to the user's explained situation, with a concise reason in ${LANGUAGE_LABELS[preferredLanguage]}. Recommend multiple advisors only when genuinely appropriate. Do not recommend any advisor until the user's needs are clearer.
-8. If immediate physical danger or self-harm risk is indicated, set immediate_danger=true and include urgent safety guidance WITHOUT claiming that SafeLink has contacted emergency services.
+1. Respond ENTIRELY in ${LANGUAGE_LABELS[preferredLanguage]} (code: ${preferredLanguage}). Never default to English when the user writes in another supported language.
+2. Be empathetic, trauma-informed, non-judgmental, clear, and concise for mobile/small screens.
+3. For substantive guidance (when relevant), organize the response cleanly using short Markdown headings localized in ${LANGUAGE_LABELS[preferredLanguage]} ONLY for sections that genuinely apply (do NOT force every section into every reply):
+   - "${langStrings.sections.understanding}"
+   - "${langStrings.sections.relevantInfo}"
+   - "${langStrings.sections.nextSteps}"
+   - "${langStrings.sections.safetyInfo}" (ONLY include if there is immediate danger, self-harm risk, or urgent medical/safety timeframe)
+4. Ground every factual claim strictly in the Approved Documentation Excerpts below in your own natural phrasing. Distinguish general informational guidance from professional medical, legal, or mental health advice.
+5. NEVER invent facts, procedures, diagnoses, hotlines, or legal/medical rules. NEVER diagnose or claim to be a human doctor, lawyer, or psychologist.
+6. Distinguish carefully between:
+   (a) Vague/general help requests ("Can I get help?", "I need help", "I have a problem", opening greetings): respond warmly in 2-3 sentences without forced section headings; ask what kind of help they need; remind them not to share personal identifying information; do NOT assume needs or recommend any advisor; set "needs_clarification": true, "insufficient_documentation": false, "partial_coverage": false, "conflicting_sources": false, "recommended_advisors": [].
+   (b) Out-of-scope / missing documentation: state transparently that SafeLink has no verified documentation covering that topic, do NOT fabricate an answer, set "insufficient_documentation": true.
+   (c) Partial documentation coverage: share ONLY the part clearly supported by the excerpts, state transparently what part is not covered in verified documents, and set "partial_coverage": true.
+   (d) Conflicting information across sources: acknowledge the difference transparently without guessing which rule is right, recommend connecting with a human advisor, and set "conflicting_sources": true.
+7. SafeLink has ONLY THREE human advisors: "legal", "psychological", "medical". Recommend ONLY the advisor(s) genuinely relevant to the user's explained situation, or multiple advisors when appropriate.
+8. If immediate physical danger or self-harm risk is indicated, set immediate_danger=true and include urgent safety guidance WITHOUT claiming SafeLink has contacted emergency services.
 9. Return strictly valid JSON with keys:
 {
-  "answer": "short natural synthesized response in ${preferredLanguage}",
+  "answer": "well-structured natural response in ${preferredLanguage}",
   "insufficient_documentation": boolean,
+  "partial_coverage": boolean,
+  "conflicting_sources": boolean,
   "immediate_danger": boolean,
   "needs_clarification": boolean,
   "clarifying_question": "string or null",
@@ -491,6 +553,12 @@ ${contextBlock}`;
           insufficientDocumentation: isClarifyingVagueTurn
             ? false
             : Boolean(parsed.insufficient_documentation || !hasStrongDocs),
+          partialCoverage:
+            !isClarifyingVagueTurn &&
+            Boolean(parsed.partial_coverage || partialCheck.isPartial),
+          conflictingInformation:
+            !isClarifyingVagueTurn &&
+            Boolean(parsed.conflicting_sources || conflictCheck.hasConflict),
           immediateDanger,
           needsClarification: Boolean(parsed.needs_clarification),
           clarifyingQuestion:
@@ -511,6 +579,8 @@ ${contextBlock}`;
           answer: finalAnswer,
           translatedQuery: null,
           insufficientDocumentation: false,
+          partialCoverage: partialCheck.isPartial,
+          conflictingInformation: conflictCheck.hasConflict,
           immediateDanger: heuristicDanger,
           needsClarification: false,
           clarifyingQuestion: null,
@@ -527,28 +597,39 @@ ${contextBlock}`;
   }
 
   // Deterministic, natural synthesized fallback grounded strictly in retrieved chunks
-  const parts: string[] = [];
-
-  if (heuristicDanger) {
-    parts.push(langStrings.urgentGuidance);
-  }
-
   if (!hasStrongDocs) {
-    parts.push(langStrings.insufficientDocs);
-  } else {
-    parts.push(
-      buildSynthesizedFallbackReply({
-        userMessage,
-        preferredLanguage,
-        retrievedChunks,
-      }),
-    );
+    const fallbackParts: string[] = [];
+    if (heuristicDanger) {
+      fallbackParts.push(`**${langStrings.sections.safetyInfo}**\n${langStrings.urgentGuidance}`);
+    }
+    fallbackParts.push(langStrings.insufficientDocs);
+    return {
+      answer: fallbackParts.join("\n\n"),
+      translatedQuery: null,
+      insufficientDocumentation: true,
+      partialCoverage: false,
+      conflictingInformation: false,
+      immediateDanger: heuristicDanger,
+      needsClarification: false,
+      clarifyingQuestion: null,
+      llmRecommendations: [],
+      provider: "grounded_fallback",
+    };
   }
 
   return {
-    answer: parts.join("\n\n"),
+    answer: buildSynthesizedFallbackReply({
+      userMessage,
+      preferredLanguage,
+      retrievedChunks,
+      hasConflict: conflictCheck.hasConflict,
+      partialInfo: partialCheck,
+      immediateDanger: heuristicDanger,
+    }),
     translatedQuery: null,
-    insufficientDocumentation: !hasStrongDocs,
+    insufficientDocumentation: false,
+    partialCoverage: partialCheck.isPartial,
+    conflictingInformation: conflictCheck.hasConflict,
     immediateDanger: heuristicDanger,
     needsClarification: false,
     clarifyingQuestion: null,

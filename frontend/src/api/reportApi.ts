@@ -220,11 +220,118 @@ export interface ReportAuditEntry {
   created_at: string;
 }
 
+export interface EmergencyAssistanceRequestItem {
+  request_id: string;
+  contact_id: string;
+  sector_name: string;
+  sector_key: string;
+  message?: string;
+  location_text?: string;
+  preferred_safe_contact?: string;
+  safelink_id?: string | null;
+  account_type?: "anonymous" | "confidential" | null;
+  status: "pending" | "acknowledged" | "dispatched" | "resolved";
+  admin_notes?: string;
+  handled_by_admin_id?: string | null;
+  handled_at?: string | null;
+  created_at: string;
+}
+
 export async function fetchEmergencyContacts(): Promise<EmergencyContactItem[]> {
   const res = await reportAxios.get<{ contacts: EmergencyContactItem[] }>(
     "/reports/emergency-contacts",
   );
   return res.data.contacts || [];
+}
+
+export async function submitEmergencyAssistanceRequest(payload: {
+  contact_id: string;
+  message: string;
+  location_text?: string;
+  preferred_safe_contact?: string;
+}): Promise<{
+  message: string;
+  request: EmergencyAssistanceRequestItem;
+}> {
+  const res = await reportAxios.post<{
+    success: boolean;
+    message: string;
+    request: EmergencyAssistanceRequestItem;
+  }>("/reports/emergency-assistance", payload);
+  return {
+    message: res.data.message,
+    request: res.data.request,
+  };
+}
+
+function getAdminHeaders(): Record<string, string> {
+  const token = localStorage.getItem("adminToken") || getAuthToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+export async function adminFetchEmergencyContacts(): Promise<
+  Array<EmergencyContactItem & { active?: boolean; sort_order?: number }>
+> {
+  const res = await axios.get<{
+    contacts: Array<EmergencyContactItem & { active?: boolean; sort_order?: number }>;
+  }>(`${API_BASE}/admin/emergency-contacts`, {
+    withCredentials: true,
+    headers: getAdminHeaders(),
+  });
+  return res.data.contacts || [];
+}
+
+export async function adminSaveEmergencyContact(
+  contactId: string,
+  payload: {
+    name: string;
+    number: string;
+    availability?: string;
+    notes?: string;
+    label_key?: string;
+    active?: boolean;
+  },
+): Promise<EmergencyContactItem & { active?: boolean }> {
+  const res = await axios.put<{ contact: EmergencyContactItem & { active?: boolean } }>(
+    `${API_BASE}/admin/emergency-contacts/${encodeURIComponent(contactId)}`,
+    payload,
+    {
+      withCredentials: true,
+      headers: getAdminHeaders(),
+    },
+  );
+  return res.data.contact;
+}
+
+export async function adminFetchEmergencyRequests(): Promise<
+  EmergencyAssistanceRequestItem[]
+> {
+  const res = await axios.get<{ requests: EmergencyAssistanceRequestItem[] }>(
+    `${API_BASE}/admin/emergency-requests`,
+    {
+      withCredentials: true,
+      headers: getAdminHeaders(),
+    },
+  );
+  return res.data.requests || [];
+}
+
+export async function adminUpdateEmergencyRequestStatus(
+  requestId: string,
+  payload: {
+    status: "pending" | "acknowledged" | "dispatched" | "resolved";
+    admin_notes?: string;
+  },
+): Promise<EmergencyAssistanceRequestItem> {
+  const res = await axios.patch<{ request: EmergencyAssistanceRequestItem }>(
+    `${API_BASE}/admin/emergency-requests/${encodeURIComponent(requestId)}`,
+    payload,
+    {
+      withCredentials: true,
+      headers: getAdminHeaders(),
+    },
+  );
+  return res.data.request;
 }
 
 export async function evaluateScreening(
@@ -431,6 +538,7 @@ export async function markSurvivorReportSeen(reportId: string): Promise<void> {
 
 export async function fetchSurvivorNotifications(): Promise<{
   unread_count: number;
+  notifications_muted?: boolean;
   notifications: Array<{
     notification_id: string;
     type: string;
@@ -444,6 +552,18 @@ export async function fetchSurvivorNotifications(): Promise<{
 
 export async function markAllSurvivorNotificationsRead(): Promise<void> {
   await reportAxios.patch("/reports/notifications/read-all");
+}
+
+export async function updateSurvivorNotificationPreferences(
+  notificationsMuted: boolean,
+): Promise<{ notifications_muted: boolean }> {
+  const res = await reportAxios.patch<{
+    success: boolean;
+    notifications_muted: boolean;
+  }>("/reports/notifications/preferences", {
+    notifications_muted: notificationsMuted,
+  });
+  return { notifications_muted: Boolean(res.data.notifications_muted) };
 }
 
 export async function fetchReportAttachmentUrl(

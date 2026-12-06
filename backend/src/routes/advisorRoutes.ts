@@ -13,6 +13,7 @@ import {
   deleteAdvisor,
   getAdvisorById,
   updateAdvisor,
+  getAvailableAdvisors,
 } from "../controllers/advisorController";
 import { adminAuthMiddleware } from "../middleware/adminAuthMiddleware";
 import { advisorAuthMiddleware } from "../middleware/advisorAuthMiddleware";
@@ -99,6 +100,8 @@ router.post("/logout", advisorAuthMiddleware, logoutAdvisor);
 router.post("/forgot-password", advisorOtpRateLimiter, forgotAdvisorPassword);
 router.post("/verify-reset-otp", advisorOtpRateLimiter, verifyAdvisorResetOtp);
 router.post("/reset-password", advisorOtpRateLimiter, resetAdvisorPassword);
+
+router.get("/available", getAvailableAdvisors);
 
 router.get("/", adminAuthMiddleware, getAllAdvisors);
 router.patch("/:advisor_id/active", adminAuthMiddleware, toggleAdvisorActive);

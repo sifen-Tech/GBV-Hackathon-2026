@@ -3,7 +3,7 @@ import { randomInt } from "crypto";
 // Uppercase letters and digits excluding 0, O, 1, I, L to prevent visual confusion.
 export const UNAMBIGUOUS_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 
-export type IdPrefix = "SF" | "ADV" | "ADMIN" | "ADM" | "REV" | "RPT";
+export type IdPrefix = "SF" | "ADV" | "ADMIN" | "ADM" | "REV" | "RPT" | "EMR";
 export type AccountRole = "survivor" | "advisor" | "admin" | "reviewer";
 
 export function generateRandomChars(length: number): string {

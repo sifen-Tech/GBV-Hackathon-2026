@@ -7,7 +7,7 @@ import RagDocument, {
   type RagFileType,
 } from "../../models/RagDocument";
 import { createSemanticChunks } from "./chunkingService";
-import { extractTextFromFile } from "./documentParserService";
+import { extractStructuredFromFile } from "./documentParserService";
 import { generateEmbeddings } from "./embeddingService";
 import {
   classifyDocumentCategory,
@@ -69,12 +69,12 @@ export async function processRagDocument(
   await document.save();
 
   try {
-    // 1 & 2. Extract and normalize text
-    const extracted = await extractTextFromFile(
+    // 1 & 2. Extract and normalize text (preserving PDF page metadata when available)
+    const extracted = await extractStructuredFromFile(
       document.filePath,
       document.fileType,
     );
-    const cleaned = normalizeText(extracted);
+    const cleaned = normalizeText(extracted.text);
 
     // 3. Identify language and category
     const langDetection = detectLanguage(cleaned, document.language);
@@ -108,6 +108,7 @@ export async function processRagDocument(
     // 4. Split into meaningful, topic-coherent chunks
     const chunks = createSemanticChunks(cleaned, {
       defaultCategory: finalCategory,
+      pages: extracted.pages,
     });
     if (chunks.length === 0) {
       throw new Error("The document could not be split into meaningful text chunks.");
@@ -157,6 +158,9 @@ export async function processRagDocument(
           documentCategory: finalCategory,
           sectionTitle: chunk.sectionTitle,
           topic: chunk.topic,
+          pageNumber: chunk.pageNumber ?? null,
+          pageEnd: chunk.pageEnd ?? null,
+          pageCount: extracted.pageCount ?? null,
         },
       })),
     );
@@ -189,9 +193,18 @@ export async function syncChunkMetadataForDocument(
       $set: {
         documentTitle: document.title,
         language: document.language,
-        category: document.category,
         approved: document.approved,
         active: document.active,
+        "metadata.documentCategory": document.category,
+      },
+    },
+  );
+  // Only update chunk-level category fallback when the chunk had generic topic
+  await RagChunk.updateMany(
+    { documentId: document._id, topic: "general_support" },
+    {
+      $set: {
+        category: document.category,
       },
     },
   );

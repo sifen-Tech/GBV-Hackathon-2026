@@ -188,7 +188,7 @@ router.delete(
     const safeConversation = sanitizeConversationForClient(conversation, actorRole);
     const io = getIO();
     if (io) {
-      io.to(id).emit("conversation_cleared", { conversation_id: id });
+      io.to(id).to(`user-advisor:${id}`).emit("conversation_cleared", { conversation_id: id });
       io.to(`user:${conversation.session_id}`).emit("conversation_updated", {
         conversation_id: id,
       });
@@ -522,7 +522,7 @@ router.delete("/:id", async (req, res) => {
 
     const io = getIO();
     if (io) {
-      io.to(id).emit("conversation_deleted", { conversation_id: id });
+      io.to(id).to(`user-advisor:${id}`).emit("conversation_deleted", { conversation_id: id });
       io.to(`user:${actor.id}`).emit("conversation_deleted", {
         conversation_id: id,
       });
@@ -593,6 +593,14 @@ router.post(
 
     const conversation = req.authorizedConversation!;
 
+    if (conversation.blocked_by_advisor) {
+      return res.status(403).json({
+        success: false,
+        message:
+          "This conversation has been restricted by the advisor and reported for administrator review.",
+      });
+    }
+
     normalizeMessages(conversation);
 
     if (reply_to) {
@@ -647,7 +655,7 @@ router.post(
     const safeMessage = sanitizeMessageForClient(newMessage, id);
     const io = getIO();
     if (io) {
-      io.to(id).emit("new_message", {
+      io.to(id).to(`user-advisor:${id}`).emit("new_message", {
         conversation_id: id,
         message: safeMessage,
       });
@@ -703,6 +711,14 @@ router.patch(
     }
 
     const conversation = req.authorizedConversation!;
+
+    if (conversation.blocked_by_advisor) {
+      return res.status(403).json({
+        success: false,
+        message:
+          "This conversation has been restricted by the advisor and reported for administrator review.",
+      });
+    }
 
     normalizeMessages(conversation);
 
@@ -832,7 +848,7 @@ router.delete(
     const safeConversation = sanitizeConversationForClient(conversation, sender);
     const io = getIO();
     if (io) {
-      io.to(id).emit("message_deleted_for_everyone", {
+      io.to(id).to(`user-advisor:${id}`).emit("message_deleted_for_everyone", {
         conversation_id: id,
         message_id: messageId,
       });
@@ -921,7 +937,7 @@ router.delete(
     const io = getIO();
     if (io) {
       for (const messageId of ids) {
-        io.to(id).emit("message_deleted_for_everyone", {
+        io.to(id).to(`user-advisor:${id}`).emit("message_deleted_for_everyone", {
           conversation_id: id,
           message_id: messageId,
         });
