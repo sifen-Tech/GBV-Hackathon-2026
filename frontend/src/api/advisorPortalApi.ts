@@ -1,7 +1,8 @@
 import type { AdvisorProfile } from "../types/advisorAuth";
 import type { Conversation } from "../types/advisor";
+import { API_ROOT } from "./apiConfig";
 
-const BASE_URL = "/api/advisor-portal";
+const BASE_URL = `${API_ROOT}/advisor-portal`;
 
 function authHeaders(token: string) {
   return { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
@@ -17,14 +18,16 @@ export function getMyConversations(
   token: string
 ): Promise<{ conversations: Conversation[] }> {
   return fetch(`${BASE_URL}/conversations`, {
+    credentials: "include",
     headers: authHeaders(token),
   }).then(handle<{ conversations: Conversation[] }>);
 }
 
 export function getMyProfile(token: string): Promise<{ advisor: AdvisorProfile }> {
-  return fetch(`${BASE_URL}/profile`, { headers: authHeaders(token) }).then(
-    handle<{ advisor: AdvisorProfile }>
-  );
+  return fetch(`${BASE_URL}/profile`, {
+    credentials: "include",
+    headers: authHeaders(token),
+  }).then(handle<{ advisor: AdvisorProfile }>);
 }
 
 export function updateMyProfile(
@@ -35,6 +38,7 @@ export function updateMyProfile(
 ): Promise<{ advisor: AdvisorProfile }> {
   return fetch(`${BASE_URL}/profile`, {
     method: "PATCH",
+    credentials: "include",
     headers: authHeaders(token),
     body: JSON.stringify(updates),
   }).then(handle<{ advisor: AdvisorProfile }>);

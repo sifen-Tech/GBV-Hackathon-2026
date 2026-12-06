@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, Ban, Flag, MessageCircle, Send, User } from "lucide-react";
 import axios from "axios";
+import { API_ROOT } from "../../api/apiConfig";
+import { getAuthToken } from "../../services/auth";
 import socket, { connectSocket } from "../../services/socket";
 import ReportChatModal from "../chat/ReportChatModal";
 
@@ -71,8 +73,13 @@ export default function AdvisorUserChat({
       setLoading(true);
       setError("");
 
+      const token = getAuthToken();
       const response = await axios.get(
-        `/api/advisor/user-conversations/${conversationId}`,
+        `${API_ROOT}/advisor/user-conversations/${conversationId}`,
+        {
+          withCredentials: true,
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        },
       );
 
       const loadedConversation: Conversation =

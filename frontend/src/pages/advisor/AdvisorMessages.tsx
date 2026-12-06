@@ -67,7 +67,7 @@ function AdvisorMessages() {
   const [chatLoading, setChatLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const [search, setSearch] = useState("");
+  const [search] = useState("");
   const [messageText, setMessageText] = useState("");
 
   const [editingMessageId, setEditingMessageId] = useState<string | null>(null);

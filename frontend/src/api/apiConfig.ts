@@ -1,9 +1,7 @@
-const DEFAULT_API_BASE_URL = import.meta.env.DEV
-  ? "http://localhost:5000"
-  : "https://backend-tncs.onrender.com";
+const DEFAULT_DEPLOYED_API_URL = "https://gbv-hackathon-2026-wqi0.onrender.com";
 
 export const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || DEFAULT_API_BASE_URL
+  import.meta.env.VITE_API_URL?.trim() || DEFAULT_DEPLOYED_API_URL
 ).replace(/\/+$/, "");
 
 const apiUrl = new URL(API_BASE_URL);
@@ -17,5 +15,5 @@ if (import.meta.env.PROD && apiUrl.protocol !== "https:" && !isLoopback) {
 export const API_ROOT = `${API_BASE_URL}/api`;
 
 export const SOCKET_BASE_URL = (
-  import.meta.env.VITE_SOCKET_URL || API_BASE_URL
+  import.meta.env.VITE_SOCKET_URL?.trim() || API_BASE_URL
 ).replace(/\/+$/, "");

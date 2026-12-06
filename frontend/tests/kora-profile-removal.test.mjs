@@ -49,6 +49,6 @@ test("the intermediate route is neutral and does not create a session", () => {
   assert.match(continueSource, /sequenceComplete/);
   assert.match(continueSource, /<Navigate to="\/" replace \/>/);
   assert.doesNotMatch(continueSource, /\bfetch\s*\(|axios|createSession/i);
-  assert.match(apiConfigSource, /https:\/\/backend-tncs\.onrender\.com/);
+  assert.match(apiConfigSource, /https:\/\/gbv-hackathon-2026-wqi0\.onrender\.com/);
   assert.match(apiConfigSource, /apiUrl\.protocol !== "https:"/);
 });

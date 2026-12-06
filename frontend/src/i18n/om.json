@@ -1925,5 +1925,36 @@
       "cancel": "Dhiisi",
       "errorMissingConsent": "Maaloo wal qunnamuu dura hayyama keessan mirkaneessaa."
     }
+  },
+  "demoLogin": {
+    "title": "Seensa yaalii abbootii murtii",
+    "subtitle": "Ragaa seenumsaa garagalchuuf ykn unka seenumsaa guutuuf gahee madaallii armaan gadii keessaa tokko filadhaa.",
+    "notice": "Eenyummeessaan yaalii madaallii qofaaf. Maaloo odeeffannoo dhuunfaa dhugaa hin galchinaa.",
+    "idLabel": "Eenyummaa (ID)",
+    "passwordLabel": "Jecha darbii",
+    "copyId": "ID garagalchi",
+    "copyPassword": "Garagalchi",
+    "copied": "Garagalfame",
+    "showPassword": "Jecha darbii agarsiisi",
+    "hidePassword": "Jecha darbii dhoksi",
+    "useAccount": "Eenyummeessaa kana fayyadami",
+    "roles": {
+      "admin": "Bulchaa",
+      "advisor": "Gorsaa",
+      "reviewer": "Gamaaggamaa",
+      "survivor": "Miidhamtuu / Miidhamaa (Iccitii)"
+    },
+    "roleDescriptions": {
+      "admin": "To'annoo waltajjii, gorsitootaa fi bulchiinsa qabiyyee",
+      "advisor": "Deeggarsa haasaa, piroofaayilii fi hordoffii",
+      "reviewer": "Calallii fi tarree gamaaggama gabaasaa",
+      "survivor": "Daashboordii dhuunfaa, qajeelfama AI fi gabaasa"
+    },
+    "server": {
+      "checking": "Walqunnamtii sarvaraa mirkaneessaa jira...",
+      "waking": "Sarvaricha dammaqsaa jira, kun hanga daqiiqaa tokkoo fudhachuu danda'a.",
+      "ready": "Sarvarichi wal qunnameera",
+      "retry": "Irra deebi'i yaali"
+    }
   }
 }

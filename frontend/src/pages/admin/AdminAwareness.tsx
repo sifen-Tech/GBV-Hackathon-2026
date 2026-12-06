@@ -8,7 +8,6 @@ import {
   FileText,
   Globe2,
   Plus,
-  Trash2,
 } from "lucide-react";
 import { API_ROOT } from "../../api/apiConfig";
 

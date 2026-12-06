@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { Conversation, Message } from "./conversationApi";
+import type { Conversation } from "./conversationApi";
 import { API_ROOT } from "./apiConfig";
 
 const API_URL = `${API_ROOT}/conversations`;

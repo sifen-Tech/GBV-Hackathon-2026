@@ -406,7 +406,6 @@ export async function getPendingConversations(): Promise<
 export async function deleteConversationForAdvisor(
   conversationId: string
 ): Promise<Conversation> {
-  const token = localStorage.getItem("advisor_token");
   const response = await fetch(
     `${API_URL}/conversations/${conversationId}/advisor`,
     {

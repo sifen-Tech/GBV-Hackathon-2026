@@ -1953,5 +1953,36 @@
     "continueSupportHint": "Learn about private sessions and support options",
     "continueSupportActiveHint": "Open your private SafeLink support space",
     "returnToKora": "Return to Kora"
+  },
+  "demoLogin": {
+    "title": "Demo access for judges",
+    "subtitle": "Select any evaluation role below to copy its credentials or fill the sign-in form.",
+    "notice": "Demo accounts for evaluation only. Please do not enter real personal information.",
+    "idLabel": "ID",
+    "passwordLabel": "Password",
+    "copyId": "Copy ID",
+    "copyPassword": "Copy",
+    "copied": "Copied",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "useAccount": "Use this account",
+    "roles": {
+      "admin": "Admin",
+      "advisor": "Advisor",
+      "reviewer": "Reviewer",
+      "survivor": "Survivor (Confidential)"
+    },
+    "roleDescriptions": {
+      "admin": "Platform oversight, advisor & content management",
+      "advisor": "Case support, profile & survivor conversations",
+      "reviewer": "Intake screening & report review queue",
+      "survivor": "Private dashboard, AI guidance & reporting"
+    },
+    "server": {
+      "checking": "Checking server connection...",
+      "waking": "Waking up the server, this can take up to a minute.",
+      "ready": "Server connected",
+      "retry": "Retry"
+    }
   }
 }

@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import swaggerUi from "swagger-ui-express";
+import { swaggerSpec } from "./config/swagger";
 
 import authRoutes from "./routes/authRoutes";
 import { unifiedLogout } from "./controllers/authController";
@@ -15,7 +17,7 @@ import advisorRoutes from "./routes/advisorRoutes";
 import adminDashboardRoutes from "./routes/adminDashboard";
 import adminAdvisorConversationRoutes from "./routes/adminAdvisorConversationRoutes";
 import advisorDashboardRoutes from "./routes/Advisordashboardroutes";
-import { getAllowedFrontendOrigins } from "./config/allowedOrigins";
+import { isAllowedFrontendOrigin } from "./config/allowedOrigins";
 import {
   publicCivicRouter,
   adminCivicRouter,
@@ -60,18 +62,6 @@ app.use((req, res, next) => {
   next();
 });
 
-const configuredOrigins = (process.env.CORS_ORIGINS || process.env.FRONTEND_URL || "")
-  .split(",")
-  .map((o) => o.trim())
-  .filter(Boolean);
-
-const defaultDevOrigins = [
-  "http://localhost:5173",
-  "http://127.0.0.1:5173",
-  "http://localhost:4173",
-  "http://127.0.0.1:4173",
-];
-
 app.use(
   cors({
     origin: (origin, callback) => {
@@ -79,17 +69,7 @@ app.use(
         callback(null, true);
         return;
       }
-      const envAllowed = getAllowedFrontendOrigins();
-      const allowedOrigins = new Set([
-        ...envAllowed,
-        ...configuredOrigins,
-        ...(process.env.FRONTEND_ORIGINS ? [] : defaultDevOrigins),
-      ]);
-      if (allowedOrigins.has(origin)) {
-        callback(null, true);
-        return;
-      }
-      if (!process.env.FRONTEND_ORIGINS && process.env.NODE_ENV !== "production") {
+      if (isAllowedFrontendOrigin(origin)) {
         callback(null, true);
         return;
       }
@@ -106,6 +86,23 @@ app.get("/health", (_req, res) => {
     message: "SafeLink backend is running",
   });
 });
+
+app.get("/api-docs.json", (_req, res) => {
+  res.status(200).json(swaggerSpec);
+});
+
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    explorer: true,
+    customSiteTitle: "SafeLink API Docs",
+    swaggerOptions: {
+      persistAuthorization: true,
+      withCredentials: true,
+    },
+  }),
+);
 
 app.use("/api/auth", authRoutes);
 app.post("/logout", unifiedLogout);

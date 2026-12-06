@@ -42,5 +42,4 @@ export const CIVIC_REPORT_CATEGORIES = [
 ] as const;
 export type CivicReportCategory = (typeof CIVIC_REPORT_CATEGORIES)[number];
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+export { API_BASE_URL } from "../../api/apiConfig";

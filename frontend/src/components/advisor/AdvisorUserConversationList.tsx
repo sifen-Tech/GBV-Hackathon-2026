@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Clock, MessageCircle, User } from "lucide-react";
 import axios from "axios";
+import { API_ROOT } from "../../api/apiConfig";
+import { getAuthToken } from "../../services/auth";
 import AdvisorUserChat from "./AdvisorUserChat";
 
 type AdvisorType = "legal" | "medical" | "psychological";
@@ -55,8 +57,13 @@ export default function AdvisorUserConversationList({
       setLoading(true);
       setError("");
 
+      const token = getAuthToken();
       const response = await axios.get(
-        "/api/advisor/user-conversations",
+        `${API_ROOT}/advisor/user-conversations`,
+        {
+          withCredentials: true,
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        },
       );
 
       setConversations(response.data.conversations || []);

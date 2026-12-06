@@ -26,10 +26,7 @@ const io = new Server(httpServer, {
         callback(null, true);
         return;
       }
-      if (
-        isAllowedFrontendOrigin(origin) ||
-        (!process.env.FRONTEND_ORIGINS && process.env.NODE_ENV !== "production")
-      ) {
+      if (isAllowedFrontendOrigin(origin)) {
         callback(null, true);
         return;
       }
