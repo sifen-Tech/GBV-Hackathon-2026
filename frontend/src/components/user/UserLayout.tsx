@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Menu } from "lucide-react";
 import QuickExit from "../QuickExit";
+import LanguageSwitcher from "../LanguageSwitcher";
 import { getUserConversations } from "../../api/conversationApi";
 import { fetchSurvivorNotifications } from "../../api/reportApi";
 import UserSidebar from "./UserSidebar";
@@ -24,6 +25,13 @@ function readSessionId(): string | null {
     return null;
   }
 }
+
+const topNavLinks = [
+  { label: "common.dashboard", path: "/user/dashboard" },
+  { label: "report.nav.reportGbv", path: "/user/report" },
+  { label: "common.advisorChat", path: "/user/dashboard/chat" },
+  { label: "common.awareness", path: "/awareness" },
+];
 
 export default function UserLayout() {
   const { t } = useTranslation();
@@ -128,7 +136,7 @@ export default function UserLayout() {
   if (!hasSession) return <Outlet />;
 
   return (
-    <div className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <div className="min-h-screen bg-transparent text-[#1E262C]">
       <UserSidebar
         mobileMenuOpen={mobileMenuOpen}
         unreadMessages={unreadMessages}
@@ -142,37 +150,82 @@ export default function UserLayout() {
           type="button"
           aria-label={t("common.closeNavigation")}
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 z-40 bg-[#173B28]/35 lg:hidden"
+          className="fixed inset-0 z-40 bg-[#1E262C]/35 backdrop-blur-xs lg:hidden"
         />
       )}
 
-      <div className="min-w-0 lg:ml-[230px]">
+      <div className="min-w-0 lg:ml-[248px]">
         {logoutError && (
-          <p role="alert" className="bg-red-50 px-4 py-2 text-sm text-red-700">
+          <p role="alert" className="mx-4 mt-3 rounded-2xl border border-red-300/60 bg-red-50/80 px-4 py-2.5 text-sm text-red-800 backdrop-blur-md">
             Unable to securely log out. Please check your connection and try again.
           </p>
         )}
-        <header className="border-b border-[#DCE8D9] bg-white px-4 py-4 sm:px-5 lg:hidden">
-          <div className="flex items-center justify-between gap-3">
-            <button
-              type="button"
-              ref={menuTriggerRef}
-              aria-label={t("common.openNavigation")}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="user-dashboard-sidebar"
-              onClick={() => setMobileMenuOpen(true)}
-              className="rounded-lg p-2 text-[#176B3A] transition hover:bg-[#F4F7F2]"
+
+        {/* Clean single-row glass top bar */}
+        <header className="sticky top-0 z-30 px-4 pt-4 sm:px-7 lg:px-9">
+          <div className="glass-nav mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
+            {/* Left: Mobile menu button + Logo */}
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                ref={menuTriggerRef}
+                aria-label={t("common.openNavigation")}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="user-dashboard-sidebar"
+                onClick={() => setMobileMenuOpen(true)}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#1E262C] transition hover:bg-white/40 lg:hidden"
+              >
+                <Menu size={21} />
+              </button>
+
+              <NavLink
+                to="/user/dashboard"
+                className="flex items-center gap-2.5 rounded-full pr-2"
+              >
+                <img
+                  src="/safelink-logo.png"
+                  alt="SafeLink logo"
+                  className="h-8 w-8 object-contain"
+                />
+                <span className="text-base font-bold tracking-tight text-[#1E262C]">
+                  SafeLink
+                </span>
+              </NavLink>
+            </div>
+
+            {/* Center: Minimal centered navigation links */}
+            <nav
+              aria-label={t("common.dashboardNavigation")}
+              className="hidden items-center gap-1 md:flex"
             >
-              <Menu size={22} />
-            </button>
-            <img
-              src="/safelink-logo.png"
-              alt="SafeLink logo"
-              className="h-9 w-auto object-contain"
-            />
-            <QuickExit />
+              {topNavLinks.map((item) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.path === "/user/dashboard"}
+                  className={({ isActive }) =>
+                    `rounded-full px-3.5 py-2 text-xs font-semibold transition ${
+                      isActive
+                        ? "bg-white/55 text-[#1E262C] shadow-xs ring-1 ring-white/60"
+                        : "text-[#3D4B56] hover:bg-white/35 hover:text-[#1E262C]"
+                    }`
+                  }
+                >
+                  {t(item.label)}
+                </NavLink>
+              ))}
+            </nav>
+
+            {/* Right: Language switcher + Dark #1E262C Quick Exit pill */}
+            <div className="flex items-center gap-2">
+              <div className="hidden sm:block">
+                <LanguageSwitcher inline />
+              </div>
+              <QuickExit inline />
+            </div>
           </div>
         </header>
+
         <Outlet />
       </div>
       <FloatingRagAdvisor />

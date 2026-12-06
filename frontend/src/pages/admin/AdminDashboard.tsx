@@ -114,28 +114,28 @@ function MetricCard({
 }: MetricCardProps) {
   const { t } = useTranslation();
   return (
-    <article className="rounded-2xl border border-[#DCE9D8] bg-white p-5 shadow-[0_4px_18px_rgba(23,59,40,0.04)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(23,59,40,0.08)] sm:p-6">
+    <article className="glass-card p-5 transition duration-200 hover:-translate-y-0.5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-[#55705D]">{label}</p>
-          <p className="mt-3 text-3xl font-semibold tracking-tight text-[#173B28] sm:text-4xl">
+          <p className="text-sm font-medium text-[#455A64]">{label}</p>
+          <p className="mt-3 text-3xl font-semibold tracking-tight text-[#1E262C] sm:text-4xl">
             {formatNumber(value)}
           </p>
         </div>
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
           {icon}
         </div>
       </div>
 
       <div className="mt-5">
         <div className="flex items-center justify-between gap-3 text-xs">
-          <span className="text-[#55705D]">{supportingText}</span>
-          <span className="font-semibold tabular-nums text-[#176B3A]">
+          <span className="text-[#455A64]">{supportingText}</span>
+          <span className="font-semibold tabular-nums text-[#1E262C]">
             {progress}%
           </span>
         </div>
         <div
-          className="mt-2 h-2 overflow-hidden rounded-full bg-[#E7F1E3]"
+          className="mt-2 h-2 overflow-hidden rounded-full bg-white/40"
           role="progressbar"
           aria-label={t("admin.dashboard.progress", { label })}
           aria-valuemin={0}
@@ -143,11 +143,11 @@ function MetricCard({
           aria-valuenow={progress}
         >
           <div
-            className="h-full rounded-full bg-[#2F8F4E] transition-[width] duration-500"
+            className="h-full rounded-full bg-gradient-to-r from-[#5CE1E6] to-[#7FFFD4] transition-[width] duration-500"
             style={{ width: `${progress}%` }}
           />
         </div>
-        <p className="mt-3 text-xs leading-5 text-[#718575]">{detail}</p>
+        <p className="mt-3 text-xs leading-5 text-[#455A64]">{detail}</p>
       </div>
     </article>
   );
@@ -163,21 +163,21 @@ function DistributionSection({
   const total = items.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <section className="rounded-2xl border border-[#DCE9D8] bg-white p-5 shadow-[0_4px_18px_rgba(23,59,40,0.035)] sm:p-6">
-      <div className="flex flex-col gap-3 border-b border-[#E7F1E3] pb-5 sm:flex-row sm:items-start sm:justify-between">
+    <section className="glass-card p-5 sm:p-6">
+      <div className="flex flex-col gap-3 border-b border-white/35 pb-5 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-[#173B28]">{title}</h3>
-          <p className="mt-1 text-sm leading-6 text-[#718575]">{description}</p>
+          <h3 className="text-lg font-semibold text-[#1E262C]">{title}</h3>
+          <p className="mt-1 text-sm leading-6 text-[#455A64]">{description}</p>
         </div>
-        <span className="w-fit rounded-full bg-[#F2F7EF] px-3 py-1 text-xs font-medium text-[#176B3A]">
+        <span className="w-fit rounded-full border border-[#7FFFD4]/60 bg-white/45 px-3 py-1 text-xs font-medium text-[#1E262C]">
           {totalLabel}
         </span>
       </div>
 
       {items.length === 0 ? (
-        <p className="py-8 text-sm text-[#718575]">{emptyMessage}</p>
+        <p className="py-8 text-sm text-[#455A64]">{emptyMessage}</p>
       ) : (
-        <div className="divide-y divide-[#EEF4EB]">
+        <div className="divide-y divide-white/30">
           {items.map((item) => {
             const percentage = toPercentage(item.count, total);
 
@@ -185,23 +185,23 @@ function DistributionSection({
               <div key={item.key} className="py-4 last:pb-1">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#2F8F4E]" />
-                    <span className="truncate text-sm font-medium capitalize text-[#244C33]">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5CE1E6]" />
+                    <span className="truncate text-sm font-medium capitalize text-[#1E262C]">
                       {item.label}
                     </span>
                   </div>
                   <div className="flex shrink-0 items-center gap-3">
-                    <span className="text-sm font-semibold tabular-nums text-[#173B28]">
+                    <span className="text-sm font-semibold tabular-nums text-[#1E262C]">
                       {formatNumber(item.count)}
                     </span>
-                    <span className="w-10 text-right text-xs tabular-nums text-[#718575]">
+                    <span className="w-10 text-right text-xs tabular-nums text-[#455A64]">
                       {percentage}%
                     </span>
                   </div>
                 </div>
-                <div className="ml-5 mt-3 h-1.5 overflow-hidden rounded-full bg-[#E7F1E3]">
+                <div className="ml-5 mt-3 h-1.5 overflow-hidden rounded-full bg-white/40">
                   <div
-                    className="h-full rounded-full bg-[#2F8F4E]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#5CE1E6] to-[#7FFFD4]"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
@@ -226,16 +226,16 @@ function InsightRow({
   description: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-[#DCE9D8] bg-white p-4">
-      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E7F1E3] text-[#176B3A]">
+    <div className="glass-subcard flex items-start gap-3 p-4">
+      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="text-sm font-medium text-[#55705D]">{title}</p>
-        <p className="mt-1 text-2xl font-semibold tabular-nums text-[#173B28]">
+        <p className="text-sm font-medium text-[#455A64]">{title}</p>
+        <p className="mt-1 text-2xl font-semibold tabular-nums text-[#1E262C]">
           {formatNumber(value)}
         </p>
-        <p className="mt-1 text-xs leading-5 text-[#718575]">{description}</p>
+        <p className="mt-1 text-xs leading-5 text-[#455A64]">{description}</p>
       </div>
     </div>
   );
@@ -314,14 +314,14 @@ export default function AdminDashboard() {
 
   if (loading && !dashboard) {
     return (
-      <main className="min-h-screen bg-[#FAFBF7] px-5 py-10 text-[#173B28] sm:px-8 lg:px-10">
+      <main className="min-h-screen bg-transparent px-5 py-10 text-[#1E262C] sm:px-8 lg:px-10">
         <div className="mx-auto flex min-h-[60vh] max-w-7xl items-center justify-center">
-          <div className="text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E7F1E3] text-[#176B3A]">
+          <div className="glass-card px-8 py-7 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
               <Leaf className="h-7 w-7 animate-pulse" aria-hidden="true" />
             </div>
-            <h1 className="mt-5 text-lg font-semibold">{t("admin.dashboard.loadingTitle")}</h1>
-            <p className="mt-2 text-sm text-[#718575]">
+            <h1 className="mt-5 text-lg font-semibold text-[#1E262C]">{t("admin.dashboard.loadingTitle")}</h1>
+            <p className="mt-2 text-sm text-[#455A64]">
               {t("admin.dashboard.loadingDescription")}
             </p>
           </div>
@@ -332,20 +332,20 @@ export default function AdminDashboard() {
 
   if (error && !dashboard) {
     return (
-      <main className="min-h-screen bg-[#FAFBF7] px-5 py-10 text-[#173B28] sm:px-8 lg:px-10">
+      <main className="min-h-screen bg-transparent px-5 py-10 text-[#1E262C] sm:px-8 lg:px-10">
         <div className="mx-auto flex min-h-[60vh] max-w-xl items-center justify-center">
-          <div className="w-full rounded-2xl border border-[#DCE9D8] bg-white p-7 text-center shadow-sm sm:p-9">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FBECE7] text-[#9A4733]">
+          <div className="glass-card-elevated w-full p-7 text-center sm:p-9">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50/80 text-red-700">
               <AlertCircle className="h-6 w-6" aria-hidden="true" />
             </div>
-            <h1 className="mt-4 text-xl font-semibold text-[#173B28]">
+            <h1 className="mt-4 text-xl font-semibold text-[#1E262C]">
               {t("admin.dashboard.unavailable")}
             </h1>
-            <p className="mt-2 text-sm leading-6 text-[#718575]">{error}</p>
+            <p className="mt-2 text-sm leading-6 text-[#455A64]">{error}</p>
             <button
               type="button"
               onClick={() => void fetchDashboard()}
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#2F8F4E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#176B3A] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] focus:ring-offset-2"
+              className="glass-pill-glow mt-6 inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
               {t("admin.common.tryAgain")}
@@ -405,24 +405,24 @@ export default function AdminDashboard() {
   );
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
       <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-9 lg:px-10 lg:py-11">
-        <header className="overflow-hidden rounded-2xl border border-[#DCE9D8] bg-white shadow-[0_6px_24px_rgba(23,59,40,0.045)]">
-          <div className="h-1.5 bg-gradient-to-r from-[#176B3A] via-[#2F8F4E] to-[#B7D7AC]" />
+        <header className="glass-card-elevated overflow-hidden">
+          <div className="h-1.5 bg-gradient-to-r from-[#1E262C] via-[#5CE1E6] to-[#7FFFD4]" />
           <div className="flex flex-col gap-6 p-5 sm:p-7 lg:flex-row lg:items-end lg:justify-between lg:p-8">
             <div className="flex items-start gap-4">
-              <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#E7F1E3] text-[#176B3A] sm:flex">
+              <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4] sm:flex">
                 <Leaf className="h-7 w-7" aria-hidden="true" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E7F1E3] px-3 py-1 text-xs font-semibold text-[#176B3A]">
-                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7FFFD4]/60 bg-white/45 px-3 py-1 text-xs font-semibold text-[#1E262C]">
+                    <Sparkles className="h-3.5 w-3.5 text-[#5CE1E6]" aria-hidden="true" />
                     {t("admin.brand.administration")}
                   </span>
                   {lastUpdated && (
-                    <span className="inline-flex items-center gap-1.5 text-xs text-[#718575]">
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 text-xs text-[#455A64]">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#5CE1E6]" aria-hidden="true" />
                       {t("admin.dashboard.updated", { time: lastUpdated.toLocaleTimeString([], {
                         hour: "2-digit",
                         minute: "2-digit",
@@ -430,10 +430,10 @@ export default function AdminDashboard() {
                     </span>
                   )}
                 </div>
-                <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#173B28] sm:text-3xl lg:text-4xl">
+                <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#1E262C] sm:text-3xl lg:text-4xl">
                   {t("admin.dashboard.title")}
                 </h1>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#718575] sm:text-base">
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#455A64] sm:text-base">
                   {t("admin.dashboard.description")}
                 </p>
               </div>
@@ -443,7 +443,7 @@ export default function AdminDashboard() {
               type="button"
               onClick={() => void fetchDashboard(true)}
               disabled={refreshing}
-              className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] px-4 py-2.5 text-sm font-semibold text-[#176B3A] transition hover:border-[#2F8F4E] hover:bg-[#E7F1E3] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 lg:self-auto"
+              className="glass-pill-secondary inline-flex min-h-11 items-center justify-center gap-2 self-start px-5 py-2.5 text-sm font-semibold text-[#1E262C] disabled:cursor-not-allowed disabled:opacity-60 lg:self-auto"
             >
               <RefreshCw
                 className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`}
@@ -457,7 +457,7 @@ export default function AdminDashboard() {
         {error && (
           <div
             role="alert"
-            className="mt-5 flex items-start gap-3 rounded-xl border border-[#E8CFC5] bg-[#FFF7F3] px-4 py-3 text-sm text-[#844431]"
+            className="glass-subcard mt-5 flex items-start gap-3 border-red-300/60 bg-red-50/75 px-4 py-3 text-sm text-red-800"
           >
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <div className="flex-1">
@@ -477,17 +477,17 @@ export default function AdminDashboard() {
         <section className="mt-8 sm:mt-10" aria-labelledby="overview-heading">
           <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2F8F4E]">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#455A64]">
                 {t("admin.dashboard.atAGlance")}
               </p>
               <h2
                 id="overview-heading"
-                className="mt-1 text-xl font-semibold text-[#173B28] sm:text-2xl"
+                className="mt-1 text-xl font-semibold text-[#1E262C] sm:text-2xl"
               >
                 {t("admin.dashboard.systemOverview")}
               </h2>
             </div>
-            <p className="text-sm text-[#718575]">
+            <p className="text-sm text-[#455A64]">
               {t("admin.dashboard.currentTotals")}
             </p>
           </div>
@@ -522,23 +522,23 @@ export default function AdminDashboard() {
 
         <section className="mt-8 sm:mt-10" aria-labelledby="activity-heading">
           <div className="mb-5">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2F8F4E]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#455A64]">
               {t("admin.dashboard.activity")}
             </p>
             <h2
               id="activity-heading"
-              className="mt-1 text-xl font-semibold text-[#173B28] sm:text-2xl"
+              className="mt-1 text-xl font-semibold text-[#1E262C] sm:text-2xl"
             >
               {t("admin.dashboard.systemStatistics")}
             </h2>
-            <p className="mt-1 text-sm leading-6 text-[#718575]">
+            <p className="mt-1 text-sm leading-6 text-[#455A64]">
               {t("admin.dashboard.statisticsDescription")}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#DCE9D8] bg-white p-3 shadow-[0_4px_18px_rgba(23,59,40,0.035)] sm:p-6">
-            <div className="mb-3 flex items-center gap-2 px-2 pt-1 text-sm text-[#55705D]">
-              <Activity className="h-4 w-4 text-[#2F8F4E]" aria-hidden="true" />
+          <div className="glass-card p-3 sm:p-6">
+            <div className="mb-3 flex items-center gap-2 px-2 pt-1 text-sm text-[#455A64]">
+              <Activity className="h-4 w-4 text-[#5CE1E6]" aria-hidden="true" />
               <span>{t("admin.dashboard.currentCounts")}</span>
             </div>
             <div className="h-[280px] w-full sm:h-[330px]">
@@ -548,7 +548,7 @@ export default function AdminDashboard() {
                   margin={{ top: 12, right: 12, left: -12, bottom: 6 }}
                 >
                   <CartesianGrid
-                    stroke="#DCE9D8"
+                    stroke="rgba(255,255,255,0.45)"
                     strokeDasharray="3 5"
                     vertical={false}
                   />
@@ -556,27 +556,27 @@ export default function AdminDashboard() {
                     dataKey="name"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fontSize: 12, fill: "#718575" }}
+                    tick={{ fontSize: 12, fill: "#455A64" }}
                     dy={10}
                   />
                   <YAxis
                     allowDecimals={false}
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fontSize: 12, fill: "#718575" }}
+                    tick={{ fontSize: 12, fill: "#455A64" }}
                     width={42}
                   />
                   <Tooltip
-                    cursor={{ stroke: "#B7D7AC", strokeDasharray: "3 3" }}
+                    cursor={{ stroke: "#5CE1E6", strokeDasharray: "3 3" }}
                     contentStyle={{
-                      backgroundColor: "#173B28",
-                      border: "1px solid #2F8F4E",
-                      borderRadius: "12px",
-                      color: "#FAFBF7",
+                      backgroundColor: "#1E262C",
+                      border: "1px solid #7FFFD4",
+                      borderRadius: "14px",
+                      color: "#FFFFFF",
                       padding: "10px 14px",
-                      boxShadow: "0 8px 24px rgba(23,59,40,0.15)",
+                      boxShadow: "0 8px 24px rgba(30,38,44,0.22)",
                     }}
-                    labelStyle={{ color: "#E7F1E3", marginBottom: "4px" }}
+                    labelStyle={{ color: "#7FFFD4", marginBottom: "4px" }}
                     itemStyle={{ color: "#FFFFFF" }}
                     formatter={(value) => [value ?? 0, t("admin.dashboard.total")]}
                     labelFormatter={(label) => String(label)}
@@ -585,18 +585,18 @@ export default function AdminDashboard() {
                     type="monotone"
                     dataKey="total"
                     name={t("admin.dashboard.total")}
-                    stroke="#2F8F4E"
+                    stroke="#1E262C"
                     strokeWidth={3}
                     activeDot={{
                       r: 7,
-                      fill: "#176B3A",
-                      stroke: "#E7F1E3",
+                      fill: "#1E262C",
+                      stroke: "#7FFFD4",
                       strokeWidth: 3,
                     }}
                     dot={{
                       r: 5,
-                      fill: "#2F8F4E",
-                      stroke: "#FFFFFF",
+                      fill: "#5CE1E6",
+                      stroke: "#1E262C",
                       strokeWidth: 2,
                     }}
                   />
@@ -608,16 +608,16 @@ export default function AdminDashboard() {
 
         <section className="mt-8 sm:mt-10" aria-labelledby="distribution-heading">
           <div className="mb-5">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2F8F4E]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#455A64]">
               {t("admin.dashboard.serviceOverview")}
             </p>
             <h2
               id="distribution-heading"
-              className="mt-1 text-xl font-semibold text-[#173B28] sm:text-2xl"
+              className="mt-1 text-xl font-semibold text-[#1E262C] sm:text-2xl"
             >
               {t("admin.dashboard.serviceTitle")}
             </h2>
-            <p className="mt-1 text-sm leading-6 text-[#718575]">
+            <p className="mt-1 text-sm leading-6 text-[#455A64]">
               {t("admin.dashboard.serviceDescription")}
             </p>
           </div>
@@ -642,16 +642,16 @@ export default function AdminDashboard() {
 
         <section className="mt-8 sm:mt-10" aria-labelledby="health-heading">
           <div className="mb-5">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2F8F4E]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#455A64]">
               {t("admin.dashboard.quickChecks")}
             </p>
             <h2
               id="health-heading"
-              className="mt-1 text-xl font-semibold text-[#173B28] sm:text-2xl"
+              className="mt-1 text-xl font-semibold text-[#1E262C] sm:text-2xl"
             >
               {t("admin.dashboard.serviceHealth")}
             </h2>
-            <p className="mt-1 text-sm leading-6 text-[#718575]">
+            <p className="mt-1 text-sm leading-6 text-[#455A64]">
               {t("admin.dashboard.serviceHealthDescription")}
             </p>
           </div>
@@ -686,8 +686,8 @@ export default function AdminDashboard() {
           </div>
         </section>
 
-        <footer className="mt-10 border-t border-[#DCE9D8] pt-5">
-          <p className="text-xs leading-5 text-[#718575]">
+        <footer className="mt-10 border-t border-white/35 pt-5">
+          <p className="text-xs leading-5 text-[#455A64]">
             {t("admin.dashboard.footer")}
           </p>
         </footer>

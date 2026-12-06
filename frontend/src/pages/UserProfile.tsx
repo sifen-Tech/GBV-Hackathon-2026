@@ -282,23 +282,23 @@ function UserProfile() {
   );
 
   return (
-    <div className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <div className="min-h-screen bg-transparent text-[#1E262C]">
       {/* Header */}
-      <header className="border-b border-[#DDE8DC] bg-white/70">
+      <header className="border-b border-white/40 bg-white/25 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#455A64]">
               {t("profile.account")}
             </p>
 
-            <h1 className="mt-1 text-xl font-semibold tracking-tight">
+            <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#1E262C]">
               {t("profile.title")}
             </h1>
           </div>
 
           <button
             onClick={() => navigate("/user/dashboard")}
-            className="rounded-lg border border-[#BFD5C2] bg-white px-4 py-2 text-sm font-medium text-[#176B3A] transition hover:border-[#2F8F4E] hover:bg-[#E7F1E3]"
+            className="glass-pill-secondary px-4 py-2 text-sm font-semibold text-[#1E262C]"
           >
             {t("common.dashboard")}
           </button>
@@ -307,30 +307,30 @@ function UserProfile() {
 
       <main className="mx-auto max-w-5xl px-6 py-10">
         {/* Profile introduction */}
-        <section className="relative overflow-hidden rounded-2xl border border-[#D7E5D7] bg-white">
-          <div className="absolute left-0 top-0 h-full w-1 bg-[#2F8F4E]" />
+        <section className="glass-card-elevated relative overflow-hidden">
+          <div className="absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b from-[#7FFFD4] to-[#5CE1E6]" />
 
           <div className="flex flex-col gap-6 px-7 py-7 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-5">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E7F1E3] text-xl font-semibold text-[#176B3A]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#7FFFD4]/70 bg-[#1E262C] text-xl font-semibold text-[#7FFFD4] shadow-[0_0_16px_rgba(92,225,230,0.3)]">
                 U
               </div>
 
               <div>
-                <h2 className="text-xl font-semibold">{t("profile.user")}</h2>
+                <h2 className="text-xl font-semibold text-[#1E262C]">{t("profile.user")}</h2>
 
-                <div className="mt-1 flex items-center gap-2 text-sm text-[#607568]">
-                  <span className="h-2 w-2 rounded-full bg-[#2F8F4E]" />
+                <div className="mt-1 flex items-center gap-2 text-sm text-[#455A64]">
+                  <span className="h-2 w-2 rounded-full bg-[#5CE1E6]" />
                   {t("profile.privateAccount")}
                 </div>
               </div>
             </div>
 
             <div className="sm:text-right">
-              <p className="text-xs text-[#607568]">{t("safeLinkId")}</p>
+              <p className="text-xs text-[#455A64]">{t("safeLinkId")}</p>
 
               <div className="mt-1 flex items-center gap-2 sm:justify-end">
-                <span className="font-mono text-sm font-semibold">
+                <span className="font-mono text-sm font-semibold text-[#1E262C]">
                   {session.safelink_id}
                 </span>
 
@@ -340,14 +340,14 @@ function UserProfile() {
                   aria-label={
                     t(copied ? "sessionCreatedPage.copiedMessage" : "copySafeLinkId")
                   }
-                  className="flex h-8 w-8 items-center justify-center rounded-md border border-[#C9DCC9] text-[#2F8F4E] transition hover:bg-[#E7F1E3]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/50 bg-white/40 text-[#1E262C] transition hover:border-[#5CE1E6] hover:bg-white/60"
                 >
                   {copied ? "✓" : "⧉"}
                 </button>
               </div>
 
               {copied && (
-                <p className="mt-1 text-xs font-medium text-[#2F8F4E]">
+                <p className="mt-1 text-xs font-semibold text-[#1E262C]">
                   {t("copied")}
                 </p>
               )}
@@ -358,50 +358,50 @@ function UserProfile() {
         {/* Account information */}
         <section className="mt-10">
           <div className="mb-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#455A64]">
               {t("profile.account")}
             </p>
 
-            <h3 className="mt-1 text-lg font-semibold">{t("profile.accountInfo")}</h3>
+            <h3 className="mt-1 text-lg font-semibold text-[#1E262C]">{t("profile.accountInfo")}</h3>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-[#DDE8DC] bg-white">
-            <div className="grid grid-cols-1 gap-1 border-b border-[#DDE8DC] px-6 py-5 sm:grid-cols-2">
-              <span className="text-sm text-[#607568]">{t("safeLinkId")}</span>
+          <div className="glass-card overflow-visible">
+            <div className="grid grid-cols-1 gap-1 border-b border-white/35 px-6 py-5 sm:grid-cols-2">
+              <span className="text-sm text-[#455A64]">{t("safeLinkId")}</span>
 
-              <span className="font-mono text-sm font-medium sm:text-right">
+              <span className="font-mono text-sm font-medium text-[#1E262C] sm:text-right">
                 {session.safelink_id}
               </span>
             </div>
 
             {/* Language */}
             <div className="relative grid grid-cols-1 gap-2 px-6 py-5 sm:grid-cols-2">
-              <span className="text-sm text-[#607568]">{t("profile.preferredLanguage")}</span>
+              <span className="text-sm text-[#455A64]">{t("profile.preferredLanguage")}</span>
 
               <div className="flex items-center gap-3 sm:justify-end">
-                <span className="text-sm font-medium">
+                <span className="text-sm font-medium text-[#1E262C]">
                   {t(`language.${activeLanguage}`)}
                 </span>
 
                 <button
                   onClick={() => setShowLanguageMenu(!showLanguageMenu)}
-                  className="text-sm font-medium text-[#2F8F4E] hover:underline"
+                  className="text-sm font-semibold text-[#1E262C] underline decoration-[#5CE1E6] underline-offset-4 hover:text-[#455A64]"
                 >
                   {t("profile.change")}
                 </button>
               </div>
 
               {showLanguageMenu && (
-                <div className="absolute right-6 top-[70px] z-20 w-44 overflow-hidden rounded-lg border border-[#D5E3D5] bg-white shadow-lg">
+                <div className="glass-card-elevated absolute right-6 top-[70px] z-20 w-44 overflow-hidden">
                   {(["en", "am", "om", "ti"] as UserSession["language"][]).map(
                     (language) => (
                       <button
                         key={language}
                         onClick={() => handleLanguageChange(language)}
-                        className={`block w-full px-4 py-3 text-left text-sm transition hover:bg-[#E7F1E3] ${
+                        className={`block w-full px-4 py-3 text-left text-sm transition hover:bg-white/40 ${
                           activeLanguage === language
-                            ? "font-semibold text-[#2F8F4E]"
-                            : "text-[#173B28]"
+                            ? "bg-white/35 font-semibold text-[#1E262C]"
+                            : "text-[#455A64]"
                         }`}
                       >
                         {t(`language.${language}`)}
@@ -412,20 +412,20 @@ function UserProfile() {
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-1 border-t border-[#DDE8DC] px-6 py-5 sm:grid-cols-2">
-              <span className="text-sm text-[#607568]">{t("profile.accountType")}</span>
+            <div className="grid grid-cols-1 gap-1 border-t border-white/35 px-6 py-5 sm:grid-cols-2">
+              <span className="text-sm text-[#455A64]">{t("profile.accountType")}</span>
 
-              <span className="text-sm font-medium sm:text-right">
+              <span className="text-sm font-medium text-[#1E262C] sm:text-right">
                 {session.account_type === "confidential"
                   ? t("auth.register.confidentialCardTitle")
                   : t("auth.register.anonymousCardTitle")}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-1 border-t border-[#DDE8DC] px-6 py-5 sm:grid-cols-2">
-              <span className="text-sm text-[#607568]">{t("profile.created")}</span>
+            <div className="grid grid-cols-1 gap-1 border-t border-white/35 px-6 py-5 sm:grid-cols-2">
+              <span className="text-sm text-[#455A64]">{t("profile.created")}</span>
 
-              <span className="text-sm font-medium sm:text-right">
+              <span className="text-sm font-medium text-[#1E262C] sm:text-right">
                 {formattedDate}
               </span>
             </div>
@@ -435,34 +435,34 @@ function UserProfile() {
         {confidentialProfile && (
           <section className="mt-10">
             <div className="mb-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#455A64]">
                 {t("auth.register.confidentialCardTitle")}
               </p>
-              <h3 className="mt-1 text-lg font-semibold">
+              <h3 className="mt-1 text-lg font-semibold text-[#1E262C]">
                 {t("auth.confidential.safeContactTitle")}
               </h3>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-[#DDE8DC] bg-white px-6 py-5 text-sm">
+            <div className="glass-card px-6 py-5 text-sm">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <span className="text-xs text-[#607568]">
+                  <span className="text-xs text-[#455A64]">
                     {t("auth.confidential.email")}
                   </span>
                   <div className="mt-1 flex items-center gap-2">
-                    <span className="font-medium">
+                    <span className="font-medium text-[#1E262C]">
                       {confidentialProfile.email || t("advisorWorkspace.notProvided")}
                     </span>
                     {confidentialProfile.email &&
                       (confidentialProfile.email_verified ? (
-                        <span className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-xs font-semibold text-[#176B3A]">
+                        <span className="rounded-full border border-[#7FFFD4]/70 bg-white/50 px-2.5 py-0.5 text-xs font-semibold text-[#1E262C]">
                           {t("auth.verify.verifiedBadge")}
                         </span>
                       ) : (
                         <button
                           type="button"
                           onClick={() => handleSendVerification("email")}
-                          className="text-xs font-semibold text-[#2F8F4E] hover:underline"
+                          className="text-xs font-semibold text-[#1E262C] underline decoration-[#5CE1E6]"
                         >
                           {t("auth.verify.sendCode")}
                         </button>
@@ -471,23 +471,23 @@ function UserProfile() {
                 </div>
 
                 <div>
-                  <span className="text-xs text-[#607568]">
+                  <span className="text-xs text-[#455A64]">
                     {t("auth.confidential.phone")}
                   </span>
                   <div className="mt-1 flex items-center gap-2">
-                    <span className="font-medium">
+                    <span className="font-medium text-[#1E262C]">
                       {confidentialProfile.phone || t("advisorWorkspace.notProvided")}
                     </span>
                     {confidentialProfile.phone &&
                       (confidentialProfile.phone_verified ? (
-                        <span className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-xs font-semibold text-[#176B3A]">
+                        <span className="rounded-full border border-[#7FFFD4]/70 bg-white/50 px-2.5 py-0.5 text-xs font-semibold text-[#1E262C]">
                           {t("auth.verify.verifiedBadge")}
                         </span>
                       ) : (
                         <button
                           type="button"
                           onClick={() => handleSendVerification("phone")}
-                          className="text-xs font-semibold text-[#2F8F4E] hover:underline"
+                          className="text-xs font-semibold text-[#1E262C] underline decoration-[#5CE1E6]"
                         >
                           {t("auth.verify.sendCode")}
                         </button>
@@ -510,12 +510,12 @@ function UserProfile() {
                       setVerifyCode(e.target.value.replace(/\D/g, ""))
                     }
                     placeholder={t("auth.verify.codePlaceholder")}
-                    className="rounded-lg border border-[#BFD5C2] px-3 py-2 text-sm outline-none focus:border-[#2F8F4E]"
+                    className="glass-input px-3 py-2 text-sm text-[#1E262C]"
                   />
                   <button
                     type="submit"
                     disabled={verifyCode.length !== 6}
-                    className="rounded-lg bg-[#2F8F4E] px-4 py-2 text-xs font-semibold text-white disabled:opacity-50"
+                    className="glass-pill-glow px-5 py-2 text-xs font-semibold disabled:opacity-50"
                   >
                     {t("auth.verify.verifyButton")}
                   </button>
@@ -523,25 +523,25 @@ function UserProfile() {
               )}
 
               {verifyStatus && (
-                <p className="mt-2 text-xs font-medium text-[#2F8F4E]">
+                <p className="mt-2 text-xs font-medium text-[#1E262C]">
                   {verifyStatus}
                 </p>
               )}
               {verifyError && (
-                <p className="mt-2 text-xs font-medium text-red-600">
+                <p className="mt-2 text-xs font-medium text-red-700">
                   {verifyError}
                 </p>
               )}
 
               {/* Safe Contact & Alert Preferences */}
-              <div className="mt-6 border-t border-[#E6EFE5] pt-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#2F8F4E]">
+              <div className="mt-6 border-t border-white/35 pt-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#455A64]">
                   {t("profile.safeContactPrefsTitle", {
                     defaultValue: "Contact Safety Preferences",
                   })}
                 </p>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <label className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-[#DDE8DC] bg-[#FAFBF7] px-3.5 py-2.5">
+                  <label className="glass-subcard flex cursor-pointer items-center gap-2.5 px-3.5 py-2.5">
                     <input
                       type="checkbox"
                       disabled={prefSaving}
@@ -555,9 +555,9 @@ function UserProfile() {
                             : confidentialProfile.safe_contact_preferences.preferred_method,
                         })
                       }
-                      className="h-4 w-4 accent-[#2F8F4E]"
+                      className="h-4 w-4 accent-[#1E262C]"
                     />
-                    <span className="text-xs font-semibold text-[#173B28]">
+                    <span className="text-xs font-semibold text-[#1E262C]">
                       {t("auth.confidential.doNotContact", {
                         defaultValue: "Do not contact me externally",
                       })}
@@ -580,7 +580,7 @@ function UserProfile() {
                       aria-label={t("auth.confidential.preferredMethod", {
                         defaultValue: "Preferred contact method",
                       })}
-                      className="w-full rounded-lg border border-[#DDE8DC] bg-[#FAFBF7] px-3 py-2 text-xs font-semibold text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                      className="glass-input w-full px-3 py-2 text-xs font-semibold text-[#1E262C]"
                     >
                       <option value="in_app_only">In-app updates only</option>
                       <option value="email">Email (verified)</option>
@@ -591,7 +591,7 @@ function UserProfile() {
                   </div>
                 </div>
                 {prefStatus && (
-                  <p className="mt-2 text-xs font-medium text-[#176B3A]">
+                  <p className="mt-2 text-xs font-medium text-[#1E262C]">
                     {prefStatus}
                   </p>
                 )}
@@ -603,21 +603,21 @@ function UserProfile() {
         {/* Notification Preference (Mute / Notify) */}
         <section className="mt-10">
           <div className="mb-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#455A64]">
               {t("profile.notificationsSectionEyebrow", {
                 defaultValue: "ALERTS & PRIVACY",
               })}
             </p>
-            <h3 className="mt-1 text-lg font-semibold">
+            <h3 className="mt-1 text-lg font-semibold text-[#1E262C]">
               {t("profile.notificationsSectionTitle", {
                 defaultValue: "Notification Preferences",
               })}
             </h3>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-xl border border-[#DDE8DC] bg-white px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="glass-card flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm font-semibold text-[#173B28]">
+              <p className="text-sm font-semibold text-[#1E262C]">
                 {notificationsMuted
                   ? t("report.notifications.mutedLabel", {
                       defaultValue: "Notifications Muted",
@@ -626,14 +626,14 @@ function UserProfile() {
                       defaultValue: "Notifications On",
                     })}
               </p>
-              <p className="mt-1 max-w-xl text-xs leading-5 text-[#607568]">
+              <p className="mt-1 max-w-xl text-xs leading-5 text-[#455A64]">
                 {t("profile.notificationsMuteDescription", {
                   defaultValue:
                     "Mute notifications to pause external alerts and keep report updates quiet inside your private report list.",
                 })}
               </p>
               {notifFeedback && (
-                <p className="mt-2 text-xs font-medium text-[#176B3A]">
+                <p className="mt-2 text-xs font-medium text-[#1E262C]">
                   {notifFeedback}
                 </p>
               )}
@@ -643,10 +643,10 @@ function UserProfile() {
               type="button"
               disabled={notifSaving}
               onClick={() => void handleToggleNotificationMute()}
-              className={`shrink-0 rounded-lg px-4 py-2.5 text-xs font-semibold transition ${
+              className={`shrink-0 px-5 py-2.5 text-xs font-semibold transition ${
                 notificationsMuted
-                  ? "border border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100"
-                  : "bg-[#2F8F4E] text-white hover:bg-[#176B3A]"
+                  ? "rounded-full border border-amber-300/70 bg-amber-50/75 text-amber-900 backdrop-blur-sm hover:bg-amber-100/80"
+                  : "glass-pill-glow"
               } disabled:opacity-60`}
             >
               {notificationsMuted
@@ -663,27 +663,27 @@ function UserProfile() {
         {/* Support */}
         <section className="mt-10">
           <div className="mb-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#455A64]">
               {t("profile.support")}
             </p>
 
-            <h3 className="mt-1 text-lg font-semibold">{t("profile.yourAdvisor")}</h3>
+            <h3 className="mt-1 text-lg font-semibold text-[#1E262C]">{t("profile.yourAdvisor")}</h3>
           </div>
 
           {selectedAdvisor ? (
-            <div className="rounded-xl border border-[#DDE8DC] bg-white px-6 py-6">
+            <div className="glass-card px-6 py-6">
               <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#E7F1E3] text-lg font-semibold text-[#176B3A]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-lg font-semibold text-[#7FFFD4]">
                     {advisorInfo[selectedAdvisor].symbol}
                   </div>
 
                   <div>
-                    <h4 className="font-semibold">
+                    <h4 className="font-semibold text-[#1E262C]">
                       {t(advisorInfo[selectedAdvisor].title)}
                     </h4>
 
-                    <p className="mt-1 text-sm text-[#607568]">
+                    <p className="mt-1 text-sm text-[#455A64]">
                       {t(advisorInfo[selectedAdvisor].description)}
                     </p>
                   </div>
@@ -692,14 +692,14 @@ function UserProfile() {
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <button
                     onClick={handleChangeAdvisor}
-                    className="rounded-lg border border-[#BFD5C2] px-4 py-2.5 text-sm font-medium text-[#176B3A] transition hover:bg-[#E7F1E3]"
+                    className="glass-pill-secondary px-4 py-2.5 text-sm font-medium text-[#1E262C]"
                   >
                     {t("profile.changeAdvisor")}
                   </button>
 
                   <button
                     onClick={handleOpenChat}
-                    className="rounded-lg bg-[#2F8F4E] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#176B3A]"
+                    className="glass-pill-glow px-5 py-2.5 text-sm font-medium"
                   >
                     {t("profile.openChat")}
                   </button>
@@ -707,14 +707,14 @@ function UserProfile() {
               </div>
             </div>
           ) : (
-            <div className="rounded-xl border border-[#DDE8DC] bg-white px-6 py-6">
-              <p className="text-sm text-[#607568]">
+            <div className="glass-card px-6 py-6">
+              <p className="text-sm text-[#455A64]">
                 {t("profile.noAdvisor")}
               </p>
 
               <button
                 onClick={() => navigate("/user/dashboard")}
-                className="mt-4 text-sm font-semibold text-[#2F8F4E] hover:underline"
+                className="mt-4 text-sm font-semibold text-[#1E262C] underline decoration-[#5CE1E6] underline-offset-4"
               >
                 {t("profile.findAdvisor")}
               </button>
@@ -725,24 +725,24 @@ function UserProfile() {
         {/* Session security */}
         <section className="mt-10">
           <div className="mb-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#455A64]">
               {t("profile.security")}
             </p>
 
-            <h3 className="mt-1 text-lg font-semibold">{t("profile.sessionSecurity")}</h3>
+            <h3 className="mt-1 text-lg font-semibold text-[#1E262C]">{t("profile.sessionSecurity")}</h3>
           </div>
 
-          <div className="flex items-start gap-4 rounded-xl border border-[#CFE2D1] bg-[#E7F1E3]/60 px-6 py-5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#2F8F4E] shadow-sm">
+          <div className="glass-subcard flex items-start gap-4 px-6 py-5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#7FFFD4]/70 bg-[#1E262C] text-[#7FFFD4] shadow-sm">
               ✓
             </div>
 
             <div>
-              <p className="text-sm font-semibold text-[#176B3A]">
+              <p className="text-sm font-semibold text-[#1E262C]">
                 {t("profile.sessionActive")}
               </p>
 
-              <p className="mt-1 max-w-2xl text-sm leading-6 text-[#607568]">
+              <p className="mt-1 max-w-2xl text-sm leading-6 text-[#455A64]">
                 {t("profile.sessionActiveDescription")}
               </p>
             </div>
@@ -750,16 +750,14 @@ function UserProfile() {
         </section>
 
         {/* Privacy */}
-        <section className="mt-10 border-t border-[#DDE8DC] pt-8">
+        <section className="mt-10 border-t border-white/35 pt-8">
           <div className="flex items-start gap-4">
-            
-
             <div>
-              <h3 className="text-sm font-semibold">
+              <h3 className="text-sm font-semibold text-[#1E262C]">
                 {t("profile.keepIdPrivate")}
               </h3>
 
-              <p className="mt-1 max-w-2xl text-sm leading-6 text-[#607568]">
+              <p className="mt-1 max-w-2xl text-sm leading-6 text-[#455A64]">
                 {t("profile.idWarning")}
               </p>
             </div>
@@ -767,10 +765,10 @@ function UserProfile() {
         </section>
 
         {/* Logout */}
-        <div className="mt-8 border-t border-[#DDE8DC] pt-6">
+        <div className="mt-8 border-t border-white/35 pt-6">
           <button
             onClick={handleLogout}
-            className="text-sm font-medium text-red-600 transition hover:text-red-700 hover:underline"
+            className="text-sm font-medium text-red-700 transition hover:text-red-800 hover:underline"
           >
             {t("common.logOut")}
           </button>

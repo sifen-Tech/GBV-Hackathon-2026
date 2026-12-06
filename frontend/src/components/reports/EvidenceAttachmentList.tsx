@@ -50,7 +50,7 @@ export default function EvidenceAttachmentList({
 
   if (attachments.length === 0) {
     return (
-      <p className="text-sm text-[#607568]">
+      <p className="text-sm text-[#495863]">
         {t("report.evidence.noneAttached")}
       </p>
     );
@@ -83,21 +83,21 @@ export default function EvidenceAttachmentList({
       {attachments.map((att) => (
         <div
           key={att.attachment_id}
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2.5"
+          className="glass-subcard flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E7F1E3] text-[#176B3A]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/50 bg-white/45 text-[#1E262C]">
               <CategoryIcon category={att.category} />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-[#173B28]">
+              <p className="truncate text-sm font-medium text-[#1E262C]">
                 {att.display_name}
               </p>
-              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#607568]">
+              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#495863]">
                 <span>{formatSize(att.size_bytes)}</span>
                 {att.exif_stripped && (
-                  <span className="inline-flex items-center gap-1 text-[#176B3A]">
-                    <ShieldCheck size={12} aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1 text-[#1E262C] font-medium">
+                    <ShieldCheck size={12} aria-hidden="true" className="text-[#5CE1E6]" />
                     {t("report.evidence.metadataRemoved")}
                   </span>
                 )}
@@ -110,7 +110,7 @@ export default function EvidenceAttachmentList({
               type="button"
               onClick={() => void handleOpen(att.attachment_id)}
               disabled={openingId === att.attachment_id}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE8D9] bg-white px-3 py-1.5 text-xs font-semibold text-[#176B3A] transition hover:border-[#2F8F4E] hover:bg-[#E7F1E3] disabled:opacity-50"
+              className="glass-pill-secondary min-h-[36px] gap-1.5 px-3.5 py-1.5 text-xs disabled:opacity-50"
             >
               {openingId === att.attachment_id ? (
                 <Loader2 size={13} className="animate-spin" />

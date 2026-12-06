@@ -20,7 +20,7 @@ export default function RagMessageRenderer({
     .filter(Boolean);
 
   return (
-    <div className="space-y-2.5 text-[13px] leading-relaxed text-[#173B28]">
+    <div className="space-y-2.5 text-[13px] leading-relaxed text-[#1E262C]">
       {blocks.map((block, blockIdx) => {
         const lines = block
           .split("\n")
@@ -58,7 +58,7 @@ export default function RagMessageRenderer({
             {heading && (
               <p
                 className={`mb-1 text-[11px] font-bold uppercase tracking-wide ${
-                  isSafetySection ? "text-red-800" : "text-[#176B3A]"
+                  isSafetySection ? "text-red-800" : "text-[#1E262C]"
                 }`}
               >
                 {heading}
@@ -77,7 +77,7 @@ export default function RagMessageRenderer({
                       key={`ln-${lineIdx}`}
                       className="flex items-start gap-1.5 pl-1"
                     >
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2F8F4E]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5CE1E6]" />
                       <span className="whitespace-pre-wrap">{cleanLine}</span>
                     </div>
                   ) : (

@@ -85,25 +85,25 @@ export default function DemoLoginPanel({
   return (
     <section
       aria-label={t("demoLogin.title")}
-      className="w-full rounded-[1.5rem] border border-[#2F8F4E]/15 bg-white/95 p-5 shadow-[0_20px_60px_rgba(23,59,40,0.12)] backdrop-blur-sm sm:p-6"
+      className="glass-card-elevated w-full p-5 sm:p-6"
     >
       <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="text-lg font-bold text-[#173B28] sm:text-xl">
+          <h2 className="text-lg font-bold text-[#1E262C] sm:text-xl">
             {t("demoLogin.title")}
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-[#6B7D70]">
+          <p className="mt-1 text-xs leading-relaxed text-[#495863]">
             {t("demoLogin.subtitle")}
           </p>
         </div>
       </div>
 
-      <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#2F8F4E]/20 bg-[#E7F1E3]/70 px-3.5 py-2.5 text-xs text-[#173B28]">
-        <Info size={15} className="mt-0.5 shrink-0 text-[#176B3A]" />
+      <div className="glass-subcard mb-4 flex items-start gap-2.5 px-3.5 py-2.5 text-xs text-[#1E262C]">
+        <Info size={15} className="mt-0.5 shrink-0 text-[#1E262C]" />
         <p className="leading-relaxed">{t("demoLogin.notice")}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
         {DEMO_ACCOUNTS.map((account: DemoAccount) => {
           const isPasswordVisible = Boolean(visiblePasswords[account.key]);
           const isSelected = selectedId?.trim() === account.id;
@@ -113,38 +113,38 @@ export default function DemoLoginPanel({
           return (
             <article
               key={account.key}
-              className={`flex min-w-0 flex-col justify-between rounded-2xl border p-3.5 transition ${
+              className={`flex min-w-0 flex-col justify-between rounded-2xl border p-4 transition ${
                 isSelected
-                  ? "border-[#2F8F4E] bg-[#F3F8F1] ring-2 ring-[#2F8F4E]/15"
-                  : "border-[#2F8F4E]/15 bg-[#FAFBF7] hover:border-[#2F8F4E]/35 hover:bg-white"
+                  ? "border-[#5CE1E6] bg-white/50 ring-2 ring-[#7FFFD4]/45"
+                  : "border-white/45 bg-white/25 hover:border-white/70 hover:bg-white/40"
               }`}
             >
               <div>
                 <div className="mb-3 flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/50 bg-white/45 text-[#1E262C]">
                     {ROLE_ICONS[account.key]}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-bold text-[#173B28]">
+                    <h3 className="truncate text-sm font-bold text-[#1E262C]">
                       {t(`demoLogin.roles.${account.key}`)}
                     </h3>
-                    <p className="line-clamp-1 text-[11px] text-[#6B7D70]">
+                    <p className="line-clamp-1 text-[11px] text-[#495863]">
                       {t(`demoLogin.roleDescriptions.${account.key}`)}
                     </p>
                   </div>
                 </div>
 
                 {/* ID row */}
-                <div className="mb-2 rounded-xl border border-[#DCE8DD] bg-white px-2.5 py-2">
+                <div className="mb-2 rounded-xl border border-white/50 bg-white/45 px-2.5 py-2">
                   <div className="mb-0.5 flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7D70]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#495863]">
                       {t("demoLogin.idLabel")}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopy(idCopyKey, account.id)}
                       aria-label={`${t("demoLogin.copyId")} (${t(`demoLogin.roles.${account.key}`)})`}
-                      className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-[#176B3A] transition hover:bg-[#E7F1E3]"
+                      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold text-[#1E262C] transition hover:bg-white/60"
                     >
                       {copiedField === idCopyKey ? (
                         <>
@@ -159,15 +159,15 @@ export default function DemoLoginPanel({
                       )}
                     </button>
                   </div>
-                  <code className="block break-all font-mono text-xs font-semibold text-[#173B28]">
+                  <code className="block break-all font-mono text-xs font-semibold text-[#1E262C]">
                     {account.id}
                   </code>
                 </div>
 
                 {/* Password row */}
-                <div className="mb-3 rounded-xl border border-[#DCE8DD] bg-white px-2.5 py-2">
+                <div className="mb-3 rounded-xl border border-white/50 bg-white/45 px-2.5 py-2">
                   <div className="mb-0.5 flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7D70]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#495863]">
                       {t("demoLogin.passwordLabel")}
                     </span>
                     <div className="flex items-center gap-1">
@@ -179,7 +179,7 @@ export default function DemoLoginPanel({
                             ? "demoLogin.hidePassword"
                             : "demoLogin.showPassword",
                         )}
-                        className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-[#2F8F4E] transition hover:bg-[#E7F1E3]"
+                        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold text-[#1E262C] transition hover:bg-white/60"
                       >
                         {isPasswordVisible ? (
                           <EyeOff size={12} />
@@ -196,7 +196,7 @@ export default function DemoLoginPanel({
                           handleCopy(passwordCopyKey, account.password)
                         }
                         aria-label={`${t("demoLogin.copyPassword")} (${t(`demoLogin.roles.${account.key}`)})`}
-                        className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-[#176B3A] transition hover:bg-[#E7F1E3]"
+                        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold text-[#1E262C] transition hover:bg-white/60"
                       >
                         {copiedField === passwordCopyKey ? (
                           <>
@@ -212,7 +212,7 @@ export default function DemoLoginPanel({
                       </button>
                     </div>
                   </div>
-                  <code className="block break-all font-mono text-xs font-semibold text-[#173B28]">
+                  <code className="block break-all font-mono text-xs font-semibold text-[#1E262C]">
                     {isPasswordVisible ? account.password : "••••••••"}
                   </code>
                 </div>
@@ -221,7 +221,7 @@ export default function DemoLoginPanel({
               <button
                 type="button"
                 onClick={() => onUseAccount(account.id, account.password)}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#E7F1E3] px-3 py-2 text-xs font-semibold text-[#176B3A] transition hover:bg-[#2F8F4E] hover:text-white"
+                className="glass-pill-secondary min-h-[38px] w-full gap-1.5 px-3 py-2 text-xs font-semibold"
               >
                 <UserCheck size={14} />
                 <span>{t("demoLogin.useAccount")}</span>

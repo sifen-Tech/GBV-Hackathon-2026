@@ -72,18 +72,18 @@ export default function VoiceNoticeModal({
 
   return (
     <div
-      className="fixed inset-0 z-[400] flex items-end justify-center bg-[#173B28]/40 p-0 backdrop-blur-[1px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-[400] flex items-end justify-center bg-[#1E262C]/45 p-0 backdrop-blur-md sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="voice-privacy-notice-title"
       onClick={onUseText}
     >
       <div
-        className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-2xl sm:p-6"
+        className="glass-card-elevated w-full overflow-hidden rounded-b-none p-5 sm:max-w-md sm:rounded-[24px] sm:p-6"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#E7F1E3] text-[#176B3A]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
             <ShieldAlert size={22} aria-hidden="true" />
           </div>
 
@@ -91,7 +91,7 @@ export default function VoiceNoticeModal({
             type="button"
             onClick={onUseText}
             aria-label={t("voice.notice.useTextInstead")}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7C70] transition hover:bg-[#F3F7F1] hover:text-[#173B28]"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[#3D4B56] transition hover:bg-white/45 hover:text-[#1E262C]"
           >
             <X size={18} />
           </button>
@@ -99,35 +99,35 @@ export default function VoiceNoticeModal({
 
         <h2
           id="voice-privacy-notice-title"
-          className="mt-4 text-lg font-semibold text-[#173B28]"
+          className="mt-4 text-lg font-semibold text-[#1E262C]"
         >
           {t("voice.notice.title")}
         </h2>
 
-        <p className="mt-2 text-sm leading-6 text-[#53685A]">
+        <p className="mt-2 text-sm leading-6 text-[#3D4B56]">
           {t("voice.notice.intro")}
         </p>
 
-        <ul className="mt-3 space-y-2 rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] p-3.5 text-sm text-[#173B28]">
+        <ul className="glass-subcard mt-3 space-y-2 p-3.5 text-sm text-[#1E262C]">
           <li className="flex items-start gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2F8F4E]" />
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5CE1E6]" />
             <span>{t("voice.notice.voiceIdentifies")}</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2F8F4E]" />
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5CE1E6]" />
             <span>{t("voice.notice.textAlwaysWorks")}</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2F8F4E]" />
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5CE1E6]" />
             <span>{t("voice.notice.canDelete")}</span>
           </li>
         </ul>
 
-        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <div className="mt-5 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={onUseText}
-            className="w-full rounded-xl border border-[#DCE8DD] bg-white px-4 py-2.5 text-sm font-medium text-[#173B28] transition hover:bg-[#F3F7F1] sm:w-auto"
+            className="glass-pill-secondary w-full px-5 py-2.5 text-sm sm:w-auto"
           >
             {t("voice.notice.useTextInstead")}
           </button>
@@ -135,7 +135,7 @@ export default function VoiceNoticeModal({
           <button
             type="button"
             onClick={onContinue}
-            className="w-full rounded-xl bg-[#2F8F4E] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] focus:ring-offset-2 sm:w-auto"
+            className="glass-pill-glow w-full px-5 py-2.5 text-sm sm:w-auto"
           >
             {t("voice.notice.continue")}
           </button>

@@ -607,21 +607,21 @@ export default function UserRagSupport() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#FAFBF7] text-[#173B28]">
-        <div className="text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#E7F1E3] border-t-[#2F8F4E]" />
-          <p className="mt-4 text-sm text-[#176B3A]">{t("common.loading")}</p>
+      <main className="flex min-h-screen items-center justify-center bg-transparent text-[#1E262C]">
+        <div className="glass-card px-8 py-7 text-center">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-white/40 border-t-[#5CE1E6]" />
+          <p className="mt-4 text-sm font-medium text-[#1E262C]">{t("common.loading")}</p>
         </div>
         {/* Delete Message Confirmation Modal */}
       {deleteMessageTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-[#DCE8DD] bg-white p-6 shadow-2xl">
-            <h2 className="text-base font-bold text-[#173B28]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/45 p-4 backdrop-blur-sm">
+          <div className="glass-card-elevated w-full max-w-md p-6">
+            <h2 className="text-base font-bold text-[#1E262C]">
               {t("rag.deleteMessageModal.title", {
                 defaultValue: "Delete this message?",
               })}
             </h2>
-            <p className="mt-2 text-xs leading-5 text-[#5C7764]">
+            <p className="mt-2 text-xs leading-5 text-[#455A64]">
               {t("rag.deleteMessageModal.body", {
                 defaultValue:
                   "This message will be permanently deleted from SafePath. This action cannot be undone.",
@@ -632,7 +632,7 @@ export default function UserRagSupport() {
                 type="button"
                 disabled={deletingItem}
                 onClick={() => setDeleteMessageTarget(null)}
-                className="rounded-xl border border-[#DCE8DD] px-4 py-2 text-xs font-semibold text-[#5C7764] hover:bg-[#FAFBF7]"
+                className="glass-pill-secondary px-4 py-2 text-xs font-semibold text-[#1E262C]"
               >
                 {t("conversation.cancel", { defaultValue: "Cancel" })}
               </button>
@@ -640,7 +640,7 @@ export default function UserRagSupport() {
                 type="button"
                 disabled={deletingItem}
                 onClick={() => void handleConfirmDeleteMessage()}
-                className="rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+                className="rounded-full bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
               >
                 {deletingItem
                   ? t("rag.deleting", { defaultValue: "Deleting..." })
@@ -653,14 +653,14 @@ export default function UserRagSupport() {
 
       {/* Delete Entire Conversation Confirmation Modal */}
       {deleteConvoTargetId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-[#DCE8DD] bg-white p-6 shadow-2xl">
-            <h2 className="text-base font-bold text-[#173B28]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/45 p-4 backdrop-blur-sm">
+          <div className="glass-card-elevated w-full max-w-md p-6">
+            <h2 className="text-base font-bold text-[#1E262C]">
               {t("rag.deleteConversationModal.title", {
                 defaultValue: "Permanently delete this conversation?",
               })}
             </h2>
-            <p className="mt-2 text-xs leading-5 text-[#5C7764]">
+            <p className="mt-2 text-xs leading-5 text-[#455A64]">
               {t("rag.deleteConversationModal.body", {
                 defaultValue:
                   "This will permanently delete the entire conversation, all messages, and associated summaries from SafePath. This action cannot be undone. Note: deleting SafePath data does not delete prompts already processed by Addis AI.",
@@ -671,7 +671,7 @@ export default function UserRagSupport() {
                 type="button"
                 disabled={deletingItem}
                 onClick={() => setDeleteConvoTargetId(null)}
-                className="rounded-xl border border-[#DCE8DD] px-4 py-2 text-xs font-semibold text-[#5C7764] hover:bg-[#FAFBF7]"
+                className="glass-pill-secondary px-4 py-2 text-xs font-semibold text-[#1E262C]"
               >
                 {t("conversation.cancel", { defaultValue: "Cancel" })}
               </button>
@@ -679,7 +679,7 @@ export default function UserRagSupport() {
                 type="button"
                 disabled={deletingItem}
                 onClick={() => void handleConfirmDeleteConversation()}
-                className="rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+                className="rounded-full bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
               >
                 {deletingItem
                   ? t("rag.deleting", { defaultValue: "Deleting..." })
@@ -696,19 +696,19 @@ export default function UserRagSupport() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#FAFBF7] text-[#173B28]">
+    <main className="flex min-h-screen flex-col bg-transparent text-[#1E262C]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-20 border-b border-[#DCE8DD] bg-white/95 px-4 py-3.5 backdrop-blur sm:px-6">
+      <header className="sticky top-0 z-20 border-b border-white/40 bg-white/30 px-4 py-3.5 backdrop-blur-xl sm:px-6">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
               <Bot size={20} />
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#2F8F4E]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#455A64]">
                 {t("rag.eyebrow")}
               </p>
-              <h1 className="truncate text-base font-bold text-[#173B28] sm:text-lg">
+              <h1 className="truncate text-base font-bold text-[#1E262C] sm:text-lg">
                 {t("rag.title")}
               </h1>
             </div>
@@ -716,15 +716,15 @@ export default function UserRagSupport() {
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Language Selection */}
-            <div className="flex items-center gap-1.5 rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] px-2.5 py-1.5">
-              <Languages size={15} className="text-[#2F8F4E]" />
+            <div className="glass-input flex items-center gap-1.5 rounded-full px-3 py-1.5">
+              <Languages size={15} className="text-[#1E262C]" />
               <select
                 aria-label={t("rag.preferredLanguageLabel")}
                 value={selectedLang}
                 onChange={(e) =>
                   handleLanguageSelect(e.target.value as Language | "auto")
                 }
-                className="bg-transparent text-xs font-semibold text-[#173B28] outline-none"
+                className="bg-transparent text-xs font-semibold text-[#1E262C] outline-none"
               >
                 <option value="auto">{t("rag.autoDetect")}</option>
                 <option value="en">{t("language.en")}</option>
@@ -737,9 +737,9 @@ export default function UserRagSupport() {
             <button
               type="button"
               onClick={() => setHistoryOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE8DD] bg-white px-3 py-1.5 text-xs font-semibold text-[#173B28] transition hover:bg-[#E7F1E3]"
+              className="glass-pill-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#1E262C]"
             >
-              <History size={14} className="text-[#2F8F4E]" />
+              <History size={14} className="text-[#1E262C]" />
               <span>
                 {t("rag.historyButton", { defaultValue: "History" })} (
                 {conversationHistory.length})
@@ -749,7 +749,7 @@ export default function UserRagSupport() {
             <button
               type="button"
               onClick={() => void handleNewConversation()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE8DD] bg-white px-3 py-1.5 text-xs font-semibold text-[#176B3A] transition hover:bg-[#E7F1E3]"
+              className="glass-pill-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#1E262C]"
             >
               <Plus size={14} />
               <span>{t("rag.newConversation")}</span>
@@ -761,7 +761,7 @@ export default function UserRagSupport() {
                 onClick={() =>
                   setDeleteConvoTargetId(conversation.rag_conversation_id)
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-red-300/60 bg-white/45 px-3.5 py-1.5 text-xs font-semibold text-red-700 backdrop-blur-sm transition hover:bg-red-50/75"
               >
                 <Trash2 size={14} />
                 <span>
@@ -775,19 +775,19 @@ export default function UserRagSupport() {
             <button
               type="button"
               onClick={() => navigate("/user/dashboard/chat")}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE8DD] bg-white px-3 py-1.5 text-xs font-semibold text-[#173B28] transition hover:bg-[#E7F1E3]"
+              className="glass-pill-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#1E262C]"
             >
-              <MessageCircle size={14} className="text-[#2F8F4E]" />
+              <MessageCircle size={14} className="text-[#1E262C]" />
               <span>{t("common.advisorChat")}</span>
             </button>
 
-            <QuickExit />
+            <QuickExit inline />
           </div>
         </div>
 
         {/* AI Transparency & Encryption Notice */}
-        <div className="mx-auto mt-2.5 flex max-w-5xl items-center gap-2 rounded-xl bg-[#E7F1E3]/70 px-3 py-2 text-xs text-[#173B28]">
-          <Sparkles size={14} className="shrink-0 text-[#2F8F4E]" />
+        <div className="glass-subcard mx-auto mt-2.5 flex max-w-5xl items-center gap-2 px-3.5 py-2 text-xs text-[#1E262C]">
+          <Sparkles size={14} className="shrink-0 text-[#5CE1E6]" />
           <span>{t("rag.disclaimerBanner")}</span>
         </div>
       </header>
@@ -795,9 +795,9 @@ export default function UserRagSupport() {
       {/* Main Chat + Recommendations */}
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-6 sm:px-6">
         {historyOpen && (
-          <section className="mb-5 rounded-2xl border border-[#DCE8DD] bg-white p-4 shadow-sm">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EEF4EB]">
-              <h2 className="text-sm font-bold text-[#173B28]">
+          <section className="glass-card mb-5 p-4">
+            <div className="flex items-center justify-between gap-2 border-b border-white/35 pb-3">
+              <h2 className="text-sm font-bold text-[#1E262C]">
                 {t("rag.historyTitle", {
                   defaultValue: "Encrypted Conversation History",
                 })}
@@ -805,20 +805,20 @@ export default function UserRagSupport() {
               <button
                 type="button"
                 onClick={() => setHistoryOpen(false)}
-                className="rounded-lg p-1 text-[#718575] hover:bg-[#E7F1E3]"
+                className="rounded-full p-1 text-[#455A64] hover:bg-white/40"
               >
                 <X size={16} />
               </button>
             </div>
 
             {conversationHistory.length === 0 ? (
-              <p className="py-4 text-xs text-[#5C7764]">
+              <p className="py-4 text-xs text-[#455A64]">
                 {t("rag.historyEmpty", {
                   defaultValue: "No saved AI support conversations yet.",
                 })}
               </p>
             ) : (
-              <div className="mt-3 space-y-2 max-h-64 overflow-y-auto">
+              <div className="mt-3 max-h-64 space-y-2 overflow-y-auto">
                 {conversationHistory.map((item) => {
                   const isActive =
                     conversation?.rag_conversation_id ===
@@ -826,10 +826,10 @@ export default function UserRagSupport() {
                   return (
                     <div
                       key={item.rag_conversation_id}
-                      className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 transition ${
+                      className={`flex items-center justify-between gap-3 rounded-2xl border px-3 py-2.5 transition ${
                         isActive
-                          ? "border-[#2F8F4E] bg-[#E7F1E3]/60"
-                          : "border-[#DCE8DD] bg-[#FAFBF7] hover:bg-[#E7F1E3]/30"
+                          ? "border-[#5CE1E6] bg-white/45"
+                          : "border-white/40 bg-white/25 hover:bg-white/40"
                       }`}
                     >
                       <button
@@ -839,13 +839,13 @@ export default function UserRagSupport() {
                         }
                         className="min-w-0 flex-1 text-left"
                       >
-                        <p className="truncate text-xs font-semibold text-[#173B28]">
+                        <p className="truncate text-xs font-semibold text-[#1E262C]">
                           {item.preview ||
                             t("rag.untitledConversation", {
                               defaultValue: "New private support topic",
                             })}
                         </p>
-                        <p className="mt-0.5 text-[11px] text-[#718575]">
+                        <p className="mt-0.5 text-[11px] text-[#455A64]">
                           {item.message_count}{" "}
                           {t("rag.messagesCountLabel", {
                             defaultValue: "messages",
@@ -859,7 +859,7 @@ export default function UserRagSupport() {
                         onClick={() =>
                           setDeleteConvoTargetId(item.rag_conversation_id)
                         }
-                        className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-2.5 py-1 text-[11px] font-semibold text-red-600 hover:bg-red-50"
+                        className="inline-flex items-center gap-1 rounded-full border border-red-300/60 bg-white/40 px-2.5 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-50/75"
                         aria-label={t("rag.deleteConversation", {
                           defaultValue: "Delete conversation",
                         })}
@@ -879,7 +879,7 @@ export default function UserRagSupport() {
         {error && (
           <div
             role="alert"
-            className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700"
+            className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-red-300/60 bg-red-50/75 px-4 py-3 text-xs text-red-700 backdrop-blur-sm"
           >
             <span>{error}</span>
             <button type="button" onClick={() => setError("")}>
@@ -891,24 +891,24 @@ export default function UserRagSupport() {
         {/* Messages */}
         <div className="flex-1 space-y-4">
           {messages.length === 0 ? (
-            <section className="rounded-3xl border border-[#DCE8DD] bg-white p-6 sm:p-8">
+            <section className="glass-card p-6 sm:p-8">
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E7F1E3] text-[#2F8F4E]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
                   <Lock size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-[#173B28]">
+                  <h2 className="text-xl font-bold text-[#1E262C]">
                     {t("rag.emptyStateTitle")}
                   </h2>
-                  <p className="mt-2 text-sm leading-6 text-[#5C7764]">
+                  <p className="mt-2 text-sm leading-6 text-[#455A64]">
                     {t("rag.emptyStateBody")}
                   </p>
                 </div>
               </div>
 
               {activeCapability && (
-                <div className="mt-5 flex items-start gap-2 rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] px-3.5 py-2.5 text-xs text-[#5C7764]">
-                  <Info size={15} className="mt-0.5 shrink-0 text-[#2F8F4E]" />
+                <div className="glass-subcard mt-5 flex items-start gap-2 px-3.5 py-2.5 text-xs text-[#455A64]">
+                  <Info size={15} className="mt-0.5 shrink-0 text-[#5CE1E6]" />
                   <span>
                     {t("rag.voiceCapabilityNote", {
                       language: activeCapability.label,
@@ -935,12 +935,12 @@ export default function UserRagSupport() {
                   <div
                     className={`max-w-[92%] sm:max-w-[82%] rounded-2xl px-4 py-3.5 shadow-sm ${
                       isUser
-                        ? "bg-[#E7F1E3] text-[#173B28] rounded-br-md"
-                        : "bg-white border border-[#DCE8DD] text-[#173B28] rounded-bl-md"
+                        ? "rounded-br-md border border-[#7FFFD4]/50 bg-[#1E262C] text-white shadow-[0_8px_22px_rgba(30,38,44,0.18)]"
+                        : "glass-card rounded-bl-md text-[#1E262C]"
                     }`}
                   >
                     {!isUser && msg.immediate_danger && (
-                      <div className="mb-3 rounded-xl border border-red-300 bg-red-50 p-3 text-xs text-red-900">
+                      <div className="mb-3 rounded-2xl border border-red-300/70 bg-red-50/80 p-3 text-xs text-red-900">
                         <div className="flex items-center gap-2 font-bold">
                           <AlertTriangle size={15} className="text-red-600" />
                           <span>{t("rag.urgentBannerTitle")}</span>
@@ -954,13 +954,13 @@ export default function UserRagSupport() {
                     {!isUser && (
                       <div className="mb-2 flex flex-wrap items-center gap-2">
                         {msg.insufficient_documentation && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 border border-amber-200">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/60 bg-amber-50/75 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
                             <Info size={12} />
                             {t("rag.insufficientDocsBadge")}
                           </span>
                         )}
                         {msg.needs_clarification && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E7F1E3] px-2.5 py-0.5 text-[11px] font-semibold text-[#176B3A]">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#7FFFD4]/60 bg-white/45 px-2.5 py-0.5 text-[11px] font-semibold text-[#1E262C]">
                             <HelpCircle size={12} />
                             {t("rag.clarificationBadge")}
                           </span>
@@ -972,7 +972,11 @@ export default function UserRagSupport() {
                       {msg.text}
                     </p>
 
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#718575]">
+                    <div
+                      className={`mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] ${
+                        isUser ? "text-white/75" : "text-[#455A64]"
+                      }`}
+                    >
                       <span>
                         {new Date(msg.timestamp).toLocaleTimeString([], {
                           hour: "2-digit",
@@ -985,7 +989,7 @@ export default function UserRagSupport() {
                         <button
                           type="button"
                           onClick={() => setDeleteMessageTarget(msg)}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium text-red-600 hover:bg-red-50"
+                          className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-red-300 hover:bg-white/10"
                           aria-label={t("conversation.delete", {
                             defaultValue: "Delete message",
                           })}
@@ -1005,7 +1009,7 @@ export default function UserRagSupport() {
                             <button
                               type="button"
                               onClick={() => handleSpeak(msg)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-[#DCE8DD] px-2 py-1 text-[11px] font-semibold text-[#176B3A] hover:bg-[#E7F1E3]"
+                              className="glass-pill-secondary inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#1E262C]"
                             >
                               {isSpeaking ? (
                                 <>
@@ -1021,7 +1025,7 @@ export default function UserRagSupport() {
                             </button>
                           ) : (
                             <span
-                              className="text-[10px] text-[#8B9A90]"
+                              className="text-[10px] text-[#455A64]"
                               title={t("rag.ttsUnavailable")}
                             >
                               {t("rag.ttsUnavailable")}
@@ -1033,9 +1037,9 @@ export default function UserRagSupport() {
 
                     {/* Citations: concise title + section by default; full excerpts only when requested */}
                     {!isUser && msg.citations && msg.citations.length > 0 && (
-                      <div className="mt-3 border-t border-[#EEF4EB] pt-2.5">
+                      <div className="mt-3 border-t border-white/35 pt-2.5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-[11px] font-semibold text-[#176B3A]">
+                          <span className="text-[11px] font-semibold text-[#1E262C]">
                             {t("rag.sourcesTitle")} ({msg.citations.length})
                           </span>
                           <button
@@ -1046,7 +1050,7 @@ export default function UserRagSupport() {
                                 [msg.message_id]: !prev[msg.message_id],
                               }))
                             }
-                            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#2F8F4E] hover:underline"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E262C] underline decoration-[#5CE1E6] underline-offset-2"
                           >
                             <span>
                               {expandedSources[msg.message_id]
@@ -1069,11 +1073,11 @@ export default function UserRagSupport() {
                           {msg.citations.map((cite, idx) => (
                             <span
                               key={`pill-${cite.documentId}-${cite.chunkIndex}-${idx}`}
-                              className="inline-flex items-center gap-1 rounded-full border border-[#DCE8DD] bg-[#FAFBF7] px-2.5 py-0.5 text-[11px] font-medium text-[#173B28]"
+                              className="inline-flex items-center gap-1 rounded-full border border-white/50 bg-white/40 px-2.5 py-0.5 text-[11px] font-medium text-[#1E262C]"
                             >
                               <span>{cite.title}</span>
                               {cite.sectionTitle ? (
-                                <span className="text-[#2F8F4E]">
+                                <span className="text-[#455A64]">
                                   · {cite.sectionTitle}
                                 </span>
                               ) : null}
@@ -1086,21 +1090,21 @@ export default function UserRagSupport() {
                             {msg.citations.map((cite, idx) => (
                               <div
                                 key={`${cite.documentId}-${cite.chunkIndex}-${idx}`}
-                                className="rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] p-2.5 text-xs"
+                                className="glass-subcard p-2.5 text-xs"
                               >
-                                <div className="flex flex-wrap items-center justify-between gap-2 font-semibold text-[#173B28]">
+                                <div className="flex flex-wrap items-center justify-between gap-2 font-semibold text-[#1E262C]">
                                   <span>
                                     {cite.title}
                                     {cite.sectionTitle
                                       ? ` — ${cite.sectionTitle}`
                                       : ""}
                                   </span>
-                                  <span className="text-[10px] uppercase text-[#2F8F4E]">
+                                  <span className="text-[10px] uppercase text-[#455A64]">
                                     {cite.category} · {cite.language} ·{" "}
                                     {Math.round(cite.score * 100)}%
                                   </span>
                                 </div>
-                                <p className="mt-1 text-[#5C7764]">
+                                <p className="mt-1 text-[#455A64]">
                                   {cite.excerpt}
                                 </p>
                               </div>
@@ -1117,15 +1121,15 @@ export default function UserRagSupport() {
 
           {/* STEP 3: Advisor Recommendations */}
           {displayedAdvisors.length > 0 && (
-            <section className="mt-6 rounded-3xl border border-[#BBD8C0] bg-[#E7F1E3]/55 p-5 sm:p-6">
+            <section className="glass-card mt-6 p-5 sm:p-6">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-[#173B28] sm:text-lg">
+                  <h2 className="text-base font-bold text-[#1E262C] sm:text-lg">
                     {recommendations.length > 0
                       ? recommendationHeader || t("rag.recommendationsHeading")
                       : t("rag.allAdvisorsTitle")}
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#5C7764]">
+                  <p className="mt-0.5 text-xs text-[#455A64]">
                     {t("rag.recommendationsSubheading")}
                   </p>
                 </div>
@@ -1135,7 +1139,7 @@ export default function UserRagSupport() {
                     <button
                       type="button"
                       onClick={() => setShowAllAdvisors((prev) => !prev)}
-                      className="self-start rounded-full border border-[#2F8F4E]/30 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#176B3A] transition hover:bg-[#FAFBF7]"
+                      className="glass-pill-secondary self-start px-4 py-1.5 text-xs font-semibold text-[#1E262C]"
                     >
                       {showAllAdvisors
                         ? t("rag.hideAllAdvisors")
@@ -1156,45 +1160,43 @@ export default function UserRagSupport() {
                   return (
                     <article
                       key={advisor.advisor_type}
-                      className={`flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-sm transition ${
-                        isRecommended
-                          ? "border-[#2F8F4E]"
-                          : "border-[#DCE8DD]"
+                      className={`glass-subcard flex flex-col justify-between p-4 transition ${
+                        isRecommended ? "border-[#5CE1E6]" : ""
                       }`}
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
                             <Icon size={19} />
                           </div>
                           <span
-                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                            className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${
                               availStatus === "available"
-                                ? "bg-[#E7F1E3] text-[#176B3A]"
+                                ? "border-[#7FFFD4]/70 bg-white/50 text-[#1E262C]"
                                 : availStatus === "active_outside_hours"
-                                  ? "bg-amber-50 text-amber-800"
-                                  : "bg-gray-100 text-gray-600"
+                                  ? "border-amber-300/60 bg-amber-50/75 text-amber-800"
+                                  : "border-white/40 bg-white/30 text-[#455A64]"
                             }`}
                           >
                             {t(`rag.availability.${availStatus}`)}
                           </span>
                         </div>
 
-                        <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-[#2F8F4E]">
+                        <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-[#455A64]">
                           {advisor.advisor_type}
                         </p>
-                        <h3 className="text-base font-bold text-[#173B28]">
+                        <h3 className="text-base font-bold text-[#1E262C]">
                           {advisor.advisor_title}
                         </h3>
                         {advisor.availability?.sample_advisor_name && (
-                          <p className="mt-0.5 text-[11px] text-[#718575]">
+                          <p className="mt-0.5 text-[11px] text-[#455A64]">
                             {advisor.availability.sample_advisor_name}
                             {advisor.availability.working_hours
                               ? ` · ${advisor.availability.working_hours.start}–${advisor.availability.working_hours.end}`
                               : ""}
                           </p>
                         )}
-                        <p className="mt-2 text-xs leading-5 text-[#5C7764]">
+                        <p className="mt-2 text-xs leading-5 text-[#455A64]">
                           {advisor.reason}
                         </p>
                       </div>
@@ -1203,7 +1205,7 @@ export default function UserRagSupport() {
                         type="button"
                         onClick={() => openConsentModal(advisor)}
                         disabled={availStatus === "unavailable"}
-                        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2F8F4E] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:bg-gray-300"
+                        className="glass-pill-glow mt-4 inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-45"
                       >
                         <span>{t("rag.connectButton")}</span>
                         <ArrowRight size={14} />
@@ -1220,20 +1222,20 @@ export default function UserRagSupport() {
 
         {/* Voice Transcript Review Box */}
         {pendingTranscript && (
-          <section className="mt-4 rounded-2xl border border-[#2F8F4E]/40 bg-white p-4 shadow-md">
+          <section className="glass-card-elevated mt-4 p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-sm font-bold text-[#173B28]">
+                <h3 className="text-sm font-bold text-[#1E262C]">
                   {t("rag.reviewTranscriptTitle")}
                 </h3>
-                <p className="mt-0.5 text-xs text-[#5C7764]">
+                <p className="mt-0.5 text-xs text-[#455A64]">
                   {pendingTranscript.note || t("rag.reviewTranscriptHint")}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setPendingTranscript(null)}
-                className="rounded-lg p-1 text-[#718575] hover:bg-[#E7F1E3]"
+                className="rounded-full p-1 text-[#455A64] hover:bg-white/40"
               >
                 <X size={16} />
               </button>
@@ -1248,14 +1250,14 @@ export default function UserRagSupport() {
                 )
               }
               placeholder={t("rag.inputPlaceholder")}
-              className="mt-3 w-full rounded-xl border border-[#C9DCCB] bg-[#FAFBF7] px-3.5 py-2.5 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
+              className="glass-input mt-3 w-full px-3.5 py-2.5 text-sm text-[#1E262C]"
             />
 
             <div className="mt-3 flex flex-wrap justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setPendingTranscript(null)}
-                className="rounded-xl border border-[#DCE8DD] px-3.5 py-2 text-xs font-semibold text-[#5C7764] hover:bg-[#FAFBF7]"
+                className="glass-pill-secondary px-3.5 py-2 text-xs font-semibold text-[#455A64]"
               >
                 {t("rag.discardTranscript")}
               </button>
@@ -1267,7 +1269,7 @@ export default function UserRagSupport() {
                   window.setTimeout(() => inputRef.current?.focus(), 50);
                 }}
                 disabled={!pendingTranscript.edited.trim()}
-                className="rounded-xl border border-[#2F8F4E] px-3.5 py-2 text-xs font-semibold text-[#176B3A] hover:bg-[#E7F1E3] disabled:opacity-40"
+                className="glass-pill-secondary px-3.5 py-2 text-xs font-semibold text-[#1E262C] disabled:opacity-40"
               >
                 {t("rag.useTranscript")}
               </button>
@@ -1281,7 +1283,7 @@ export default function UserRagSupport() {
                   )
                 }
                 disabled={!pendingTranscript.edited.trim() || sending}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#2F8F4E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176B3A] disabled:opacity-50"
+                className="glass-pill-glow inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold disabled:opacity-50"
               >
                 <Send size={13} />
                 <span>{t("rag.send")}</span>
@@ -1291,7 +1293,7 @@ export default function UserRagSupport() {
         )}
 
         {/* Composer */}
-        <footer className="sticky bottom-3 mt-5 rounded-2xl border border-[#DCE8DD] bg-white p-3 shadow-lg">
+        <footer className="glass-card-elevated sticky bottom-3 mt-5 p-3">
           <VoiceStatusBanner
             errorKey={voice.errorKey}
             limitReached={voice.limitReached}
@@ -1299,7 +1301,7 @@ export default function UserRagSupport() {
           />
 
           {transcribing && (
-            <div className="mb-2 rounded-xl bg-[#E7F1E3] px-3 py-2 text-xs font-medium text-[#176B3A]">
+            <div className="glass-subcard mb-2 px-3 py-2 text-xs font-medium text-[#1E262C]">
               {t("rag.transcribing")}
             </div>
           )}
@@ -1342,14 +1344,14 @@ export default function UserRagSupport() {
                 }}
                 placeholder={t("rag.inputPlaceholder")}
                 disabled={sending}
-                className="flex-1 resize-none rounded-xl border border-[#C9DCCB] bg-[#FAFBF7] px-3.5 py-2.5 text-sm text-[#173B28] outline-none transition placeholder:text-[#8AA38F] focus:border-[#2F8F4E] focus:bg-white"
+                className="glass-input flex-1 resize-none px-3.5 py-2.5 text-sm text-[#1E262C] placeholder:text-[#60727D]"
               />
 
               <button
                 type="button"
                 onClick={() => void handleSend()}
                 disabled={!inputText.trim() || sending}
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#2F8F4E] px-4 text-sm font-semibold text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-50"
+                className="glass-pill-glow inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Send size={16} />
                 <span className="hidden sm:inline">
@@ -1369,20 +1371,20 @@ export default function UserRagSupport() {
 
       {/* STEP 4: Explicit Consent & Handoff Modal */}
       {consentTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-sm">
-          <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#DCE8DD] bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/45 p-4 backdrop-blur-sm">
+          <div className="glass-card-elevated max-h-[92vh] w-full max-w-xl overflow-y-auto p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
                   <ShieldCheck size={20} />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#173B28]">
+                  <h2 className="text-lg font-bold text-[#1E262C]">
                     {t("rag.consentModal.title", {
                       advisor: consentTarget.advisor_title,
                     })}
                   </h2>
-                  <p className="text-xs text-[#5C7764]">
+                  <p className="text-xs text-[#455A64]">
                     {t("rag.consentModal.subtitle")}
                   </p>
                 </div>
@@ -1391,7 +1393,7 @@ export default function UserRagSupport() {
               <button
                 type="button"
                 onClick={() => setConsentTarget(null)}
-                className="rounded-lg p-1.5 text-[#718575] hover:bg-[#E7F1E3]"
+                className="rounded-full p-1.5 text-[#455A64] hover:bg-white/40"
               >
                 <X size={18} />
               </button>
@@ -1419,10 +1421,10 @@ export default function UserRagSupport() {
               ).map((opt) => (
                 <label
                   key={opt.value}
-                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition ${
+                  className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition ${
                     consentScope === opt.value
-                      ? "border-[#2F8F4E] bg-[#E7F1E3]/50"
-                      : "border-[#DCE8DD] bg-[#FAFBF7]"
+                      ? "border-[#5CE1E6] bg-white/45"
+                      : "border-white/40 bg-white/20"
                   }`}
                 >
                   <input
@@ -1430,13 +1432,13 @@ export default function UserRagSupport() {
                     name="consent-scope"
                     checked={consentScope === opt.value}
                     onChange={() => setConsentScope(opt.value)}
-                    className="mt-1 accent-[#2F8F4E]"
+                    className="mt-1 accent-[#1E262C]"
                   />
                   <div>
-                    <p className="text-sm font-semibold text-[#173B28]">
+                    <p className="text-sm font-semibold text-[#1E262C]">
                       {opt.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#5C7764]">{opt.desc}</p>
+                    <p className="mt-0.5 text-xs text-[#455A64]">{opt.desc}</p>
                   </div>
                 </label>
               ))}
@@ -1444,24 +1446,24 @@ export default function UserRagSupport() {
 
             {consentScope !== "none" && (
               <div className="mt-4">
-                <label className="mb-1.5 block text-xs font-semibold text-[#173B28]">
+                <label className="mb-1.5 block text-xs font-semibold text-[#1E262C]">
                   {t("rag.consentModal.summaryLabel")}
                 </label>
                 <textarea
                   rows={3}
                   value={consentSummary}
                   onChange={(e) => setConsentSummary(e.target.value)}
-                  className="w-full rounded-xl border border-[#C9DCCB] bg-[#FAFBF7] p-3 text-xs text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
+                  className="glass-input w-full p-3 text-xs text-[#1E262C]"
                 />
               </div>
             )}
 
             {consentScope === "selected_messages" && messages.length > 0 && (
-              <div className="mt-4 max-h-40 space-y-1.5 overflow-y-auto rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] p-3">
+              <div className="glass-subcard mt-4 max-h-40 space-y-1.5 overflow-y-auto p-3">
                 {messages.map((m) => (
                   <label
                     key={m.message_id}
-                    className="flex items-start gap-2 text-xs text-[#173B28]"
+                    className="flex items-start gap-2 text-xs text-[#1E262C]"
                   >
                     <input
                       type="checkbox"
@@ -1473,7 +1475,7 @@ export default function UserRagSupport() {
                             : prev.filter((id) => id !== m.message_id),
                         );
                       }}
-                      className="mt-0.5 accent-[#2F8F4E]"
+                      className="mt-0.5 accent-[#1E262C]"
                     />
                     <span className="line-clamp-2">
                       <strong>{m.sender === "user" ? "You" : "AI"}:</strong>{" "}
@@ -1484,7 +1486,7 @@ export default function UserRagSupport() {
               </div>
             )}
 
-            <label className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] p-3 text-xs font-medium text-[#173B28]">
+            <label className="glass-subcard mt-4 flex items-start gap-2.5 p-3 text-xs font-medium text-[#1E262C]">
               <input
                 type="checkbox"
                 checked={consentChecked}
@@ -1492,13 +1494,13 @@ export default function UserRagSupport() {
                   setConsentChecked(e.target.checked);
                   setConsentError("");
                 }}
-                className="mt-0.5 h-4 w-4 accent-[#2F8F4E]"
+                className="mt-0.5 h-4 w-4 accent-[#1E262C]"
               />
               <span>{t("rag.consentModal.consentCheckbox")}</span>
             </label>
 
             {consentError && (
-              <p className="mt-2 text-xs font-semibold text-red-600">
+              <p className="mt-2 text-xs font-semibold text-red-700">
                 {consentError}
               </p>
             )}
@@ -1508,7 +1510,7 @@ export default function UserRagSupport() {
                 type="button"
                 onClick={() => setConsentTarget(null)}
                 disabled={connectingAdvisor}
-                className="rounded-xl border border-[#DCE8DD] px-4 py-2.5 text-xs font-semibold text-[#5C7764] hover:bg-[#FAFBF7]"
+                className="glass-pill-secondary px-4 py-2.5 text-xs font-semibold text-[#1E262C]"
               >
                 {t("rag.consentModal.cancel")}
               </button>
@@ -1516,7 +1518,7 @@ export default function UserRagSupport() {
                 type="button"
                 onClick={() => void handleConfirmConnect()}
                 disabled={connectingAdvisor}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#2F8F4E] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#176B3A] disabled:opacity-60"
+                className="glass-pill-glow inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold disabled:opacity-60"
               >
                 <Check size={14} />
                 <span>
@@ -1531,14 +1533,14 @@ export default function UserRagSupport() {
       )}
       {/* Delete Message Confirmation Modal */}
       {deleteMessageTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-[#DCE8DD] bg-white p-6 shadow-2xl">
-            <h2 className="text-base font-bold text-[#173B28]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/45 p-4 backdrop-blur-sm">
+          <div className="glass-card-elevated w-full max-w-md p-6">
+            <h2 className="text-base font-bold text-[#1E262C]">
               {t("rag.deleteMessageModal.title", {
                 defaultValue: "Delete this message?",
               })}
             </h2>
-            <p className="mt-2 text-xs leading-5 text-[#5C7764]">
+            <p className="mt-2 text-xs leading-5 text-[#455A64]">
               {t("rag.deleteMessageModal.body", {
                 defaultValue:
                   "This message will be permanently deleted from SafePath. This action cannot be undone.",
@@ -1549,7 +1551,7 @@ export default function UserRagSupport() {
                 type="button"
                 disabled={deletingItem}
                 onClick={() => setDeleteMessageTarget(null)}
-                className="rounded-xl border border-[#DCE8DD] px-4 py-2 text-xs font-semibold text-[#5C7764] hover:bg-[#FAFBF7]"
+                className="glass-pill-secondary px-4 py-2 text-xs font-semibold text-[#1E262C]"
               >
                 {t("conversation.cancel", { defaultValue: "Cancel" })}
               </button>
@@ -1557,7 +1559,7 @@ export default function UserRagSupport() {
                 type="button"
                 disabled={deletingItem}
                 onClick={() => void handleConfirmDeleteMessage()}
-                className="rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+                className="rounded-full bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
               >
                 {deletingItem
                   ? t("rag.deleting", { defaultValue: "Deleting..." })
@@ -1570,14 +1572,14 @@ export default function UserRagSupport() {
 
       {/* Delete Entire Conversation Confirmation Modal */}
       {deleteConvoTargetId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-[#DCE8DD] bg-white p-6 shadow-2xl">
-            <h2 className="text-base font-bold text-[#173B28]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/45 p-4 backdrop-blur-sm">
+          <div className="glass-card-elevated w-full max-w-md p-6">
+            <h2 className="text-base font-bold text-[#1E262C]">
               {t("rag.deleteConversationModal.title", {
                 defaultValue: "Permanently delete this conversation?",
               })}
             </h2>
-            <p className="mt-2 text-xs leading-5 text-[#5C7764]">
+            <p className="mt-2 text-xs leading-5 text-[#455A64]">
               {t("rag.deleteConversationModal.body", {
                 defaultValue:
                   "This will permanently delete the entire conversation, all messages, and associated summaries from SafePath. This action cannot be undone. Note: deleting SafePath data does not delete prompts already processed by Addis AI.",
@@ -1588,7 +1590,7 @@ export default function UserRagSupport() {
                 type="button"
                 disabled={deletingItem}
                 onClick={() => setDeleteConvoTargetId(null)}
-                className="rounded-xl border border-[#DCE8DD] px-4 py-2 text-xs font-semibold text-[#5C7764] hover:bg-[#FAFBF7]"
+                className="glass-pill-secondary px-4 py-2 text-xs font-semibold text-[#1E262C]"
               >
                 {t("conversation.cancel", { defaultValue: "Cancel" })}
               </button>
@@ -1596,7 +1598,7 @@ export default function UserRagSupport() {
                 type="button"
                 disabled={deletingItem}
                 onClick={() => void handleConfirmDeleteConversation()}
-                className="rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+                className="rounded-full bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
               >
                 {deletingItem
                   ? t("rag.deleting", { defaultValue: "Deleting..." })

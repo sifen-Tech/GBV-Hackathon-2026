@@ -223,24 +223,24 @@ export default function UserDashboard() {
 
   if (!sessionId) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#FAFBF7] px-6 text-[#173B28]">
-        <div className="w-full max-w-md text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E7F1E3]">
-            <Lock size={28} strokeWidth={1.8} className="text-[#2F8F4E]" />
+      <main className="flex min-h-screen items-center justify-center bg-transparent px-6 text-[#1E262C]">
+        <div className="glass-card-elevated w-full max-w-md p-8 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-white/45">
+            <Lock size={28} strokeWidth={1.8} className="text-[#1E262C]" />
           </div>
 
-          <h1 className="mt-6 text-3xl font-bold tracking-tight text-[#176B3A]">
+          <h1 className="mt-6 text-3xl font-bold tracking-tight text-[#1E262C]">
             {t("dashboard.privateSpace")}
           </h1>
 
-          <p className="mt-3 leading-7 text-[#173B28]/60">
+          <p className="mt-3 leading-7 text-[#3D4B56]">
             {t("dashboard.sessionMissing")}
           </p>
 
           <button
             type="button"
             onClick={() => navigate("/create")}
-            className="mt-7 w-full rounded-xl bg-[#2F8F4E] px-6 py-3.5 font-semibold text-white transition hover:bg-[#176B3A]"
+            className="glass-pill-glow mt-7 w-full px-6 py-3.5 text-sm"
           >
             {t("dashboard.startSession")}
           </button>
@@ -248,7 +248,7 @@ export default function UserDashboard() {
           <button
             type="button"
             onClick={() => navigate("/")}
-            className="mt-3 w-full rounded-xl border border-[#D9E6D5] bg-white px-6 py-3.5 font-semibold text-[#173B28] transition hover:bg-[#E7F1E3]"
+            className="glass-pill-secondary mt-3 w-full px-6 py-3.5 text-sm"
           >
             {t("dashboard.backHome")}
           </button>
@@ -262,48 +262,36 @@ export default function UserDashboard() {
   /* ======================================================================== */
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
       <div className="min-w-0">
-          <div className="mx-auto max-w-[1180px] px-4 py-6 sm:px-7 sm:py-7 lg:px-9 lg:py-9">
+          <div className="mx-auto max-w-[1180px] px-4 py-7 sm:px-7 sm:py-8 lg:px-9 lg:py-10">
             {/* ============================================================= */}
             {/* DASHBOARD HEADER                                                */}
             {/* ============================================================= */}
 
-            <header className="mb-8">
+            <header className="mb-9">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                 <div className="flex items-start gap-4">
-                  {/* <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#DCE8D9] bg-white p-2.5 shadow-sm sm:flex">
-                    <img
-                      src="/safelink-logo.png"
-                      alt="SafeLink logo"
-                      className="max-h-full max-w-full object-contain"
-                    />
-                  </div> */}
-
                   <div>
-                    {/* <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7B8F82]">
-                      Private support
-                    </p> */}
-
-                    <h1 className="mt-1 text-[28px] font-bold tracking-tight text-[#173B28] sm:text-[36px]">
+                    <h1 className="mt-1 text-[28px] font-bold tracking-tight text-[#1E262C] sm:text-[36px]">
                       {t("dashboard.welcome")}
                     </h1>
 
-                    <p className="mt-2 text-[#607568]">
+                    <p className="mt-2 text-[#3D4B56]">
                       {t("dashboard.prompt")}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2.5">
                   {totalUnreadMessages > 0 && (
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[#CFE0CB] bg-white px-3 py-1.5 text-xs font-semibold text-[#176B3A]">
-                      <span className="h-2 w-2 rounded-full bg-[#2F8F4E]" />
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#7FFFD4]/70 bg-white/40 px-3.5 py-1.5 text-xs font-semibold text-[#1E262C] backdrop-blur-md">
+                      <span className="h-2 w-2 rounded-full bg-[#5CE1E6] shadow-[0_0_8px_#5CE1E6]" />
                       {t("dashboard.newMessage", { count: totalUnreadMessages })}
                     </span>
                   )}
 
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE8D9] bg-white px-3 py-1.5 text-xs text-[#7B8F82]">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-white/45 bg-white/30 px-3.5 py-1.5 text-xs font-medium text-[#3D4B56] backdrop-blur-md">
                     <Lock size={14} />
                     <span>{t("dashboard.privateSession")}</span>
                   </div>
@@ -315,23 +303,23 @@ export default function UserDashboard() {
             {/* PRIMARY SUPPORT AREA                                            */}
             {/* ============================================================= */}
 
-            <section className="mb-9 overflow-hidden rounded-[1.5rem] border border-[#D5E5D1] bg-[#E7F1E3] sm:rounded-[2rem]">
-              <div className="flex flex-col gap-7 px-5 py-6 sm:px-8 sm:py-8 md:flex-row md:items-center md:justify-between">
+            <section className="glass-card mb-9 overflow-hidden">
+              <div className="flex flex-col gap-7 px-6 py-7 sm:px-9 sm:py-9 md:flex-row md:items-center md:justify-between">
                 <div className="max-w-2xl">
-                  <div className="flex items-center gap-2 text-[#2F8F4E]">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 shadow-sm">
+                  <div className="flex items-center gap-2.5 text-[#1E262C]">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-white/45 shadow-sm">
                       <MessageCircle size={18} strokeWidth={1.8} />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.16em]">
+                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#3D4B56]">
                       {t("dashboard.safeStart")}
                     </span>
                   </div>
 
-                  <h2 className="mt-4 text-[26px] font-bold leading-tight tracking-tight text-[#173B28] sm:text-[34px]">
+                  <h2 className="mt-4 text-[26px] font-bold leading-tight tracking-tight text-[#1E262C] sm:text-[34px]">
                     {t("dashboard.reassurance")}
                   </h2>
 
-                  <p className="mt-3 max-w-xl text-sm leading-7 text-[#607568] sm:text-base">
+                  <p className="mt-3 max-w-xl text-sm leading-7 text-[#3D4B56] sm:text-base">
                     {t("dashboard.conversationIntro")}
                   </p>
 
@@ -339,34 +327,22 @@ export default function UserDashboard() {
                     <button
                       type="button"
                       onClick={openRagSupport}
-                      className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#176B3A] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2F8F4E] hover:shadow-md"
+                      className="glass-pill-glow group gap-3 px-6 py-3.5 text-sm"
                     >
-                      <Bot size={17} />
+                      <Bot size={17} className="text-[#7FFFD4]" />
                       <span>{t("rag.title")}</span>
                       <ArrowRight
                         size={17}
-                        className="transition-transform duration-200 group-hover:translate-x-1"
+                        className="text-[#7FFFD4] transition-transform duration-200 group-hover:translate-x-1"
                       />
                     </button>
 
-                    <div className="flex items-center gap-2 text-xs text-[#607568]">
-                      <Lock size={14} className="text-[#2F8F4E]" />
+                    <div className="flex items-center gap-2 text-xs text-[#3D4B56]">
+                      <Lock size={14} className="text-[#1E262C]" />
                       <span>{t("dashboard.privateAtPace")}</span>
                     </div>
                   </div>
                 </div>
-
-                {/* <div className="hidden shrink-0 items-center justify-center md:flex md:pr-3">
-                  <div className="flex h-36 w-36 items-center justify-center rounded-full border border-[#2F8F4E]/10 bg-white/35">
-                    <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[#2F8F4E]/10 bg-white/70 shadow-sm">
-                      <img
-                        src="/safelink-logo.png"
-                        alt="SafeLink"
-                        className="h-14 w-14 object-contain"
-                      />
-                    </div>
-                  </div>
-                </div> */}
               </div>
             </section>
 
@@ -374,24 +350,24 @@ export default function UserDashboard() {
             {/* GBV REPORTING                                                   */}
             {/* ============================================================= */}
 
-            <section className="mb-9 rounded-3xl border border-[#DCE8D9] bg-white p-5 shadow-sm sm:p-7">
+            <section className="glass-card mb-9 p-6 sm:p-8">
               <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div className="max-w-2xl">
-                  <div className="flex items-center gap-2 text-[#176B3A]">
+                  <div className="flex items-center gap-2 text-[#1E262C]">
                     <ShieldAlert size={18} aria-hidden="true" />
-                    <span className="text-xs font-bold uppercase tracking-[0.16em]">
+                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#3D4B56]">
                       {t("report.dashboard.eyebrow")}
                     </span>
                   </div>
-                  <h2 className="mt-2 text-[22px] font-bold tracking-tight text-[#173B28]">
+                  <h2 className="mt-2 text-[22px] font-bold tracking-tight text-[#1E262C]">
                     {t("report.dashboard.title")}
                   </h2>
-                  <p className="mt-1.5 text-sm leading-6 text-[#607568]">
+                  <p className="mt-1.5 text-sm leading-6 text-[#3D4B56]">
                     {t("report.dashboard.description")}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() =>
@@ -399,7 +375,7 @@ export default function UserDashboard() {
                         state: { from: "/user/dashboard" },
                       })
                     }
-                    className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800 transition hover:bg-red-100"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-red-300/70 bg-red-50/75 px-5 py-2.5 text-sm font-semibold text-red-900 backdrop-blur-sm transition hover:bg-red-100/90"
                   >
                     <ShieldAlert size={16} />
                     <span>{t("report.dashboard.urgentButton")}</span>
@@ -408,18 +384,18 @@ export default function UserDashboard() {
                   <button
                     type="button"
                     onClick={() => navigate("/user/report")}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#176B3A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2F8F4E]"
+                    className="glass-pill-glow gap-2 px-6 py-2.5 text-sm"
                   >
                     <span>{t("report.dashboard.reportButton")}</span>
-                    <ArrowRight size={16} />
+                    <ArrowRight size={16} className="text-[#7FFFD4]" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => navigate("/user/reports")}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-3 text-sm font-semibold text-[#173B28] transition hover:bg-[#E7F1E3]"
+                    className="glass-pill-secondary gap-2 px-5 py-2.5 text-sm"
                   >
-                    <FileCheck2 size={16} className="text-[#2F8F4E]" />
+                    <FileCheck2 size={16} className="text-[#1E262C]" />
                     <span>{t("report.myReports.title")}</span>
                   </button>
                 </div>
@@ -433,40 +409,40 @@ export default function UserDashboard() {
             <section className="mb-9">
               <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <h2 className="text-[23px] font-bold tracking-tight text-[#173B28]">
+                  <h2 className="text-[23px] font-bold tracking-tight text-[#1E262C]">
                     {t("dashboard.chooseSupport")}
                   </h2>
-                  <p className="mt-1 text-sm text-[#7B8F82]">
+                  <p className="mt-1 text-sm text-[#495863]">
                     {t("dashboard.switchAdvisors")}
                   </p>
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-[#DCE8D9] bg-white">
+              <div className="glass-card overflow-hidden">
                 <button
                   type="button"
                   onClick={openRagSupport}
-                  className="group flex w-full items-center gap-4 border-b border-[#E4ECE2] bg-[#FAFBF7] px-5 py-4 text-left transition hover:bg-[#E7F1E3]/60"
+                  className="group flex w-full items-center gap-4 border-b border-white/35 bg-white/25 px-6 py-5 text-left transition hover:bg-white/40"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#176B3A] text-white transition group-hover:bg-[#2F8F4E]">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#7FFFD4]/70 bg-[#1E262C] text-[#7FFFD4] transition group-hover:shadow-[0_0_16px_rgba(92,225,230,0.4)]">
                     <Bot size={20} strokeWidth={1.8} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-semibold text-[#173B28]">
+                      <h3 className="font-semibold text-[#1E262C]">
                         {t("rag.title")}
                       </h3>
-                      <span className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-[10px] font-bold text-[#176B3A]">
+                      <span className="rounded-full border border-[#5CE1E6]/60 bg-white/45 px-2.5 py-0.5 text-[10px] font-bold text-[#1E262C]">
                         AI
                       </span>
                     </div>
-                    <p className="mt-1 text-sm text-[#7B8F82]">
+                    <p className="mt-1 text-sm text-[#3D4B56]">
                       {t("rag.subtitle")}
                     </p>
                   </div>
                   <ArrowRight
                     size={17}
-                    className="shrink-0 text-[#2F8F4E] transition-transform group-hover:translate-x-1"
+                    className="shrink-0 text-[#1E262C] transition-transform group-hover:translate-x-1"
                   />
                 </button>
                 {advisorTypes.map((advisor, index) => {
@@ -480,30 +456,30 @@ export default function UserDashboard() {
                       key={advisor.type}
                       type="button"
                       onClick={() => openChat(advisor.type)}
-                      className={`group flex w-full items-center gap-4 px-5 py-4 text-left transition hover:bg-[#F5F8F3] ${
+                      className={`group flex w-full items-center gap-4 px-6 py-5 text-left transition hover:bg-white/35 ${
                         index < advisorTypes.length - 1
-                          ? "border-b border-[#E4ECE2]"
+                          ? "border-b border-white/30"
                           : ""
                       }`}
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E7F1E3] text-[#2F8F4E] transition group-hover:bg-[#2F8F4E] group-hover:text-white">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/50 bg-white/40 text-[#1E262C] transition group-hover:border-[#7FFFD4] group-hover:bg-[#1E262C] group-hover:text-[#7FFFD4]">
                         <AdvisorIcon size={20} strokeWidth={1.8} />
                       </div>
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-semibold text-[#173B28]">
+                          <h3 className="font-semibold text-[#1E262C]">
                             {t(advisor.title)}
                           </h3>
 
                           {typeSummary && (
                             <span
-                              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
                                 typeSummary.status === "available"
-                                  ? "bg-[#E7F1E3] text-[#176B3A]"
+                                  ? "border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]"
                                   : typeSummary.status === "active_outside_hours"
-                                    ? "bg-amber-50 text-amber-800"
-                                    : "bg-gray-100 text-gray-600"
+                                    ? "bg-amber-50/80 text-amber-900"
+                                    : "bg-white/30 text-[#495863]"
                               }`}
                             >
                               {typeSummary.active_count > 0
@@ -523,13 +499,13 @@ export default function UserDashboard() {
                           )}
 
                           {unread && (
-                            <span className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-[10px] font-bold text-[#176B3A]">
+                            <span className="rounded-full bg-[#1E262C] px-2.5 py-0.5 text-[10px] font-bold text-[#7FFFD4]">
                               {t("dashboard.newMessageLabel")}
                             </span>
                           )}
                         </div>
 
-                        <p className="mt-1 text-sm text-[#7B8F82]">
+                        <p className="mt-1 text-sm text-[#3D4B56]">
                           {t(advisor.description)}
                           {typeSummary?.sample_advisor_name
                             ? ` • ${typeSummary.sample_advisor_name}${
@@ -543,7 +519,7 @@ export default function UserDashboard() {
 
                       <ArrowRight
                         size={17}
-                        className="shrink-0 text-[#2F8F4E] transition-transform group-hover:translate-x-1"
+                        className="shrink-0 text-[#1E262C] transition-transform group-hover:translate-x-1"
                       />
                     </button>
                   );
@@ -558,24 +534,24 @@ export default function UserDashboard() {
             <section>
               <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <h2 className="text-[23px] font-bold tracking-tight text-[#173B28]">
+                  <h2 className="text-[23px] font-bold tracking-tight text-[#1E262C]">
                     {t("dashboard.recent")}
                   </h2>
-                  <p className="mt-1 text-sm text-[#7B8F82]">
+                  <p className="mt-1 text-sm text-[#495863]">
                     {t("dashboard.continue")}
                   </p>
                 </div>
               </div>
 
               {loadingConversation ? (
-                <div className="rounded-2xl border border-[#DCE8D9] bg-white p-6">
-                  <div className="flex items-center gap-3 text-sm text-[#7B8F82]">
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#DCE8D9] border-t-[#2F8F4E]" />
+                <div className="glass-card p-6">
+                  <div className="flex items-center gap-3 text-sm text-[#3D4B56]">
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/50 border-t-[#1E262C]" />
                     {t("dashboard.loadingConversations")}
                   </div>
                 </div>
               ) : recentConversations.length > 0 ? (
-                <div className="overflow-hidden rounded-2xl border border-[#DCE8D9] bg-white">
+                <div className="glass-card overflow-hidden">
                   {recentConversations.map((conversation, index) => {
                     const advisor = advisorTypes.find(
                       (item) => item.type === conversation.advisor_type,
@@ -599,29 +575,29 @@ export default function UserDashboard() {
                         key={conversation.conversation_id}
                         type="button"
                         onClick={() => openChat(conversation.advisor_type)}
-                        className={`group flex w-full items-center gap-4 px-5 py-4 text-left transition hover:bg-[#F5F8F3] ${
+                        className={`group flex w-full items-center gap-4 px-6 py-5 text-left transition hover:bg-white/35 ${
                           index < recentConversations.length - 1
-                            ? "border-b border-[#E4ECE2]"
+                            ? "border-b border-white/30"
                             : ""
                         }`}
                       >
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#2F8F4E]">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/50 bg-white/40 text-[#1E262C]">
                           <AdvisorIcon size={20} strokeWidth={1.8} />
                         </div>
 
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-3">
-                            <h3 className="font-semibold text-[#173B28]">
+                            <h3 className="font-semibold text-[#1E262C]">
                               {t("dashboard.advisorTitle", { advisorType: advisorName })}
                             </h3>
 
                             {unread && (
-                              <span className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-[10px] font-bold text-[#176B3A]">
+                              <span className="rounded-full bg-[#1E262C] px-2.5 py-0.5 text-[10px] font-bold text-[#7FFFD4]">
                                 {t("dashboard.new")}
                               </span>
                             )}
 
-                            <span className="ml-auto shrink-0 text-[10px] text-[#8B9A90]">
+                            <span className="ml-auto shrink-0 text-[10px] text-[#495863]">
                               {new Date(
                                 conversation.created_at,
                               ).toLocaleDateString()}
@@ -631,8 +607,8 @@ export default function UserDashboard() {
                           <p
                             className={`mt-1 truncate text-sm ${
                               unread
-                                ? "font-semibold text-[#176B3A]"
-                                : "text-[#7B8F82]"
+                                ? "font-semibold text-[#1E262C]"
+                                : "text-[#3D4B56]"
                             }`}
                           >
                             {unread
@@ -651,24 +627,24 @@ export default function UserDashboard() {
 
                         <ArrowRight
                           size={17}
-                          className="shrink-0 text-[#2F8F4E] transition-transform group-hover:translate-x-1"
+                          className="shrink-0 text-[#1E262C] transition-transform group-hover:translate-x-1"
                         />
                       </button>
                     );
                   })}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-[#DCE8D9] bg-white p-6">
+                <div className="glass-card p-6">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#2F8F4E]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/50 bg-white/40 text-[#1E262C]">
                       <MessageCircle size={20} />
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-[#173B28]">
+                      <h3 className="font-semibold text-[#1E262C]">
                         {t("dashboard.noneYet")}
                       </h3>
-                      <p className="mt-1 text-sm text-[#7B8F82]">
+                      <p className="mt-1 text-sm text-[#3D4B56]">
                         {t("dashboard.chooseAdvisor")}
                       </p>
                     </div>
@@ -681,33 +657,33 @@ export default function UserDashboard() {
             {/* SIMPLE RESOURCES                                                */}
             {/* ============================================================= */}
 
-            <section className="mt-8 border-t border-[#DCE8D9] pt-6">
+            <section className="mt-10 border-t border-white/35 pt-7">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-sm font-semibold text-[#173B28]">
+                  <p className="text-sm font-semibold text-[#1E262C]">
                     {t("dashboard.moreInfo")}
                   </p>
-                  <p className="mt-1 text-xs text-[#7B8F82]">
+                  <p className="mt-1 text-xs text-[#495863]">
                     {t("dashboard.exploreResources")}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2.5">
                   <button
                     type="button"
                     onClick={openAwareness}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#DCE8D9] bg-white px-4 py-2.5 text-xs font-semibold text-[#173B28] transition hover:border-[#AFCDAF] hover:bg-[#F5F8F3]"
+                    className="glass-pill-secondary min-h-[40px] gap-2 px-4 py-2 text-xs"
                   >
-                    <BookOpen size={15} className="text-[#2F8F4E]" />
+                    <BookOpen size={15} className="text-[#1E262C]" />
                     {t("common.awareness")}
                   </button>
 
                   <button
                     type="button"
                     onClick={openInformation}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#DCE8D9] bg-white px-4 py-2.5 text-xs font-semibold text-[#173B28] transition hover:border-[#AFCDAF] hover:bg-[#F5F8F3]"
+                    className="glass-pill-secondary min-h-[40px] gap-2 px-4 py-2 text-xs"
                   >
-                    <Info size={15} className="text-[#2F8F4E]" />
+                    <Info size={15} className="text-[#1E262C]" />
                     {t("dashboard.about")}
                   </button>
                 </div>
@@ -718,8 +694,8 @@ export default function UserDashboard() {
             {/* FOOTER                                                         */}
             {/* ============================================================= */}
 
-            <footer className="mt-8 flex flex-col gap-2 border-t border-[#DCE8D9] pt-5 text-xs text-[#809287] sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex gap-2">
+            <footer className="mt-8 flex flex-col gap-2 border-t border-white/35 pt-5 text-xs text-[#495863] sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex gap-2 font-medium text-[#1E262C]">
                 <span>SafeLink</span>
                 <span>•</span>
                 <span>{t("dashboard.privateFooter")}</span>

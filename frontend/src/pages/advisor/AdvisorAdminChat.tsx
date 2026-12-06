@@ -820,7 +820,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
       return (
         <CheckCheck
           size={14}
-          className="text-[#2F8F4E]"
+          className="text-[#7FFFD4]"
         />
       );
     }
@@ -829,7 +829,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
       return (
         <CheckCheck
           size={14}
-          className="text-[#6B7280]"
+          className="text-white/70"
         />
       );
     }
@@ -837,7 +837,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
     return (
       <Check
         size={14}
-        className="text-[#6B7280]"
+        className="text-white/70"
       />
     );
   };
@@ -848,8 +848,8 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
 
   if (loading) {
     return (
-      <div className="flex h-full min-h-[500px] items-center justify-center bg-[#FAFBF7]">
-        <div className="text-sm text-[#173B28]">
+      <div className="flex h-full min-h-[500px] items-center justify-center bg-transparent">
+        <div className="glass-card px-6 py-4 text-sm font-medium text-[#1E262C]">
           {t("advisorWorkspace.loadingConversation")}
         </div>
       </div>
@@ -862,9 +862,9 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
 
   if (error && !conversation) {
     return (
-      <div className="flex h-full min-h-[500px] flex-col items-center justify-center bg-[#FAFBF7] px-6">
-        <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-center">
-          <p className="text-sm font-medium text-red-600">
+      <div className="flex h-full min-h-[500px] flex-col items-center justify-center bg-transparent px-6">
+        <div className="glass-subcard mb-4 border-red-300/60 bg-red-50/75 px-5 py-4 text-center">
+          <p className="text-sm font-medium text-red-700">
             {error}
           </p>
         </div>
@@ -872,7 +872,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
         {onBack && (
           <button
             onClick={onBack}
-            className="rounded-xl bg-[#2F8F4E] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#176B3A]"
+            className="glass-pill-glow px-5 py-2.5 text-sm font-medium"
           >
             {t("advisorWorkspace.goBack")}
           </button>
@@ -894,17 +894,17 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
   ========================================================= */
 
   return (
-    <div className="flex h-full min-h-[600px] flex-col bg-[#FAFBF7]">
+    <div className="flex h-full min-h-[600px] flex-col bg-transparent text-[#1E262C]">
       {/* =====================================================
           HEADER
       ===================================================== */}
 
-      <div className="flex items-center justify-between border-b border-[#D7E7D3] bg-[#E7F1E3] px-4 py-3">
+      <div className="flex items-center justify-between border-b border-white/40 bg-white/30 px-4 py-3 backdrop-blur-xl">
         <div className="flex min-w-0 items-center gap-3">
           {onBack && (
             <button
               onClick={onBack}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#173B28] transition hover:bg-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#1E262C] transition hover:bg-white/40"
               title={t("advisorWorkspace.back")}
             >
               <ArrowLeft size={19} />
@@ -912,18 +912,18 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
           )}
 
           <div className="min-w-0">
-            <h2 className="truncate text-base font-semibold text-[#173B28]">
+            <h2 className="truncate text-base font-semibold text-[#1E262C]">
               {t("advisorWorkspace.adminSupport")}
             </h2>
 
-            <div className="flex items-center gap-2 text-xs text-[#4B6654]">
+            <div className="flex items-center gap-2 text-xs text-[#455A64]">
               <span>
                 {t("advisorWorkspace.conversationNumber")}
                 {conversation.conversation_id}
               </span>
 
               {!isConnected && (
-                <span className="flex items-center gap-1 text-red-600">
+                <span className="flex items-center gap-1 text-red-700">
                   <WifiOff size={13} />
                   {t("advisorWorkspace.offline")}
                 </span>
@@ -934,7 +934,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
 
         <button
           onClick={hideConversation}
-          className="flex h-9 w-9 items-center justify-center rounded-full text-[#173B28] transition hover:bg-white"
+          className="flex h-9 w-9 items-center justify-center rounded-full text-[#1E262C] transition hover:bg-white/40"
           title={t("advisorWorkspace.hideConversation")}
         >
           <X size={19} />
@@ -946,7 +946,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
       ===================================================== */}
 
       {error && (
-        <div className="border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-600">
+        <div className="border-b border-red-300/60 bg-red-50/75 px-4 py-2 text-xs text-red-700">
           {error}
         </div>
       )}
@@ -959,16 +959,16 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
         <div className="mx-auto flex max-w-4xl flex-col gap-3">
           {conversation.messages.length === 0 ? (
             <div className="flex min-h-[350px] items-center justify-center">
-              <div className="text-center">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#E7F1E3] text-[#2F8F4E]">
+              <div className="glass-card px-8 py-7 text-center">
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
                   <Send size={20} />
                 </div>
 
-                <p className="text-sm font-medium text-[#173B28]">
+                <p className="text-sm font-medium text-[#1E262C]">
                   {t("advisorWorkspace.noMessagesYet")}
                 </p>
 
-                <p className="mt-1 text-xs text-[#6B7F70]">
+                <p className="mt-1 text-xs text-[#455A64]">
                   {t("advisorWorkspace.startConversationWithAdmin")}
                 </p>
               </div>
@@ -1001,23 +1001,17 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
                     >
                       {/* =================================================
                           MESSAGE BUBBLE
-
-                          ADMIN / LEFT
-                          → WHITE
-
-                          ADVISOR / RIGHT
-                          → MINT
                       ================================================= */}
 
                       <div
                         className={`rounded-2xl px-4 py-3 shadow-sm ${
                           isAdvisor
-                            ? "rounded-br-md bg-[#E7F1E3] text-[#173B28]"
-                            : "rounded-bl-md border border-[#E7F1E3] bg-white text-[#173B28]"
+                            ? "rounded-br-md border border-[#7FFFD4]/50 bg-[#1E262C] text-white shadow-[0_8px_22px_rgba(30,38,44,0.18)]"
+                            : "glass-card rounded-bl-md text-[#1E262C]"
                         }`}
                       >
                         {isDeleted ? (
-                          <p className="text-sm italic text-[#7A8B7F]">
+                          <p className={`text-sm italic ${isAdvisor ? "text-white/75" : "text-[#455A64]"}`}>
                             {t("advisorWorkspace.messageWasDeleted")}
                           </p>
                         ) : (
@@ -1033,7 +1027,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
                               : "justify-start"
                           }`}
                         >
-                          <span className="text-[10px] text-[#718277]">
+                          <span className={`text-[10px] ${isAdvisor ? "text-white/75" : "text-[#455A64]"}`}>
                             {new Date(
                               message.timestamp,
                             ).toLocaleTimeString(
@@ -1048,7 +1042,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
 
                           {message.edited &&
                             !isDeleted && (
-                              <span className="text-[10px] text-[#718277]">
+                              <span className={`text-[10px] ${isAdvisor ? "text-white/70" : "text-[#455A64]"}`}>
                                 {t("advisorWorkspace.edited")}
                               </span>
                             )}
@@ -1075,7 +1069,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
                                     : message.message_id,
                                 )
                               }
-                              className="flex h-7 w-7 items-center justify-center rounded-full text-[#6B7F70] transition hover:bg-[#E7F1E3] hover:text-[#173B28]"
+                              className="flex h-7 w-7 items-center justify-center rounded-full text-[#455A64] transition hover:bg-white/40 hover:text-[#1E262C]"
                               title={t("advisorWorkspace.messageOptions")}
                             >
                               <MoreVertical
@@ -1085,14 +1079,14 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
 
                             {menuMessageId ===
                               message.message_id && (
-                              <div className="absolute right-0 top-8 z-20 w-36 overflow-hidden rounded-xl border border-[#D7E7D3] bg-white shadow-lg">
+                              <div className="glass-card-elevated absolute right-0 top-8 z-20 w-36 overflow-hidden">
                                 <button
                                   onClick={() =>
                                     startEditing(
                                       message,
                                     )
                                   }
-                                  className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-xs text-[#173B28] transition hover:bg-[#E7F1E3]"
+                                  className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-xs text-[#1E262C] transition hover:bg-white/40"
                                 >
                                   <Edit3
                                     size={14}
@@ -1110,7 +1104,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
                                       null,
                                     );
                                   }}
-                                  className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-xs text-red-600 transition hover:bg-red-50"
+                                  className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-xs text-red-700 transition hover:bg-red-50/75"
                                 >
                                   <Trash2
                                     size={14}
@@ -1126,7 +1120,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
 
                             {deleteMenuId ===
                               message.message_id && (
-                              <div className="absolute right-0 top-8 z-30 w-44 overflow-hidden rounded-xl border border-[#D7E7D3] bg-white shadow-lg">
+                              <div className="glass-card-elevated absolute right-0 top-8 z-30 w-44 overflow-hidden">
                                 <button
                                   onClick={() =>
                                     deleteMessage(
@@ -1134,7 +1128,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
                                       "me",
                                     )
                                   }
-                                  className="w-full px-3 py-2.5 text-left text-xs text-[#173B28] transition hover:bg-[#E7F1E3]"
+                                  className="w-full px-3 py-2.5 text-left text-xs text-[#1E262C] transition hover:bg-white/40"
                                 >
                                   {t("advisorWorkspace.deleteForMe")}
                                 </button>
@@ -1146,7 +1140,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
                                       "everyone",
                                     )
                                   }
-                                  className="w-full px-3 py-2.5 text-left text-xs text-red-600 transition hover:bg-red-50"
+                                  className="w-full px-3 py-2.5 text-left text-xs text-red-700 transition hover:bg-red-50/75"
                                 >
                                   {t("advisorWorkspace.deleteForEveryone")}
                                 </button>
@@ -1157,7 +1151,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
                                       null,
                                     )
                                   }
-                                  className="w-full border-t border-[#E7F1E3] px-3 py-2.5 text-left text-xs text-[#6B7F70] transition hover:bg-gray-50"
+                                  className="w-full border-t border-white/35 px-3 py-2.5 text-left text-xs text-[#455A64] transition hover:bg-white/40"
                                 >
                                   {t("advisorWorkspace.cancel")}
                                 </button>
@@ -1181,22 +1175,22 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
       ===================================================== */}
 
       {editingMessageId && (
-        <div className="border-t border-[#D7E7D3] bg-white px-4 py-2.5">
+        <div className="border-t border-white/40 bg-white/35 px-4 py-2.5 backdrop-blur-xl">
           <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2">
               <Edit3
                 size={15}
-                className="shrink-0 text-[#2F8F4E]"
+                className="shrink-0 text-[#5CE1E6]"
               />
 
-              <span className="truncate text-xs text-[#4B6654]">
+              <span className="truncate text-xs text-[#455A64]">
                 {t("advisorWorkspace.editingMessage")}
               </span>
             </div>
 
             <button
               onClick={cancelEditing}
-              className="flex h-7 w-7 items-center justify-center rounded-full text-[#6B7F70] transition hover:bg-[#E7F1E3]"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-[#455A64] transition hover:bg-white/40"
               title={t("advisorWorkspace.cancelEditing")}
             >
               <X size={15} />
@@ -1209,7 +1203,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
           INPUT
       ===================================================== */}
 
-      <div className="border-t border-[#D7E7D3] bg-[#E7F1E3] px-4 py-3">
+      <div className="border-t border-white/40 bg-white/30 px-4 py-3 backdrop-blur-xl">
         <div className="mx-auto flex max-w-4xl items-center gap-2">
           <input
             ref={inputRef}
@@ -1251,14 +1245,14 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
                 ? t("advisorWorkspace.editYourMessage")
                 : t("advisorWorkspace.typeMessage")
             }
-            className="min-w-0 flex-1 rounded-xl border border-[#C8DDC4] bg-white px-4 py-3 text-sm text-[#173B28] outline-none transition placeholder:text-[#8A9B90] focus:border-[#2F8F4E] focus:ring-2 focus:ring-[#2F8F4E]/20"
+            className="glass-input min-w-0 flex-1 rounded-full px-4 py-3 text-sm text-[#1E262C] placeholder:text-[#60727D]"
           />
 
           {editingMessageId ? (
             <button
               onClick={saveEditedMessage}
               disabled={!editingText.trim()}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2F8F4E] text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-50"
+              className="glass-pill-glow flex h-11 w-11 shrink-0 items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-50"
               title={t("advisorWorkspace.saveEditedMessage")}
             >
               <Check size={19} />
@@ -1267,7 +1261,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
             <button
               onClick={sendMessage}
               disabled={!messageText.trim()}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2F8F4E] text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-50"
+              className="glass-pill-glow flex h-11 w-11 shrink-0 items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-50"
               title={t("advisorWorkspace.sendMessage")}
             >
               <Send size={18} />

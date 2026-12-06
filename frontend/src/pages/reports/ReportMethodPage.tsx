@@ -224,20 +224,20 @@ export default function ReportMethodPage() {
 
   if (!screeningAnswers && !submittedReport) {
     return (
-      <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
+      <main className="min-h-screen bg-transparent text-[#1E262C]">
         <div className="mx-auto max-w-xl px-4 py-12">
-          <div className="rounded-3xl border border-[#DCE8D9] bg-white p-7 text-center shadow-sm">
-            <h1 className="text-xl font-bold text-[#173B28]">
+          <div className="glass-card-elevated p-8 text-center">
+            <h1 className="text-xl font-bold text-[#1E262C]">
               {t("report.methods.screeningRequiredTitle")}
             </h1>
-            <p className="mt-2 text-sm text-[#607568]">
+            <p className="mt-2 text-sm text-[#3D4B56]">
               {t("report.methods.screeningRequiredBody")}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <button
                 type="button"
                 onClick={() => navigate("/user/report/screen")}
-                className="rounded-xl bg-[#176B3A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2F8F4E]"
+                className="glass-pill-glow px-5 py-3 text-sm"
               >
                 {t("report.methods.startScreening")}
               </button>
@@ -248,7 +248,7 @@ export default function ReportMethodPage() {
                     state: { from: "/user/report/new" },
                   })
                 }
-                className="rounded-xl border border-red-200 bg-red-50 px-5 py-3 text-sm font-semibold text-red-800 hover:bg-red-100"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-red-300/70 bg-red-50/80 px-5 py-3 text-sm font-semibold text-red-900 hover:bg-red-100"
               >
                 {t("report.entry.urgentAction")}
               </button>
@@ -271,33 +271,33 @@ export default function ReportMethodPage() {
     };
 
     return (
-      <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
-        <div className="mx-auto max-w-2xl px-4 py-8 sm:px-7">
-          <div className="rounded-3xl border border-[#BBD8C0] bg-white p-6 shadow-sm sm:p-8">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F1E3] text-[#176B3A]">
+      <main className="min-h-screen bg-transparent text-[#1E262C]">
+        <div className="mx-auto max-w-2xl px-4 py-9 sm:px-7">
+          <div className="glass-card-elevated p-7 sm:p-9">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
               <Check size={24} />
             </div>
 
-            <h1 className="mt-4 text-2xl font-bold text-[#173B28]">
+            <h1 className="mt-4 text-2xl font-bold text-[#1E262C]">
               {t("report.confirmation.title")}
             </h1>
-            <p className="mt-2 text-sm leading-6 text-[#607568]">
+            <p className="mt-2 text-sm leading-6 text-[#3D4B56]">
               {t("report.confirmation.subtitle")}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4">
+            <div className="glass-subcard mt-5 flex flex-wrap items-center justify-between gap-3 p-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#607568]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#495863]">
                   {t("report.confirmation.referenceNumber")}
                 </p>
-                <p className="mt-1 font-mono text-xl font-bold text-[#176B3A]">
+                <p className="mt-1 font-mono text-xl font-bold text-[#1E262C]">
                   {submittedReport.reference_number}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => void handleCopy()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE8D9] bg-white px-3.5 py-2 text-xs font-semibold text-[#173B28] hover:bg-[#E7F1E3]"
+                className="glass-pill-secondary min-h-[38px] gap-1.5 px-4 py-2 text-xs"
               >
                 {copiedRef ? <Check size={14} /> : <Copy size={14} />}
                 <span>
@@ -314,14 +314,14 @@ export default function ReportMethodPage() {
                 onClick={() =>
                   navigate(`/user/reports/${submittedReport.report_id}`)
                 }
-                className="rounded-xl bg-[#176B3A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2F8F4E]"
+                className="glass-pill-glow px-5 py-3 text-sm"
               >
                 {t("report.confirmation.viewReport")}
               </button>
               <button
                 type="button"
                 onClick={() => navigate("/user/reports")}
-                className="rounded-xl border border-[#DCE8D9] bg-white px-5 py-3 text-sm font-semibold text-[#173B28] hover:bg-[#F4F7F2]"
+                className="glass-pill-secondary px-5 py-3 text-sm"
               >
                 {t("report.myReports.title")}
               </button>
@@ -490,18 +490,18 @@ export default function ReportMethodPage() {
   };
 
   const roleSelectorBlock = (
-    <div className="rounded-2xl border border-[#DCE8D9] bg-white p-5">
-      <p className="text-sm font-semibold text-[#173B28]">
+    <div className="glass-card p-6">
+      <p className="text-sm font-semibold text-[#1E262C]">
         {t("report.methods.roleLabel")}
       </p>
-      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {ROLE_OPTIONS.map((opt) => (
           <label
             key={opt.value}
-            className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm transition ${
+            className={`flex cursor-pointer items-center gap-2.5 rounded-2xl border px-4 py-3 text-sm transition ${
               reporterRole === opt.value
-                ? "border-[#2F8F4E] bg-[#E7F1E3]/70 font-semibold text-[#173B28]"
-                : "border-[#DCE8D9] bg-[#FAFBF7] text-[#173B28] hover:bg-[#F4F7F2]"
+                ? "border-[#5CE1E6] bg-white/55 font-semibold text-[#1E262C] shadow-[0_0_12px_rgba(92,225,230,0.2)]"
+                : "border-white/45 bg-white/25 text-[#1E262C] hover:bg-white/40"
             }`}
           >
             <input
@@ -510,7 +510,7 @@ export default function ReportMethodPage() {
               value={opt.value}
               checked={reporterRole === opt.value}
               onChange={() => setReporterRole(opt.value)}
-              className="accent-[#176B3A]"
+              className="accent-[#1E262C]"
             />
             <span>{t(opt.labelKey)}</span>
           </label>
@@ -523,43 +523,43 @@ export default function ReportMethodPage() {
           value={reporterRoleOther}
           onChange={(e) => setReporterRoleOther(e.target.value)}
           placeholder={t("report.roles.otherPlaceholder")}
-          className="mt-3 w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2.5 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
+          className="glass-input mt-3 w-full px-4 py-2.5 text-sm"
         />
       )}
     </div>
   );
 
   const exifNotice = (
-    <div className="flex items-start gap-2 rounded-xl border border-[#DCE8D9] bg-[#E7F1E3]/50 px-3.5 py-2.5 text-xs text-[#173B28]">
-      <ShieldCheck size={15} className="mt-0.5 shrink-0 text-[#2F8F4E]" />
+    <div className="glass-subcard flex items-start gap-2 px-3.5 py-2.5 text-xs text-[#1E262C]">
+      <ShieldCheck size={15} className="mt-0.5 shrink-0 text-[#5CE1E6]" />
       <span>{t("report.evidence.exifNotice")}</span>
     </div>
   );
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
-      <div className="mx-auto max-w-4xl px-4 py-7 sm:px-7 sm:py-9">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-7 sm:py-10">
         <button
           type="button"
           onClick={() => navigate("/user/report/screen")}
-          className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#176B3A] hover:underline"
+          className="glass-pill-secondary mb-6 gap-2 px-4 py-2 text-xs"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={15} />
           <span>{t("back")}</span>
         </button>
 
-        <header className="mb-6">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2F8F4E]">
+        <header className="mb-7">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#3D4B56]">
             {t("report.methods.eyebrow")}
           </p>
-          <h1 className="mt-2 text-2xl font-bold text-[#173B28] sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-bold text-[#1E262C] sm:text-3xl">
             {t("report.methods.title")}
           </h1>
-          <p className="mt-2 text-sm text-[#607568]">
+          <p className="mt-2 text-sm text-[#3D4B56]">
             {t("report.methods.subtitle")}
           </p>
           {needsHumanReview && (
-            <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-900">
+            <p className="mt-3 rounded-2xl border border-amber-300/70 bg-amber-50/80 px-4 py-2.5 text-xs font-medium text-amber-950">
               {t("report.methods.humanReviewFlagNotice")}
             </p>
           )}
@@ -567,7 +567,7 @@ export default function ReportMethodPage() {
 
         {/* Method Tabs */}
         {!reviewing && (
-          <div className="mb-6 grid gap-2.5 sm:grid-cols-3">
+          <div className="mb-7 grid gap-3.5 sm:grid-cols-3">
             {(
               [
                 {
@@ -600,20 +600,20 @@ export default function ReportMethodPage() {
                     setActiveMethod(tab.id);
                     setError("");
                   }}
-                  className={`flex flex-col items-start rounded-2xl border p-4 text-left transition ${
+                  className={`flex flex-col items-start rounded-[20px] border p-5 text-left backdrop-blur-md transition ${
                     selected
-                      ? "border-[#176B3A] bg-[#E7F1E3]/80 shadow-sm"
-                      : "border-[#DCE8D9] bg-white hover:bg-[#F5F8F3]"
+                      ? "border-[#5CE1E6] bg-white/50 shadow-[0_0_16px_rgba(92,225,230,0.25)]"
+                      : "border-white/40 bg-white/22 hover:bg-white/35"
                   }`}
                 >
                   <Icon
                     size={19}
-                    className={selected ? "text-[#176B3A]" : "text-[#607568]"}
+                    className={selected ? "text-[#1E262C]" : "text-[#495863]"}
                   />
-                  <span className="mt-2.5 text-sm font-bold text-[#173B28]">
+                  <span className="mt-2.5 text-sm font-bold text-[#1E262C]">
                     {t(tab.titleKey)}
                   </span>
-                  <span className="mt-1 text-xs text-[#607568]">
+                  <span className="mt-1 text-xs text-[#3D4B56]">
                     {t(tab.descKey)}
                   </span>
                 </button>
@@ -625,7 +625,7 @@ export default function ReportMethodPage() {
         {error && (
           <div
             role="alert"
-            className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="mb-5 rounded-xl border border-red-200 bg-red-50/85 px-4 py-3 text-sm text-red-700"
           >
             {error}
           </div>
@@ -633,20 +633,20 @@ export default function ReportMethodPage() {
 
         {/* REVIEW & CONFIRM SCREEN */}
         {reviewing ? (
-          <section className="space-y-5 rounded-3xl border border-[#D5E5D1] bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="text-xl font-bold text-[#173B28]">
+          <section className="glass-card space-y-5 p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-[#1E262C]">
               {t("report.review.title")}
             </h2>
-            <p className="text-sm text-[#607568]">
+            <p className="text-sm text-[#3D4B56]">
               {t("report.review.subtitle")}
             </p>
 
-            <div className="space-y-4 rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4 text-sm">
+            <div className="glass-subcard space-y-4 p-5 text-sm">
               <div>
-                <p className="text-xs font-semibold uppercase text-[#607568]">
+                <p className="text-xs font-semibold uppercase text-[#495863]">
                   {t("report.methods.roleLabel")}
                 </p>
-                <p className="mt-1 font-medium text-[#173B28]">
+                <p className="mt-1 font-medium text-[#1E262C]">
                   {reporterRole === "other"
                     ? reporterRoleOther
                     : t(
@@ -659,52 +659,52 @@ export default function ReportMethodPage() {
               {activeMethod === "form" && (
                 <>
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#495863]">
                       {t("report.form.whatHappened")}
                     </p>
-                    <p className="mt-1 whitespace-pre-wrap text-[#173B28]">
+                    <p className="mt-1 whitespace-pre-wrap text-[#1E262C]">
                       {whatHappened}
                     </p>
                   </div>
                   {where && (
                     <div>
-                      <p className="text-xs font-semibold uppercase text-[#607568]">
+                      <p className="text-xs font-semibold uppercase text-[#495863]">
                         {t("report.form.where")}
                       </p>
-                      <p className="mt-1 text-[#173B28]">{where}</p>
+                      <p className="mt-1 text-[#1E262C]">{where}</p>
                     </div>
                   )}
                   {whenText && (
                     <div>
-                      <p className="text-xs font-semibold uppercase text-[#607568]">
+                      <p className="text-xs font-semibold uppercase text-[#495863]">
                         {t("report.form.when")} ({t(`report.form.${whenType}`)})
                       </p>
-                      <p className="mt-1 text-[#173B28]">{whenText}</p>
+                      <p className="mt-1 text-[#1E262C]">{whenText}</p>
                     </div>
                   )}
                   {whoInvolved && (
                     <div>
-                      <p className="text-xs font-semibold uppercase text-[#607568]">
+                      <p className="text-xs font-semibold uppercase text-[#495863]">
                         {t("report.form.whoInvolved")}
                       </p>
-                      <p className="mt-1 text-[#173B28]">{whoInvolved}</p>
+                      <p className="mt-1 text-[#1E262C]">{whoInvolved}</p>
                     </div>
                   )}
                   {additionalDetails && (
                     <div>
-                      <p className="text-xs font-semibold uppercase text-[#607568]">
+                      <p className="text-xs font-semibold uppercase text-[#495863]">
                         {t("report.form.additionalDetails")}
                       </p>
-                      <p className="mt-1 whitespace-pre-wrap text-[#173B28]">
+                      <p className="mt-1 whitespace-pre-wrap text-[#1E262C]">
                         {additionalDetails}
                       </p>
                     </div>
                   )}
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#495863]">
                       {t("report.evidence.title")}
                     </p>
-                    <p className="mt-1 text-[#173B28]">
+                    <p className="mt-1 text-[#1E262C]">
                       {formFiles.length > 0
                         ? formFiles.map((f) => f.name).join(", ")
                         : t("report.evidence.noneAttached")}
@@ -715,7 +715,7 @@ export default function ReportMethodPage() {
 
               {activeMethod === "chat" && chatDraft && (
                 <div>
-                  <p className="text-xs font-semibold uppercase text-[#607568]">
+                  <p className="text-xs font-semibold uppercase text-[#495863]">
                     {t("report.review.chatMessagesCount", {
                       count: chatDraft.chat_messages.length,
                     })}
@@ -724,7 +724,7 @@ export default function ReportMethodPage() {
                     {chatDraft.chat_messages.map((m) => (
                       <div
                         key={m.message_id}
-                        className="rounded-xl border border-[#DCE8D9] bg-white px-3 py-2 text-sm"
+                        className="rounded-xl border border-white/50 bg-white/45 px-3 py-2 text-sm"
                       >
                         {m.type === "audio"
                           ? t("voice.voiceNoteLabel")
@@ -739,19 +739,19 @@ export default function ReportMethodPage() {
                 <>
                   {letterTitle && (
                     <div>
-                      <p className="text-xs font-semibold uppercase text-[#607568]">
+                      <p className="text-xs font-semibold uppercase text-[#495863]">
                         {t("report.letter.titleLabel")}
                       </p>
-                      <p className="mt-1 font-semibold text-[#173B28]">
+                      <p className="mt-1 font-semibold text-[#1E262C]">
                         {letterTitle}
                       </p>
                     </div>
                   )}
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#495863]">
                       {t("report.letter.bodyLabel")}
                     </p>
-                    <p className="mt-1 whitespace-pre-wrap text-[#173B28]">
+                    <p className="mt-1 whitespace-pre-wrap text-[#1E262C]">
                       {letterBody}
                     </p>
                   </div>
@@ -766,7 +766,7 @@ export default function ReportMethodPage() {
                 type="button"
                 onClick={() => setReviewing(false)}
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-white px-5 py-3 text-sm font-semibold text-[#173B28] hover:bg-[#F4F7F2]"
+                className="glass-pill-secondary gap-2 px-5 py-3 text-sm"
               >
                 <ArrowLeft size={16} />
                 <span>{t("report.review.backToEdit")}</span>
@@ -776,7 +776,7 @@ export default function ReportMethodPage() {
                 type="button"
                 onClick={() => void handleConfirmSubmit()}
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#176B3A] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2F8F4E] disabled:opacity-60"
+                className="glass-pill-glow gap-2 px-6 py-3 text-sm disabled:opacity-60"
               >
                 {submitting && <Loader2 size={16} className="animate-spin" />}
                 <span>
@@ -793,11 +793,11 @@ export default function ReportMethodPage() {
 
             {/* A. STRUCTURED FORM */}
             {activeMethod === "form" && (
-              <div className="space-y-5 rounded-2xl border border-[#DCE8D9] bg-white p-5 sm:p-6">
+              <div className="glass-card space-y-5 p-6 sm:p-7">
                 <div>
                   <label
                     htmlFor="form-what"
-                    className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                    className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
                   >
                     {t("report.form.whatHappened")} *
                   </label>
@@ -807,7 +807,7 @@ export default function ReportMethodPage() {
                     value={whatHappened}
                     onChange={(e) => setWhatHappened(e.target.value)}
                     placeholder={t("report.form.whatHappenedPlaceholder")}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-3 text-sm outline-none focus:border-[#2F8F4E] focus:bg-white"
+                    className="glass-input w-full px-4 py-3 text-sm"
                   />
                 </div>
 
@@ -815,7 +815,7 @@ export default function ReportMethodPage() {
                   <div>
                     <label
                       htmlFor="form-where"
-                      className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                      className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
                     >
                       {t("report.form.where")}
                     </label>
@@ -825,14 +825,14 @@ export default function ReportMethodPage() {
                       value={where}
                       onChange={(e) => setWhere(e.target.value)}
                       placeholder={t("report.form.wherePlaceholder")}
-                      className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2.5 text-sm outline-none focus:border-[#2F8F4E] focus:bg-white"
+                      className="glass-input w-full px-4 py-2.5 text-sm"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="form-when"
-                      className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                      className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
                     >
                       {t("report.form.when")}
                     </label>
@@ -843,7 +843,7 @@ export default function ReportMethodPage() {
                         value={whenText}
                         onChange={(e) => setWhenText(e.target.value)}
                         placeholder={t("report.form.whenPlaceholder")}
-                        className="min-w-0 flex-1 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2.5 text-sm outline-none focus:border-[#2F8F4E] focus:bg-white"
+                        className="glass-input min-w-0 flex-1 px-4 py-2.5 text-sm"
                       />
                       <select
                         value={whenType}
@@ -853,7 +853,7 @@ export default function ReportMethodPage() {
                           )
                         }
                         aria-label={t("report.form.whenPrecision")}
-                        className="rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-2.5 py-2 text-xs font-medium text-[#173B28]"
+                        className="glass-input px-3 py-2 text-xs font-medium"
                       >
                         <option value="approximate">
                           {t("report.form.approximate")}
@@ -867,7 +867,7 @@ export default function ReportMethodPage() {
                 <div>
                   <label
                     htmlFor="form-who"
-                    className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                    className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
                   >
                     {t("report.form.whoInvolved")}
                   </label>
@@ -877,14 +877,14 @@ export default function ReportMethodPage() {
                     value={whoInvolved}
                     onChange={(e) => setWhoInvolved(e.target.value)}
                     placeholder={t("report.form.whoInvolvedPlaceholder")}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2.5 text-sm outline-none focus:border-[#2F8F4E] focus:bg-white"
+                    className="glass-input w-full px-4 py-2.5 text-sm"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="form-additional"
-                    className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                    className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
                   >
                     {t("report.form.additionalDetails")}
                   </label>
@@ -894,18 +894,18 @@ export default function ReportMethodPage() {
                     value={additionalDetails}
                     onChange={(e) => setAdditionalDetails(e.target.value)}
                     placeholder={t("report.form.additionalPlaceholder")}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-3 text-sm outline-none focus:border-[#2F8F4E] focus:bg-white"
+                    className="glass-input w-full px-4 py-3 text-sm"
                   />
                 </div>
 
                 {/* Optional Evidence */}
-                <div className="space-y-3 border-t border-[#E5ECE2] pt-4">
+                <div className="space-y-3 border-t border-white/35 pt-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="text-sm font-semibold text-[#173B28]">
+                      <p className="text-sm font-semibold text-[#1E262C]">
                         {t("report.evidence.title")}
                       </p>
-                      <p className="text-xs text-[#607568]">
+                      <p className="text-xs text-[#495863]">
                         {t("report.evidence.optionalHint")}
                       </p>
                     </div>
@@ -928,7 +928,7 @@ export default function ReportMethodPage() {
                     <button
                       type="button"
                       onClick={() => formFileInputRef.current?.click()}
-                      className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-2 text-xs font-semibold text-[#176B3A] hover:bg-[#E7F1E3]"
+                      className="glass-pill-secondary min-h-[38px] gap-2 px-4 py-2 text-xs"
                     >
                       <Paperclip size={14} />
                       <span>{t("report.evidence.addFiles")}</span>
@@ -942,9 +942,9 @@ export default function ReportMethodPage() {
                       {formFiles.map((file, idx) => (
                         <div
                           key={`${file.name}-${idx}`}
-                          className="flex items-center justify-between gap-3 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2 text-xs"
+                          className="glass-subcard flex items-center justify-between gap-3 px-3.5 py-2 text-xs"
                         >
-                          <span className="truncate font-medium text-[#173B28]">
+                          <span className="truncate font-medium text-[#1E262C]">
                             {file.name} ({Math.round(file.size / 1024)} KB)
                           </span>
                           <button
@@ -969,7 +969,7 @@ export default function ReportMethodPage() {
                   <button
                     type="button"
                     onClick={handleEnterReview}
-                    className="rounded-xl bg-[#176B3A] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2F8F4E]"
+                    className="glass-pill-glow px-6 py-3 text-sm"
                   >
                     {t("report.review.reviewButton")}
                   </button>
@@ -979,13 +979,13 @@ export default function ReportMethodPage() {
 
             {/* B. DIRECT CHAT REPORTING */}
             {activeMethod === "chat" && (
-              <div className="space-y-4 rounded-2xl border border-[#DCE8D9] bg-white p-5 sm:p-6">
+              <div className="glass-card space-y-4 p-6 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-base font-bold text-[#173B28]">
+                    <h2 className="text-base font-bold text-[#1E262C]">
                       {t("report.chatDraft.title")}
                     </h2>
-                    <p className="text-xs text-[#607568]">
+                    <p className="text-xs text-[#495863]">
                       {t("report.chatDraft.privateNotice")}
                     </p>
                   </div>
@@ -993,7 +993,7 @@ export default function ReportMethodPage() {
                     <button
                       type="button"
                       onClick={() => void handleDeleteDraft("chat")}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50/75 px-3.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
                     >
                       <Trash2 size={13} />
                       <span>{t("report.drafts.deleteDraft")}</span>
@@ -1002,15 +1002,15 @@ export default function ReportMethodPage() {
                 </div>
 
                 {/* Chat bubbles */}
-                <div className="max-h-[340px] min-h-[180px] space-y-3 overflow-y-auto rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4">
+                <div className="glass-subcard max-h-[340px] min-h-[180px] space-y-3 overflow-y-auto p-4">
                   {!chatDraft || chatDraft.chat_messages.length === 0 ? (
-                    <p className="py-12 text-center text-sm text-[#607568]">
+                    <p className="py-12 text-center text-sm text-[#495863]">
                       {t("report.chatDraft.empty")}
                     </p>
                   ) : (
                     chatDraft.chat_messages.map((msg) => (
                       <div key={msg.message_id} className="flex justify-end">
-                        <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#176B3A] px-4 py-2.5 text-white shadow-sm">
+                        <div className="max-w-[85%] rounded-2xl rounded-br-sm border border-[#7FFFD4]/45 bg-[#1E262C] px-4 py-2.5 text-white shadow-sm">
                           {msg.type === "audio" ? (
                             <VoiceNotePlayer
                               conversationKind="report_draft"
@@ -1091,14 +1091,14 @@ export default function ReportMethodPage() {
                         }
                       }}
                       placeholder={t("report.chatDraft.inputPlaceholder")}
-                      className="min-h-[42px] flex-1 resize-none rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2.5 text-sm outline-none focus:border-[#2F8F4E] focus:bg-white"
+                      className="glass-input min-h-[44px] flex-1 resize-none px-3.5 py-2.5 text-sm"
                     />
                     <button
                       type="button"
                       onClick={() => void handleAddChatText()}
                       disabled={!chatInput.trim()}
                       aria-label={t("report.chat.send")}
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2F8F4E] text-white hover:bg-[#176B3A] disabled:opacity-50"
+                      className="glass-pill-glow h-11 w-11 shrink-0 p-0 disabled:opacity-50"
                     >
                       <Send size={17} />
                     </button>
@@ -1106,9 +1106,9 @@ export default function ReportMethodPage() {
                 )}
 
                 {/* Draft optional evidence */}
-                <div className="space-y-3 border-t border-[#E5ECE2] pt-4">
+                <div className="space-y-3 border-t border-white/35 pt-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-semibold text-[#173B28]">
+                    <p className="text-sm font-semibold text-[#1E262C]">
                       {t("report.evidence.title")}
                     </p>
                     <input
@@ -1126,7 +1126,7 @@ export default function ReportMethodPage() {
                       type="button"
                       disabled={uploadingAttachment}
                       onClick={() => chatFileInputRef.current?.click()}
-                      className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2 text-xs font-semibold text-[#176B3A] hover:bg-[#E7F1E3]"
+                      className="glass-pill-secondary min-h-[38px] gap-2 px-4 py-2 text-xs"
                     >
                       <Paperclip size={14} />
                       <span>
@@ -1153,7 +1153,7 @@ export default function ReportMethodPage() {
                   <button
                     type="button"
                     onClick={handleEnterReview}
-                    className="rounded-xl bg-[#176B3A] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2F8F4E]"
+                    className="glass-pill-glow px-6 py-3 text-sm"
                   >
                     {t("report.review.reviewButton")}
                   </button>
@@ -1169,13 +1169,13 @@ export default function ReportMethodPage() {
 
             {/* C. WRITTEN LETTER OPTION */}
             {activeMethod === "letter" && (
-              <div className="space-y-4 rounded-2xl border border-[#DCE8D9] bg-white p-5 sm:p-6">
+              <div className="glass-card space-y-4 p-6 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-base font-bold text-[#173B28]">
+                    <h2 className="text-base font-bold text-[#1E262C]">
                       {t("report.letter.heading")}
                     </h2>
-                    <p className="text-xs text-[#607568]">
+                    <p className="text-xs text-[#495863]">
                       {savingDraft
                         ? t("report.drafts.saving")
                         : t("report.drafts.privateAutosave")}
@@ -1185,7 +1185,7 @@ export default function ReportMethodPage() {
                     <button
                       type="button"
                       onClick={() => void handleDeleteDraft("letter")}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50/75 px-3.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
                     >
                       <Trash2 size={13} />
                       <span>{t("report.drafts.deleteDraft")}</span>
@@ -1196,7 +1196,7 @@ export default function ReportMethodPage() {
                 <div>
                   <label
                     htmlFor="letter-title"
-                    className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                    className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
                   >
                     {t("report.letter.titleLabel")}
                   </label>
@@ -1206,14 +1206,14 @@ export default function ReportMethodPage() {
                     value={letterTitle}
                     onChange={(e) => setLetterTitle(e.target.value)}
                     placeholder={t("report.letter.titlePlaceholder")}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-2.5 text-sm outline-none focus:border-[#2F8F4E] focus:bg-white"
+                    className="glass-input w-full px-4 py-2.5 text-sm"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="letter-body"
-                    className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                    className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
                   >
                     {t("report.letter.bodyLabel")} *
                   </label>
@@ -1223,14 +1223,14 @@ export default function ReportMethodPage() {
                     value={letterBody}
                     onChange={(e) => setLetterBody(e.target.value)}
                     placeholder={t("report.letter.bodyPlaceholder")}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-3 text-sm leading-7 outline-none focus:border-[#2F8F4E] focus:bg-white"
+                    className="glass-input w-full px-4 py-3 text-sm leading-7"
                   />
                 </div>
 
                 {/* Draft optional evidence */}
-                <div className="space-y-3 border-t border-[#E5ECE2] pt-4">
+                <div className="space-y-3 border-t border-white/35 pt-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-semibold text-[#173B28]">
+                    <p className="text-sm font-semibold text-[#1E262C]">
                       {t("report.evidence.title")}
                     </p>
                     <input
@@ -1248,7 +1248,7 @@ export default function ReportMethodPage() {
                       type="button"
                       disabled={uploadingAttachment}
                       onClick={() => letterFileInputRef.current?.click()}
-                      className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2 text-xs font-semibold text-[#176B3A] hover:bg-[#E7F1E3]"
+                      className="glass-pill-secondary min-h-[38px] gap-2 px-4 py-2 text-xs"
                     >
                       <Paperclip size={14} />
                       <span>
@@ -1275,7 +1275,7 @@ export default function ReportMethodPage() {
                   <button
                     type="button"
                     onClick={handleEnterReview}
-                    className="rounded-xl bg-[#176B3A] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2F8F4E]"
+                    className="glass-pill-glow px-6 py-3 text-sm"
                   >
                     {t("report.review.reviewButton")}
                   </button>

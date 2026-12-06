@@ -80,17 +80,17 @@ export default function MyReportsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
-      <div className="mx-auto max-w-4xl px-4 py-7 sm:px-7 sm:py-9">
-        <header className="mb-7 flex flex-wrap items-end justify-between gap-4">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-7 sm:py-10">
+        <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2F8F4E]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#3D4B56]">
               {t("report.myReports.eyebrow")}
             </p>
-            <h1 className="mt-2 text-2xl font-bold text-[#173B28] sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-bold text-[#1E262C] sm:text-3xl">
               {t("report.myReports.title")}
             </h1>
-            <p className="mt-1.5 text-sm text-[#607568]">
+            <p className="mt-1.5 text-sm text-[#3D4B56]">
               {t("report.myReports.subtitle")}
             </p>
           </div>
@@ -100,13 +100,13 @@ export default function MyReportsPage() {
               type="button"
               disabled={updatingMute}
               onClick={() => void handleToggleMuted()}
-              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition ${
+              className={`inline-flex min-h-[42px] items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold backdrop-blur-md transition ${
                 notificationsMuted
-                  ? "border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100"
-                  : "border-[#DCE8D9] bg-white text-[#173B28] hover:bg-[#E7F1E3]"
+                  ? "border-amber-300/70 bg-amber-50/80 text-amber-900 hover:bg-amber-100"
+                  : "border-white/50 bg-white/35 text-[#1E262C] hover:bg-white/55"
               }`}
             >
-              {notificationsMuted ? <BellOff size={15} /> : <Bell size={15} className="text-[#2F8F4E]" />}
+              {notificationsMuted ? <BellOff size={15} /> : <Bell size={15} className="text-[#1E262C]" />}
               <span>
                 {notificationsMuted
                   ? t("report.notifications.mutedLabel", { defaultValue: "Notifications Muted" })
@@ -117,18 +117,18 @@ export default function MyReportsPage() {
             <button
               type="button"
               onClick={() => navigate("/user/report")}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#176B3A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2F8F4E]"
+              className="glass-pill-glow gap-2 px-5 py-2.5 text-sm"
             >
-              <Plus size={16} />
+              <Plus size={16} className="text-[#7FFFD4]" />
               <span>{t("report.myReports.newReport")}</span>
             </button>
           </div>
         </header>
 
         {unreadNotifications > 0 && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#BBD8C0] bg-[#E7F1E3] px-4 py-3 text-sm text-[#173B28]">
+          <div className="glass-subcard mb-6 flex flex-wrap items-center justify-between gap-3 border-[#7FFFD4]/60 px-4 py-3 text-sm text-[#1E262C]">
             <div className="flex items-center gap-2.5">
-              <Bell size={17} className="text-[#176B3A]" />
+              <Bell size={17} className="text-[#1E262C]" />
               <span className="font-medium">
                 {t("report.notifications.genericAccountUpdate")}
               </span>
@@ -136,7 +136,7 @@ export default function MyReportsPage() {
             <button
               type="button"
               onClick={() => void handleClearNotifications()}
-              className="text-xs font-semibold text-[#176B3A] underline"
+              className="text-xs font-semibold text-[#1E262C] underline"
             >
               {t("report.notifications.markRead")}
             </button>
@@ -146,61 +146,61 @@ export default function MyReportsPage() {
         {error && (
           <div
             role="alert"
-            className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="mb-6 rounded-xl border border-red-200 bg-red-50/85 px-4 py-3 text-sm text-red-700"
           >
             {error}
           </div>
         )}
 
         {loading ? (
-          <div className="flex items-center gap-3 rounded-2xl border border-[#DCE8D9] bg-white p-8 text-sm text-[#607568]">
-            <Loader2 size={18} className="animate-spin text-[#2F8F4E]" />
+          <div className="glass-card flex items-center gap-3 p-8 text-sm text-[#3D4B56]">
+            <Loader2 size={18} className="animate-spin text-[#1E262C]" />
             <span>{t("common.loading")}</span>
           </div>
         ) : reports.length === 0 ? (
-          <div className="rounded-3xl border border-[#DCE8D9] bg-white p-8 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F1E3] text-[#176B3A]">
+          <div className="glass-card p-8 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
               <FileCheck2 size={22} />
             </div>
-            <h2 className="mt-4 text-lg font-bold text-[#173B28]">
+            <h2 className="mt-4 text-lg font-bold text-[#1E262C]">
               {t("report.myReports.emptyTitle")}
             </h2>
-            <p className="mt-2 text-sm text-[#607568]">
+            <p className="mt-2 text-sm text-[#3D4B56]">
               {t("report.myReports.emptyDescription")}
             </p>
             <button
               type="button"
               onClick={() => navigate("/user/report")}
-              className="mt-5 rounded-xl bg-[#176B3A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2F8F4E]"
+              className="glass-pill-glow mt-5 px-6 py-3 text-sm"
             >
               {t("report.myReports.newReport")}
             </button>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             {reports.map((report) => (
               <button
                 key={report.report_id}
                 type="button"
                 onClick={() => navigate(`/user/reports/${report.report_id}`)}
-                className="group flex w-full flex-col gap-3 rounded-2xl border border-[#DCE8D9] bg-white p-5 text-left transition hover:border-[#2F8F4E] hover:bg-[#FAFBF7] sm:flex-row sm:items-center sm:justify-between"
+                className="glass-card group flex w-full flex-col gap-3 p-5 text-left transition hover:border-[#5CE1E6]/80 hover:bg-white/35 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-sm font-bold text-[#176B3A]">
+                    <span className="font-mono text-sm font-bold text-[#1E262C]">
                       {report.reference_number}
                     </span>
                     <ReportStatusBadge status={report.status} />
                     {report.urgent && <UrgentBadge />}
                     {report.needs_human_review && <NeedsReviewBadge />}
                     {(report.unread_for_user ?? 0) > 0 && (
-                      <span className="rounded-full bg-[#2F8F4E] px-2 py-0.5 text-[10px] font-bold text-white">
+                      <span className="rounded-full bg-[#1E262C] px-2.5 py-0.5 text-[10px] font-bold text-[#7FFFD4]">
                         {t("report.notifications.newUpdate")}
                       </span>
                     )}
                   </div>
 
-                  <p className="text-xs text-[#607568]">
+                  <p className="text-xs text-[#495863]">
                     {t("report.myReports.submittedOn", {
                       date: new Date(report.submitted_at).toLocaleDateString(),
                     })}
@@ -209,7 +209,7 @@ export default function MyReportsPage() {
 
                 <ArrowRight
                   size={17}
-                  className="shrink-0 text-[#2F8F4E] transition-transform group-hover:translate-x-1"
+                  className="shrink-0 text-[#1E262C] transition-transform group-hover:translate-x-1"
                 />
               </button>
             ))}

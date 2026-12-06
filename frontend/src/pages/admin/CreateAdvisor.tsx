@@ -160,13 +160,13 @@ export default function CreateAdvisor() {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-[#C9DCCB] bg-[#FAFBF7] px-4 py-3 text-sm text-[#173B28] outline-none transition placeholder:text-[#8AA38F] hover:border-[#9DBFA4] focus:border-[#2F8F4E] focus:ring-2 focus:ring-[#2F8F4E]/10 disabled:cursor-not-allowed disabled:opacity-60";
+    "glass-input w-full px-4 py-3 text-sm text-[#1E262C] placeholder:text-[#60727D] disabled:cursor-not-allowed disabled:opacity-60";
 
   const labelClass =
-    "mb-2 block text-sm font-semibold text-[#173B28]";
+    "mb-2 block text-sm font-semibold text-[#1E262C]";
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
 
         {/* Top navigation */}
@@ -175,7 +175,7 @@ export default function CreateAdvisor() {
             type="button"
             onClick={() => navigate("/admin/advisors")}
             disabled={loading}
-            className="group flex items-center gap-2 text-sm font-medium text-[#176B3A] transition hover:text-[#2F8F4E] disabled:opacity-50"
+            className="glass-pill-secondary group flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#1E262C] disabled:opacity-50"
           >
             <ArrowLeft
               size={17}
@@ -185,11 +185,11 @@ export default function CreateAdvisor() {
           </button>
 
           <div className="hidden items-center gap-2 sm:flex">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2F8F4E]">
-              <UserPlus size={15} className="text-white" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-[#1E262C]">
+              <UserPlus size={15} className="text-[#7FFFD4]" />
             </div>
 
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#176B3A]">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#455A64]">
               {t("admin.brand.administration")}
             </span>
           </div>
@@ -197,15 +197,15 @@ export default function CreateAdvisor() {
 
         {/* Header */}
         <header className="mb-8">
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#2F8F4E]">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#455A64]">
             {t("admin.createAdvisor.eyebrow")}
           </p>
 
-          <h1 className="text-3xl font-bold tracking-tight text-[#173B28] sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-[#1E262C] sm:text-4xl">
             {t("admin.createAdvisor.title")}
           </h1>
 
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#5C7764]">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#455A64]">
             {t("admin.createAdvisor.description")}
           </p>
         </header>
@@ -214,11 +214,11 @@ export default function CreateAdvisor() {
         {error && (
           <div
             role="alert"
-            className="mb-6 flex items-start gap-3 rounded-lg border border-[#C7DCC9] bg-[#E7F1E3] px-4 py-3"
+            className="glass-subcard mb-6 flex items-start gap-3 border-red-300/60 bg-red-50/75 px-4 py-3"
           >
-            <div className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-[#176B3A]" />
+            <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-red-600" />
 
-            <p className="text-sm font-medium text-[#173B28]">
+            <p className="text-sm font-medium text-red-800">
               {error}
             </p>
           </div>
@@ -227,20 +227,20 @@ export default function CreateAdvisor() {
         {success && (
           <div
             role="status"
-            className="mb-6 flex flex-col gap-3 rounded-lg border border-[#B8D4BC] bg-[#E7F1E3] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+            className="glass-subcard mb-6 flex flex-col gap-3 border-[#7FFFD4]/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex items-start gap-3">
               <Check
                 size={18}
-                className="mt-0.5 shrink-0 text-[#2F8F4E]"
+                className="mt-0.5 shrink-0 text-[#5CE1E6]"
               />
 
               <div>
-                <p className="text-sm font-medium text-[#173B28]">
+                <p className="text-sm font-medium text-[#1E262C]">
                   {success}
                 </p>
                 {createdAdvisorId && (
-                  <p className="mt-0.5 text-xs font-semibold text-[#176B3A]">
+                  <p className="mt-0.5 text-xs font-semibold text-[#455A64]">
                     ID: {createdAdvisorId}
                   </p>
                 )}
@@ -250,7 +250,7 @@ export default function CreateAdvisor() {
             <button
               type="button"
               onClick={() => navigate("/admin/advisors")}
-              className="shrink-0 rounded-lg bg-[#2F8F4E] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#176B3A]"
+              className="glass-pill-glow shrink-0 px-4 py-2 text-xs font-semibold"
             >
               {t("admin.advisors.title")}
             </button>
@@ -260,22 +260,22 @@ export default function CreateAdvisor() {
         {/* Main form */}
         <form
           onSubmit={handleSubmit}
-          className="overflow-hidden rounded-2xl border border-[#D7E5D9] bg-white shadow-[0_8px_30px_rgba(23,59,40,0.06)]"
+          className="glass-card-elevated overflow-hidden"
         >
           {/* Personal information section */}
           <section>
-            <div className="border-b border-[#D7E5D9] bg-[#E7F1E3]/60 px-5 py-5 sm:px-8">
+            <div className="border-b border-white/35 bg-white/25 px-5 py-5 sm:px-8">
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2F8F4E] text-sm font-bold text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-[#1E262C] text-sm font-bold text-[#7FFFD4]">
                   01
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-bold text-[#173B28]">
+                  <h2 className="text-lg font-bold text-[#1E262C]">
                     {t("admin.createAdvisor.personalInformation")}
                   </h2>
 
-                  <p className="mt-1 text-sm text-[#5C7764]">
+                  <p className="mt-1 text-sm text-[#455A64]">
                     {t("admin.createAdvisor.personalDescription")}
                   </p>
                 </div>
@@ -290,7 +290,7 @@ export default function CreateAdvisor() {
                   className={labelClass}
                 >
                   {t("admin.createAdvisor.fields.fullName")}
-                  <span className="ml-1 text-[#2F8F4E]">*</span>
+                  <span className="ml-1 text-[#5CE1E6]">*</span>
                 </label>
 
                 <input
@@ -312,7 +312,7 @@ export default function CreateAdvisor() {
                   className={labelClass}
                 >
                   {t("admin.createAdvisor.fields.email")}
-                  <span className="ml-1 text-[#2F8F4E]">*</span>
+                  <span className="ml-1 text-[#5CE1E6]">*</span>
                 </label>
 
                 <input
@@ -334,7 +334,7 @@ export default function CreateAdvisor() {
                   className={labelClass}
                 >
                   {t("admin.createAdvisor.fields.gender")}
-                  <span className="ml-1 text-[#2F8F4E]">*</span>
+                  <span className="ml-1 text-[#5CE1E6]">*</span>
                 </label>
 
                 <select
@@ -358,7 +358,7 @@ export default function CreateAdvisor() {
                   className={labelClass}
                 >
                   {t("admin.createAdvisor.fields.supportArea")}
-                  <span className="ml-1 text-[#2F8F4E]">*</span>
+                  <span className="ml-1 text-[#5CE1E6]">*</span>
                 </label>
 
                 <select
@@ -385,13 +385,13 @@ export default function CreateAdvisor() {
                   className={labelClass}
                 >
                   {t("admin.createAdvisor.fields.phone")}
-                  <span className="ml-1 text-[#2F8F4E]">*</span>
+                  <span className="ml-1 text-[#5CE1E6]">*</span>
                 </label>
 
                 <div className="relative">
                   <Phone
                     size={17}
-                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#719079]"
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#455A64]"
                   />
 
                   <input
@@ -414,13 +414,13 @@ export default function CreateAdvisor() {
                   className={labelClass}
                 >
                   {t("admin.createAdvisor.fields.location")}
-                  <span className="ml-1 text-[#2F8F4E]">*</span>
+                  <span className="ml-1 text-[#5CE1E6]">*</span>
                 </label>
 
                 <div className="relative">
                   <MapPin
                     size={17}
-                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#719079]"
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#455A64]"
                   />
 
                   <input
@@ -439,19 +439,19 @@ export default function CreateAdvisor() {
           </section>
 
           {/* Availability section */}
-          <section className="border-t border-[#D7E5D9]">
-            <div className="border-b border-[#D7E5D9] bg-[#E7F1E3]/60 px-5 py-5 sm:px-8">
+          <section className="border-t border-white/35">
+            <div className="border-b border-white/35 bg-white/25 px-5 py-5 sm:px-8">
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#176B3A] text-sm font-bold text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-[#1E262C] text-sm font-bold text-[#7FFFD4]">
                   02
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-bold text-[#173B28]">
+                  <h2 className="text-lg font-bold text-[#1E262C]">
                     {t("admin.createAdvisor.availability")}
                   </h2>
 
-                  <p className="mt-1 text-sm text-[#5C7764]">
+                  <p className="mt-1 text-sm text-[#455A64]">
                     {t("admin.createAdvisor.availabilityDescription")}
                   </p>
                 </div>
@@ -468,13 +468,13 @@ export default function CreateAdvisor() {
                     className={labelClass}
                   >
                     {t("admin.createAdvisor.fields.availableFrom")}
-                    <span className="ml-1 text-[#2F8F4E]">*</span>
+                    <span className="ml-1 text-[#5CE1E6]">*</span>
                   </label>
 
                   <div className="relative">
                     <Clock3
                       size={17}
-                      className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#719079]"
+                      className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#455A64]"
                     />
 
                     <input
@@ -496,13 +496,13 @@ export default function CreateAdvisor() {
                     className={labelClass}
                   >
                     {t("admin.createAdvisor.fields.availableUntil")}
-                    <span className="ml-1 text-[#2F8F4E]">*</span>
+                    <span className="ml-1 text-[#5CE1E6]">*</span>
                   </label>
 
                   <div className="relative">
                     <Clock3
                       size={17}
-                      className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#719079]"
+                      className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#455A64]"
                     />
 
                     <input
@@ -519,13 +519,13 @@ export default function CreateAdvisor() {
               </div>
 
               {/* Status */}
-              <div className="mt-7 flex items-center justify-between gap-6 rounded-xl border border-[#D7E5D9] bg-[#FAFBF7] px-5 py-4">
+              <div className="glass-subcard mt-7 flex items-center justify-between gap-6 px-5 py-4">
                 <div>
-                  <p className="text-sm font-semibold text-[#173B28]">
+                  <p className="text-sm font-semibold text-[#1E262C]">
                     {t("admin.createAdvisor.fields.accountStatus")}
                   </p>
 
-                  <p className="mt-1 text-xs leading-5 text-[#5C7764]">
+                  <p className="mt-1 text-xs leading-5 text-[#455A64]">
                     {t("admin.createAdvisor.activeDescription")}
                   </p>
                 </div>
@@ -544,19 +544,19 @@ export default function CreateAdvisor() {
                   disabled={loading}
                   className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
                     formData.active
-                      ? "bg-[#2F8F4E]"
-                      : "bg-[#AFC8B3]"
+                      ? "bg-[#1E262C] ring-2 ring-[#7FFFD4]"
+                      : "bg-white/50"
                   } disabled:cursor-not-allowed disabled:opacity-50`}
                 >
                   <span
-                    className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-all ${
-                      formData.active ? "left-6" : "left-1"
+                    className={`absolute top-1 h-5 w-5 rounded-full shadow-sm transition-all ${
+                      formData.active ? "left-6 bg-[#7FFFD4]" : "left-1 bg-[#455A64]"
                     }`}
                   />
                 </button>
               </div>
 
-              <p className="mt-3 text-xs font-medium text-[#2F8F4E]">
+              <p className="mt-3 text-xs font-medium text-[#1E262C]">
                 {formData.active
                   ? t("admin.createAdvisor.activeStatus")
                   : t("admin.createAdvisor.inactiveStatus")}
@@ -565,10 +565,10 @@ export default function CreateAdvisor() {
           </section>
 
           {/* Form footer */}
-          <div className="flex flex-col-reverse gap-4 border-t border-[#D7E5D9] bg-[#FAFBF7] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <div className="flex flex-col-reverse gap-4 border-t border-white/35 bg-white/20 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div>
-              <p className="text-xs text-[#719079]">
-                <span className="text-[#2F8F4E]">*</span> {t("admin.createAdvisor.requiredFields")}
+              <p className="text-xs text-[#455A64]">
+                <span className="text-[#5CE1E6]">*</span> {t("admin.createAdvisor.requiredFields")}
               </p>
             </div>
 
@@ -577,7 +577,7 @@ export default function CreateAdvisor() {
                 type="button"
                 onClick={() => navigate("/admin/advisors")}
                 disabled={loading}
-                className="rounded-lg px-6 py-3 text-sm font-semibold text-[#176B3A] transition hover:bg-[#E7F1E3] disabled:cursor-not-allowed disabled:opacity-50"
+                className="glass-pill-secondary px-6 py-3 text-sm font-semibold text-[#1E262C] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {t("admin.common.cancel")}
               </button>
@@ -585,7 +585,7 @@ export default function CreateAdvisor() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex items-center justify-center gap-2 rounded-lg bg-[#2F8F4E] px-7 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#176B3A] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]/30 disabled:cursor-not-allowed disabled:opacity-60"
+                className="glass-pill-glow flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? (
                   t("admin.createAdvisor.creating")
@@ -602,7 +602,7 @@ export default function CreateAdvisor() {
 
         {/* Footer note */}
         <footer className="mt-6 text-center">
-          <p className="text-xs leading-5 text-[#719079]">
+          <p className="text-xs leading-5 text-[#455A64]">
             {t("admin.createAdvisor.footerNote")}
           </p>
         </footer>

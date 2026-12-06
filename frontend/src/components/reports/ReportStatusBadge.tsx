@@ -2,13 +2,13 @@ import { useTranslation } from "react-i18next";
 import type { ReportStatus } from "../../api/reportApi";
 
 const STATUS_STYLES: Record<ReportStatus, string> = {
-  Submitted: "border-[#CFE0CB] bg-[#F2F7EF] text-[#176B3A]",
-  Received: "border-[#BBD8C0] bg-[#E7F1E3] text-[#176B3A]",
-  "Under Review": "border-[#9EC6A8] bg-[#E7F1E3] text-[#173B28]",
+  Submitted: "border-white/50 bg-white/40 text-[#1E262C]",
+  Received: "border-[#7FFFD4]/60 bg-[#7FFFD4]/20 text-[#1E262C]",
+  "Under Review": "border-[#5CE1E6]/65 bg-[#5CE1E6]/20 text-[#1E262C]",
   "Additional Information Requested":
-    "border-amber-300 bg-amber-50 text-amber-900",
-  Referred: "border-sky-200 bg-sky-50 text-sky-900",
-  Closed: "border-[#DCE8D9] bg-[#F4F7F2] text-[#607568]",
+    "border-amber-300/70 bg-amber-50/75 text-amber-900",
+  Referred: "border-sky-300/70 bg-sky-50/75 text-sky-900",
+  Closed: "border-white/40 bg-white/25 text-[#495863]",
 };
 
 export function ReportStatusBadge({ status }: { status: ReportStatus }) {

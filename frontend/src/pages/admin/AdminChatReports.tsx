@@ -37,10 +37,10 @@ const STATUS_LABELS: Record<ChatReportStatus, string> = {
 };
 
 const STATUS_BADGE_STYLES: Record<ChatReportStatus, string> = {
-  pending: "border-amber-200 bg-amber-50 text-amber-800",
-  under_review: "border-sky-200 bg-sky-50 text-sky-800",
-  resolved: "border-emerald-200 bg-[#E7F1E3] text-[#176B3A]",
-  dismissed: "border-slate-200 bg-slate-100 text-slate-700",
+  pending: "border-amber-300/60 bg-amber-50/75 text-amber-800",
+  under_review: "border-sky-300/60 bg-sky-50/75 text-sky-800",
+  resolved: "border-[#7FFFD4]/70 bg-white/50 text-[#1E262C]",
+  dismissed: "border-white/50 bg-white/35 text-[#455A64]",
 };
 
 const ADMIN_ACTION_LABELS: Record<ChatReportAdminAction, string> = {
@@ -207,19 +207,19 @@ export default function AdminChatReports() {
   );
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
       <div className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-6 lg:px-10">
         {/* Header */}
-        <header className="flex flex-col gap-4 rounded-2xl border border-[#DCE9D8] bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+        <header className="glass-card-elevated flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C8DDC2] bg-[#E7F1E3] text-[#176B3A]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
               <MessageSquareWarning size={22} aria-hidden="true" />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold text-[#173B28]">
+              <h1 className="text-2xl font-semibold text-[#1E262C]">
                 Chat Reports
               </h1>
-              <p className="mt-1 text-sm text-[#55705D]">
+              <p className="mt-1 text-sm text-[#455A64]">
                 Monitor and investigate two-way misconduct reports between users
                 and advisors.
               </p>
@@ -229,7 +229,7 @@ export default function AdminChatReports() {
           <button
             type="button"
             onClick={() => void loadReports()}
-            className="inline-flex items-center gap-2 self-start rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] px-4 py-2.5 text-sm font-medium text-[#176B3A] transition hover:bg-[#E7F1E3]"
+            className="glass-pill-secondary inline-flex items-center gap-2 self-start px-4 py-2.5 text-sm font-medium text-[#1E262C]"
           >
             <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
             <span>Refresh</span>
@@ -241,52 +241,52 @@ export default function AdminChatReports() {
           aria-label="Chat reports overview"
           className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"
         >
-          <div className="rounded-2xl border border-[#DCE9D8] bg-white p-4">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#55705D]">
+          <div className="glass-card p-4">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#455A64]">
               <span>Total reports</span>
-              <Flag size={15} className="text-[#176B3A]" />
+              <Flag size={15} className="text-[#5CE1E6]" />
             </div>
-            <p className="mt-2 text-2xl font-bold text-[#173B28]">
+            <p className="mt-2 text-2xl font-bold text-[#1E262C]">
               {summary.total}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-amber-200 bg-white p-4">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-amber-700">
+          <div className="glass-card border-amber-300/60 p-4">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-amber-800">
               <span>Pending</span>
               <Clock size={15} />
             </div>
-            <p className="mt-2 text-2xl font-bold text-amber-800">
+            <p className="mt-2 text-2xl font-bold text-amber-900">
               {summary.pending}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-sky-200 bg-white p-4">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-sky-700">
+          <div className="glass-card border-sky-300/60 p-4">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-sky-800">
               <span>Under review</span>
               <Eye size={15} />
             </div>
-            <p className="mt-2 text-2xl font-bold text-sky-800">
+            <p className="mt-2 text-2xl font-bold text-sky-900">
               {summary.under_review}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#C8DDC2] bg-white p-4">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#176B3A]">
+          <div className="glass-card border-[#7FFFD4]/60 p-4">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#1E262C]">
               <span>Resolved</span>
-              <CheckCircle2 size={15} />
+              <CheckCircle2 size={15} className="text-[#5CE1E6]" />
             </div>
-            <p className="mt-2 text-2xl font-bold text-[#176B3A]">
+            <p className="mt-2 text-2xl font-bold text-[#1E262C]">
               {summary.resolved}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <div className="glass-card p-4">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#455A64]">
               <span>Dismissed</span>
               <X size={15} />
             </div>
-            <p className="mt-2 text-2xl font-bold text-slate-700">
+            <p className="mt-2 text-2xl font-bold text-[#1E262C]">
               {summary.dismissed}
             </p>
           </div>
@@ -294,10 +294,10 @@ export default function AdminChatReports() {
           <button
             type="button"
             onClick={() => setBlockedOnly((prev) => !prev)}
-            className={`rounded-2xl border p-4 text-left transition ${
+            className={`rounded-3xl border p-4 text-left backdrop-blur-md transition ${
               blockedOnly
-                ? "border-red-400 bg-red-50"
-                : "border-red-200 bg-white hover:bg-red-50/40"
+                ? "border-red-400 bg-red-50/75"
+                : "border-red-300/50 bg-white/25 hover:bg-red-50/50"
             }`}
           >
             <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-red-700">
@@ -311,19 +311,19 @@ export default function AdminChatReports() {
         </section>
 
         {/* Filters */}
-        <section className="rounded-2xl border border-[#DCE9D8] bg-white p-4">
+        <section className="glass-card p-4">
           <div className="grid gap-3 md:grid-cols-5">
             <div className="relative">
               <Search
                 size={16}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B7C70]"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#455A64]"
               />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search ID, participant, description..."
-                className="h-11 w-full rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] pl-10 pr-3 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                className="glass-input h-11 w-full pl-10 pr-3 text-sm text-[#1E262C]"
               />
             </div>
 
@@ -331,7 +331,7 @@ export default function AdminChatReports() {
               aria-label="Filter by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-11 rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] px-3 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+              className="glass-input h-11 px-3 text-sm text-[#1E262C]"
             >
               <option value="all">All statuses</option>
               {CHAT_REPORT_STATUSES.map((s) => (
@@ -345,7 +345,7 @@ export default function AdminChatReports() {
               aria-label="Filter by direction"
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="h-11 rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] px-3 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+              className="glass-input h-11 px-3 text-sm text-[#1E262C]"
             >
               <option value="all">All reporter roles</option>
               <option value="user">User reported Advisor</option>
@@ -356,7 +356,7 @@ export default function AdminChatReports() {
               aria-label="Filter by category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="h-11 rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] px-3 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+              className="glass-input h-11 px-3 text-sm text-[#1E262C]"
             >
               <option value="all">All categories</option>
               {CHAT_REPORT_CATEGORIES.map((cat) => (
@@ -366,7 +366,7 @@ export default function AdminChatReports() {
               ))}
             </select>
 
-            <label className="flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] px-3 text-sm text-[#173B28]">
+            <label className="glass-input flex h-11 cursor-pointer items-center gap-2 px-3 text-sm text-[#1E262C]">
               <input
                 type="checkbox"
                 checked={blockedOnly}
@@ -379,17 +379,17 @@ export default function AdminChatReports() {
         </section>
 
         {error && (
-          <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="glass-subcard flex items-start gap-2 border-red-300/60 bg-red-50/75 px-4 py-3 text-sm text-red-700">
             <AlertTriangle size={17} className="mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {/* Reports Table */}
-        <section className="overflow-hidden rounded-2xl border border-[#DCE9D8] bg-white">
+        <section className="glass-card overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#E7EFE5] text-left text-sm">
-              <thead className="bg-[#F3F7F1] text-xs font-semibold uppercase tracking-wide text-[#55705D]">
+            <table className="min-w-full divide-y divide-white/30 text-left text-sm">
+              <thead className="bg-white/25 text-xs font-semibold uppercase tracking-wide text-[#455A64]">
                 <tr>
                   <th className="px-4 py-3.5">Report ID</th>
                   <th className="px-4 py-3.5">Reporter</th>
@@ -402,12 +402,12 @@ export default function AdminChatReports() {
                   <th className="px-4 py-3.5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF4EB]">
+              <tbody className="divide-y divide-white/25">
                 {loading ? (
                   <tr>
                     <td
                       colSpan={9}
-                      className="px-4 py-12 text-center text-sm text-[#6B7C70]"
+                      className="px-4 py-12 text-center text-sm text-[#455A64]"
                     >
                       Loading chat reports...
                     </td>
@@ -416,7 +416,7 @@ export default function AdminChatReports() {
                   <tr>
                     <td
                       colSpan={9}
-                      className="px-4 py-12 text-center text-sm text-[#6B7C70]"
+                      className="px-4 py-12 text-center text-sm text-[#455A64]"
                     >
                       No chat reports match the current filters.
                     </td>
@@ -425,24 +425,24 @@ export default function AdminChatReports() {
                   reports.map((report) => (
                     <tr
                       key={report._id}
-                      className="transition hover:bg-[#FAFBF7]"
+                      className="transition hover:bg-white/25"
                     >
-                      <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-semibold text-[#173B28]">
+                      <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-semibold text-[#1E262C]">
                         {report.report_id}
                       </td>
-                      <td className="px-4 py-3.5 text-xs font-medium text-[#173B28]">
+                      <td className="px-4 py-3.5 text-xs font-medium text-[#1E262C]">
                         {report.reporter.display_name}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5">
-                        <span className="inline-flex rounded-lg border border-[#DCE9D8] bg-[#FAFBF7] px-2 py-0.5 text-xs font-medium text-[#43614E]">
+                        <span className="inline-flex rounded-full border border-white/50 bg-white/40 px-2.5 py-0.5 text-xs font-medium text-[#1E262C]">
                           {formatRoleLabel(report.reporter_role)}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 text-xs font-medium text-[#173B28]">
+                      <td className="px-4 py-3.5 text-xs font-medium text-[#1E262C]">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span>{report.reported_person.display_name}</span>
                           {report.blocked_by_advisor && (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-red-700">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-red-300/60 bg-red-50/75 px-2 py-0.5 text-[10px] font-semibold text-red-700">
                               <Ban size={10} />
                               Blocked by Advisor
                             </span>
@@ -450,14 +450,14 @@ export default function AdminChatReports() {
                         </div>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5">
-                        <span className="inline-flex rounded-lg border border-[#DCE9D8] bg-[#FAFBF7] px-2 py-0.5 text-xs font-medium text-[#43614E]">
+                        <span className="inline-flex rounded-full border border-white/50 bg-white/40 px-2.5 py-0.5 text-xs font-medium text-[#1E262C]">
                           {formatRoleLabel(report.reported_user_role)}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-[#173B28]">
+                      <td className="px-4 py-3.5 text-xs text-[#1E262C]">
                         {report.report_category}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#6B7C70]">
+                      <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#455A64]">
                         {formatDateTime(report.created_at)}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5">
@@ -473,7 +473,7 @@ export default function AdminChatReports() {
                         <button
                           type="button"
                           onClick={() => void openReportDetail(report.report_id)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8DDC2] bg-[#E7F1E3] px-3 py-1.5 text-xs font-semibold text-[#176B3A] transition hover:bg-[#d8e8d3]"
+                          className="glass-pill-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1E262C]"
                         >
                           <Eye size={13} />
                           <span>View report</span>
@@ -491,25 +491,25 @@ export default function AdminChatReports() {
       {/* Report Detail Modal */}
       {(detailLoading || selectedDetail) && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/45 p-3 backdrop-blur-sm sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Chat report details"
         >
-          <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#DCE9D8] bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#E7EFE5] bg-[#FAFBF7] px-6 py-4">
+          <div className="glass-card-elevated flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden">
+            <div className="flex items-center justify-between border-b border-white/35 bg-white/25 px-6 py-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-red-300/60 bg-red-50/75 text-red-700">
                   <ShieldAlert size={20} />
                 </span>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#173B28]">
+                  <h2 className="text-lg font-semibold text-[#1E262C]">
                     {selectedDetail
                       ? `Report ${selectedDetail.report.report_id}`
                       : "Loading report..."}
                   </h2>
                   {selectedDetail && (
-                    <p className="text-xs text-[#6B7C70]">
+                    <p className="text-xs text-[#455A64]">
                       Submitted {formatDateTime(selectedDetail.report.created_at)}{" "}
                       · Conversation{" "}
                       <span className="font-mono">
@@ -527,22 +527,22 @@ export default function AdminChatReports() {
                   setDetailLoading(false);
                 }}
                 aria-label="Close report details"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#6B7C70] transition hover:bg-[#E7F1E3] hover:text-[#173B28]"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#455A64] transition hover:bg-white/40 hover:text-[#1E262C]"
               >
                 <X size={19} />
               </button>
             </div>
 
             {detailLoading && !selectedDetail ? (
-              <div className="p-12 text-center text-sm text-[#6B7C70]">
+              <div className="p-12 text-center text-sm text-[#455A64]">
                 Loading report details and conversation transcript...
               </div>
             ) : (
               selectedDetail && (
                 <div className="flex-1 space-y-6 overflow-y-auto p-6">
                   {/* Privacy notice */}
-                  <div className="flex items-start gap-2.5 rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] px-4 py-3 text-xs text-[#43614E]">
-                    <Lock size={15} className="mt-0.5 shrink-0 text-[#176B3A]" />
+                  <div className="glass-subcard flex items-start gap-2.5 px-4 py-3 text-xs text-[#455A64]">
+                    <Lock size={15} className="mt-0.5 shrink-0 text-[#5CE1E6]" />
                     <span>
                       Confidential survivor identities are protected. User
                       participants appear only by their pseudonymous SafeLink
@@ -552,36 +552,36 @@ export default function AdminChatReports() {
 
                   {/* Participants & Metadata */}
                   <div className="grid gap-4 md:grid-cols-2">
-                    <div className="rounded-xl border border-[#DCE9D8] bg-[#FAFBF7] p-4">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#55705D]">
+                    <div className="glass-subcard p-4">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#455A64]">
                         Reporter ({formatRoleLabel(selectedDetail.report.reporter_role)})
                       </p>
-                      <p className="mt-1.5 text-sm font-semibold text-[#173B28]">
+                      <p className="mt-1.5 text-sm font-semibold text-[#1E262C]">
                         {selectedDetail.report.reporter.display_name}
                       </p>
                       {selectedDetail.report.reporter.advisor_email && (
-                        <p className="mt-0.5 text-xs text-[#6B7C70]">
+                        <p className="mt-0.5 text-xs text-[#455A64]">
                           {selectedDetail.report.reporter.advisor_email} ·{" "}
                           {selectedDetail.report.reporter.advisor_type || "advisor"}
                         </p>
                       )}
                       {selectedDetail.report.reporter.privacy_protected && (
-                        <p className="mt-1 text-xs text-[#6B7C70]">
+                        <p className="mt-1 text-xs text-[#455A64]">
                           Confidential profile details redacted by privacy policy
                         </p>
                       )}
                     </div>
 
-                    <div className="rounded-xl border border-[#DCE9D8] bg-[#FAFBF7] p-4">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#55705D]">
+                    <div className="glass-subcard p-4">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#455A64]">
                         Reported Person (
                         {formatRoleLabel(selectedDetail.report.reported_user_role)})
                       </p>
-                      <p className="mt-1.5 text-sm font-semibold text-[#173B28]">
+                      <p className="mt-1.5 text-sm font-semibold text-[#1E262C]">
                         {selectedDetail.report.reported_person.display_name}
                       </p>
                       {selectedDetail.report.reported_person.advisor_email && (
-                        <p className="mt-0.5 text-xs text-[#6B7C70]">
+                        <p className="mt-0.5 text-xs text-[#455A64]">
                           {selectedDetail.report.reported_person.advisor_email} ·{" "}
                           {selectedDetail.report.reported_person.advisor_type ||
                             "advisor"}{" "}
@@ -593,7 +593,7 @@ export default function AdminChatReports() {
                         </p>
                       )}
                       {selectedDetail.report.reported_person.privacy_protected && (
-                        <p className="mt-1 text-xs text-[#6B7C70]">
+                        <p className="mt-1 text-xs text-[#455A64]">
                           Confidential profile details redacted by privacy policy
                         </p>
                       )}
@@ -601,19 +601,19 @@ export default function AdminChatReports() {
                   </div>
 
                   {/* Report Reason & Evidence */}
-                  <div className="rounded-xl border border-[#DCE9D8] bg-white p-4 space-y-3">
+                  <div className="glass-subcard space-y-3 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <span className="text-xs font-semibold uppercase tracking-wide text-[#55705D]">
+                        <span className="text-xs font-semibold uppercase tracking-wide text-[#455A64]">
                           Category:
                         </span>{" "}
-                        <span className="text-sm font-semibold text-[#173B28]">
+                        <span className="text-sm font-semibold text-[#1E262C]">
                           {selectedDetail.report.report_category}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
                         {selectedDetail.report.blocked_by_advisor && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-red-300/60 bg-red-50/75 px-3 py-1 text-xs font-semibold text-red-700">
                             <Ban size={12} />
                             User Blocked by Advisor
                           </span>
@@ -629,34 +629,34 @@ export default function AdminChatReports() {
                     </div>
 
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-[#55705D]">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-[#455A64]">
                         Description
                       </p>
-                      <p className="mt-1 whitespace-pre-wrap text-sm text-[#173B28]">
+                      <p className="mt-1 whitespace-pre-wrap text-sm text-[#1E262C]">
                         {selectedDetail.report.report_description}
                       </p>
                     </div>
 
                     {selectedDetail.report.evidence?.note && (
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-[#55705D]">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-[#455A64]">
                           Reporter Evidence / Context Note
                         </p>
-                        <p className="mt-1 whitespace-pre-wrap text-sm text-[#43614E]">
+                        <p className="mt-1 whitespace-pre-wrap text-sm text-[#455A64]">
                           {selectedDetail.report.evidence.note}
                         </p>
                       </div>
                     )}
 
                     {selectedDetail.reported_message && (
-                      <div className="rounded-xl border border-red-200 bg-red-50/70 p-3">
+                      <div className="rounded-xl border border-red-300/60 bg-red-50/75 p-3">
                         <p className="text-xs font-semibold uppercase tracking-wide text-red-700">
                           Specifically Reported Message
                         </p>
-                        <p className="mt-1 text-sm text-[#173B28]">
+                        <p className="mt-1 text-sm text-[#1E262C]">
                           {selectedDetail.reported_message.text}
                         </p>
-                        <p className="mt-1 text-[11px] text-[#6B7C70]">
+                        <p className="mt-1 text-[11px] text-[#455A64]">
                           Sender:{" "}
                           {formatRoleLabel(
                             selectedDetail.reported_message.sender,
@@ -668,22 +668,22 @@ export default function AdminChatReports() {
                   </div>
 
                   {/* Related Conversation Transcript */}
-                  <div className="rounded-xl border border-[#DCE9D8] bg-[#FAFBF7] p-4">
+                  <div className="glass-subcard p-4">
                     <div className="mb-3 flex items-center justify-between">
-                      <h3 className="text-sm font-semibold text-[#173B28]">
+                      <h3 className="text-sm font-semibold text-[#1E262C]">
                         Related Conversation
                       </h3>
-                      <span className="font-mono text-xs text-[#6B7C70]">
+                      <span className="font-mono text-xs text-[#455A64]">
                         {selectedDetail.report.conversation_id}
                       </span>
                     </div>
 
                     {!selectedDetail.conversation ? (
-                      <p className="text-xs text-[#6B7C70]">
+                      <p className="text-xs text-[#455A64]">
                         Related conversation record is no longer available.
                       </p>
                     ) : selectedDetail.conversation.messages.length === 0 ? (
-                      <p className="text-xs text-[#6B7C70]">
+                      <p className="text-xs text-[#455A64]">
                         No messages in this conversation yet.
                       </p>
                     ) : (
@@ -693,14 +693,14 @@ export default function AdminChatReports() {
                             key={msg.message_id}
                             className={`rounded-xl border p-3 text-xs ${
                               msg.is_reported_message
-                                ? "border-red-300 bg-red-50"
+                                ? "border-red-300 bg-red-50/80"
                                 : msg.sender === "advisor"
-                                  ? "border-[#C8DDC2] bg-[#E7F1E3]/60"
-                                  : "border-[#DCE9D8] bg-white"
+                                  ? "border-[#7FFFD4]/60 bg-white/45"
+                                  : "border-white/40 bg-white/25"
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="font-semibold text-[#173B28]">
+                              <span className="font-semibold text-[#1E262C]">
                                 {formatRoleLabel(msg.sender)}
                                 {msg.is_reported_message && (
                                   <span className="ml-2 rounded bg-red-600 px-1.5 py-0.5 text-[10px] text-white">
@@ -708,11 +708,11 @@ export default function AdminChatReports() {
                                   </span>
                                 )}
                               </span>
-                              <span className="text-[11px] text-[#6B7C70]">
+                              <span className="text-[11px] text-[#455A64]">
                                 {formatDateTime(msg.timestamp)}
                               </span>
                             </div>
-                            <p className="mt-1 whitespace-pre-wrap text-sm text-[#173B28]">
+                            <p className="mt-1 whitespace-pre-wrap text-sm text-[#1E262C]">
                               {msg.text}
                             </p>
                           </div>
@@ -722,16 +722,16 @@ export default function AdminChatReports() {
                   </div>
 
                   {/* Admin Decision & Status Form */}
-                  <div className="rounded-xl border border-[#DCE9D8] bg-white p-4 space-y-4">
+                  <div className="glass-subcard space-y-4 p-4">
                     <div className="flex items-center gap-2">
-                      <UserCheck size={17} className="text-[#176B3A]" />
-                      <h3 className="text-sm font-semibold text-[#173B28]">
+                      <UserCheck size={17} className="text-[#5CE1E6]" />
+                      <h3 className="text-sm font-semibold text-[#1E262C]">
                         Administrative Decision
                       </h3>
                       {selectedDetail.report.assigned_admin_id && (
-                        <span className="ml-auto text-xs text-[#6B7C70]">
+                        <span className="ml-auto text-xs text-[#455A64]">
                           Assigned to:{" "}
-                          <span className="font-mono font-semibold text-[#173B28]">
+                          <span className="font-mono font-semibold text-[#1E262C]">
                             {selectedDetail.report.assigned_admin_id}
                           </span>
                         </span>
@@ -742,7 +742,7 @@ export default function AdminChatReports() {
                       <div>
                         <label
                           htmlFor="admin-report-status"
-                          className="block text-xs font-semibold uppercase tracking-wide text-[#55705D]"
+                          className="block text-xs font-semibold uppercase tracking-wide text-[#455A64]"
                         >
                           Report Status
                         </label>
@@ -752,7 +752,7 @@ export default function AdminChatReports() {
                           onChange={(e) =>
                             setNextStatus(e.target.value as ChatReportStatus)
                           }
-                          className="mt-1.5 h-11 w-full rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] px-3 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                          className="glass-input mt-1.5 h-11 w-full px-3 text-sm text-[#1E262C]"
                         >
                           {CHAT_REPORT_STATUSES.map((s) => (
                             <option key={s} value={s}>
@@ -765,7 +765,7 @@ export default function AdminChatReports() {
                       <div>
                         <label
                           htmlFor="admin-report-action"
-                          className="block text-xs font-semibold uppercase tracking-wide text-[#55705D]"
+                          className="block text-xs font-semibold uppercase tracking-wide text-[#455A64]"
                         >
                           Administrative Action
                         </label>
@@ -777,7 +777,7 @@ export default function AdminChatReports() {
                               e.target.value as ChatReportAdminAction,
                             )
                           }
-                          className="mt-1.5 h-11 w-full rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] px-3 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                          className="glass-input mt-1.5 h-11 w-full px-3 text-sm text-[#1E262C]"
                         >
                           {(Object.keys(ADMIN_ACTION_LABELS) as ChatReportAdminAction[])
                             .filter((action) => {
@@ -802,7 +802,7 @@ export default function AdminChatReports() {
                     <div>
                       <label
                         htmlFor="admin-report-notes"
-                        className="block text-xs font-semibold uppercase tracking-wide text-[#55705D]"
+                        className="block text-xs font-semibold uppercase tracking-wide text-[#455A64]"
                       >
                         Admin Notes
                       </label>
@@ -812,14 +812,14 @@ export default function AdminChatReports() {
                         value={adminNotes}
                         onChange={(e) => setAdminNotes(e.target.value)}
                         placeholder="Record investigation findings, rationale, or follow-up steps..."
-                        className="mt-1.5 w-full rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] px-3.5 py-2.5 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                        className="glass-input mt-1.5 w-full px-3.5 py-2.5 text-sm text-[#1E262C]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="admin-action-note"
-                        className="block text-xs font-semibold uppercase tracking-wide text-[#55705D]"
+                        className="block text-xs font-semibold uppercase tracking-wide text-[#455A64]"
                       >
                         Action Log Entry Note (optional)
                       </label>
@@ -829,12 +829,12 @@ export default function AdminChatReports() {
                         value={actionNote}
                         onChange={(e) => setActionNote(e.target.value)}
                         placeholder="Brief note for this action history entry..."
-                        className="mt-1.5 h-10 w-full rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] px-3.5 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                        className="glass-input mt-1.5 h-10 w-full px-3.5 text-sm text-[#1E262C]"
                       />
                     </div>
 
                     {feedback && (
-                      <div className="rounded-xl border border-[#C8DDC2] bg-[#E7F1E3] px-3.5 py-2.5 text-xs font-medium text-[#176B3A]">
+                      <div className="glass-subcard border-[#7FFFD4]/60 px-3.5 py-2.5 text-xs font-medium text-[#1E262C]">
                         {feedback}
                       </div>
                     )}
@@ -844,7 +844,7 @@ export default function AdminChatReports() {
                         type="button"
                         disabled={saving}
                         onClick={() => void handleSaveDecision()}
-                        className="rounded-xl bg-[#176B3A] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#12552E] disabled:opacity-50"
+                        className="glass-pill-glow px-6 py-2.5 text-sm font-semibold disabled:opacity-50"
                       >
                         {saving ? "Saving..." : "Save Decision"}
                       </button>
@@ -852,16 +852,16 @@ export default function AdminChatReports() {
                   </div>
 
                   {/* Action History */}
-                  <div className="rounded-xl border border-[#DCE9D8] bg-[#FAFBF7] p-4">
+                  <div className="glass-subcard p-4">
                     <div className="mb-3 flex items-center gap-2">
-                      <History size={16} className="text-[#176B3A]" />
-                      <h3 className="text-sm font-semibold text-[#173B28]">
+                      <History size={16} className="text-[#5CE1E6]" />
+                      <h3 className="text-sm font-semibold text-[#1E262C]">
                         Action History
                       </h3>
                     </div>
 
                     {selectedDetail.report.action_history.length === 0 ? (
-                      <p className="text-xs text-[#6B7C70]">
+                      <p className="text-xs text-[#455A64]">
                         No actions recorded yet.
                       </p>
                     ) : (
@@ -872,10 +872,10 @@ export default function AdminChatReports() {
                           .map((entry) => (
                             <div
                               key={entry.action_id}
-                              className="rounded-xl border border-[#DCE9D8] bg-white px-3.5 py-2.5 text-xs"
+                              className="glass-subcard px-3.5 py-2.5 text-xs"
                             >
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="font-semibold text-[#173B28]">
+                                <span className="font-semibold text-[#1E262C]">
                                   {entry.from_status
                                     ? `${STATUS_LABELS[entry.from_status]} → ${
                                         STATUS_LABELS[entry.to_status]
@@ -889,12 +889,12 @@ export default function AdminChatReports() {
                                       ]
                                     }`}
                                 </span>
-                                <span className="text-[11px] text-[#6B7C70]">
+                                <span className="text-[11px] text-[#455A64]">
                                   {formatDateTime(entry.created_at)}
                                 </span>
                               </div>
-                              <p className="mt-1 text-[#43614E]">{entry.note}</p>
-                              <p className="mt-0.5 font-mono text-[11px] text-[#6B7C70]">
+                              <p className="mt-1 text-[#455A64]">{entry.note}</p>
+                              <p className="mt-0.5 font-mono text-[11px] text-[#455A64]">
                                 Actor: {entry.admin_id}
                               </p>
                             </div>

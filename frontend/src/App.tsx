@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./components/LanguageSwitcher";
 import Assistant from "./components/Assistant";
+import CalmGlassBackdrop from "./components/CalmGlassBackdrop";
 import { getSafelinkId } from "./services/session";
 import AdvisorLayout from "./components/advisor/AdvisorLayout";
 import {
@@ -204,9 +205,19 @@ function AppContent({
           : "SafeLink";
   }, [isContinueRoute, isFeedPreferencesRoute, isKoraRoute]);
 
+  const isKoraFeedRoute =
+    location.pathname === "/" || location.pathname === "/explore";
+  const hasTopBarLanguageSwitcher =
+    location.pathname === "/support" ||
+    location.pathname.startsWith("/user") ||
+    location.pathname.startsWith("/advisor") ||
+    location.pathname.startsWith("/admin") ||
+    location.pathname.startsWith("/reviewer");
+
   return (
     <>
-      {!isKoraRoute && <LanguageSwitcher />}
+      {!isKoraFeedRoute && <CalmGlassBackdrop />}
+      {!isKoraRoute && !hasTopBarLanguageSwitcher && <LanguageSwitcher />}
       <Routes>
         {/* =====================================================
             PUBLIC SOCIAL FEED ROUTES

@@ -126,13 +126,13 @@ export default function AdvisorProfilePage() {
 
   if (!profile) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#FAFBF7]">
-        <div className="text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#E7F1E3]">
-            <User size={23} className="text-[#176B3A]" />
+      <main className="flex min-h-screen items-center justify-center bg-transparent">
+        <div className="glass-card px-8 py-7 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
+            <User size={23} />
           </div>
 
-          <p className="text-sm font-medium text-[#173B28]">
+          <p className="text-sm font-medium text-[#1E262C]">
             {t("advisorWorkspace.loadingProfile")}
           </p>
         </div>
@@ -141,13 +141,13 @@ export default function AdvisorProfilePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7]">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
       <div className="mx-auto max-w-5xl px-5 py-8 sm:px-8">
         {/* Navigation */}
         <button
           type="button"
           onClick={() => navigate("/advisor/dashboard")}
-          className="group mb-10 flex items-center gap-2 text-sm font-medium text-[#176B3A] transition hover:text-[#2F8F4E]"
+          className="glass-pill-secondary group mb-8 inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#1E262C]"
         >
           <ArrowLeft
             size={17}
@@ -157,24 +157,22 @@ export default function AdvisorProfilePage() {
         </button>
 
         {/* Header */}
-        <header className="border-b border-[#DCE8D9] pb-8">
+        <header className="glass-card-elevated p-6 sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-5">
-              
-
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <h1 className="text-3xl font-bold tracking-tight text-[#173B28]">
+                  <h1 className="text-3xl font-bold tracking-tight text-[#1E262C]">
                     {profile.name || t("advisorWorkspace.advisorProfile")}
                   </h1>
 
-                  <span className="flex items-center gap-1.5 text-xs font-semibold text-[#2F8F4E]">
-                    <span className="h-2 w-2 rounded-full bg-[#2F8F4E]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7FFFD4]/70 bg-white/50 px-3 py-1 text-xs font-semibold text-[#1E262C]">
+                    <span className="h-2 w-2 rounded-full bg-[#5CE1E6]" />
                     {t("advisorWorkspace.active")}
                   </span>
                 </div>
 
-                <p className="mt-1 text-sm text-[#6B8173]">
+                <p className="mt-1 text-sm text-[#455A64]">
                   {t("advisorWorkspace.manageProfileDescription")}
                 </p>
               </div>
@@ -212,7 +210,7 @@ export default function AdvisorProfilePage() {
 
         {/* Error */}
         {error && (
-          <div className="mt-6 flex items-start gap-3 border-l-4 border-red-400 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="glass-subcard mt-6 flex items-start gap-3 border-l-4 border-red-400 bg-red-50/75 px-4 py-3 text-sm text-red-700">
             <ShieldCheck size={18} className="mt-0.5 shrink-0" />
 
             <p>{error}</p>
@@ -220,13 +218,13 @@ export default function AdvisorProfilePage() {
         )}
 
         {/* Personal information */}
-        <section className="border-b border-[#DCE8D9] py-10">
+        <section className="glass-card mt-8 p-6 sm:p-8">
           <div className="mb-7">
-            <h2 className="text-xl font-bold text-[#173B28]">
+            <h2 className="text-xl font-bold text-[#1E262C]">
               {t("advisorWorkspace.personalInformation")}
             </h2>
 
-            <p className="mt-1 text-sm text-[#6B8173]">
+            <p className="mt-1 text-sm text-[#455A64]">
               {t("advisorWorkspace.keepAdvisorInfoUpdated")}
             </p>
           </div>
@@ -234,21 +232,21 @@ export default function AdvisorProfilePage() {
           <form onSubmit={handleSaveProfile} className="max-w-3xl space-y-6">
             {/* Name */}
             <div>
-              <label className="mb-2 block text-sm font-semibold text-[#173B28]">
+              <label className="mb-2 block text-sm font-semibold text-[#1E262C]">
                 {t("advisorWorkspace.fullName")}
               </label>
 
               <div className="relative">
                 <User
                   size={17}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7D9585]"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#455A64]"
                 />
 
                 <input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t("advisorWorkspace.enterFullName")}
-                  className="w-full rounded-xl border border-[#DCE8D9] bg-white py-3.5 pl-11 pr-4 text-sm text-[#173B28] outline-none transition placeholder:text-[#9AAC9E] focus:border-[#2F8F4E] focus:ring-4 focus:ring-[#E7F1E3]"
+                  className="glass-input w-full py-3.5 pl-11 pr-4 text-sm text-[#1E262C] placeholder:text-[#60727D]"
                 />
               </div>
             </div>
@@ -256,41 +254,41 @@ export default function AdvisorProfilePage() {
             {/* Phone + Location */}
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#173B28]">
+                <label className="mb-2 block text-sm font-semibold text-[#1E262C]">
                   {t("advisorWorkspace.phoneNumber")}
                 </label>
 
                 <div className="relative">
                   <Phone
                     size={17}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7D9585]"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#455A64]"
                   />
 
                   <input
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder={t("advisorWorkspace.phoneNumber")}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-white py-3.5 pl-11 pr-4 text-sm text-[#173B28] outline-none transition placeholder:text-[#9AAC9E] focus:border-[#2F8F4E] focus:ring-4 focus:ring-[#E7F1E3]"
+                    className="glass-input w-full py-3.5 pl-11 pr-4 text-sm text-[#1E262C] placeholder:text-[#60727D]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#173B28]">
+                <label className="mb-2 block text-sm font-semibold text-[#1E262C]">
                   {t("advisorWorkspace.location")}
                 </label>
 
                 <div className="relative">
                   <MapPin
                     size={17}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7D9585]"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#455A64]"
                   />
 
                   <input
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder={t("advisorWorkspace.yourLocation")}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-white py-3.5 pl-11 pr-4 text-sm text-[#173B28] outline-none transition placeholder:text-[#9AAC9E] focus:border-[#2F8F4E] focus:ring-4 focus:ring-[#E7F1E3]"
+                    className="glass-input w-full py-3.5 pl-11 pr-4 text-sm text-[#1E262C] placeholder:text-[#60727D]"
                   />
                 </div>
               </div>
@@ -299,16 +297,16 @@ export default function AdvisorProfilePage() {
             {/* Working hours */}
             <div>
               <div className="mb-3 flex items-center gap-2">
-                <Clock3 size={16} className="text-[#2F8F4E]" />
+                <Clock3 size={16} className="text-[#5CE1E6]" />
 
-                <label className="text-sm font-semibold text-[#173B28]">
+                <label className="text-sm font-semibold text-[#1E262C]">
                   {t("advisorWorkspace.workingHours")}
                 </label>
               </div>
 
               <div className="grid max-w-xl gap-6 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-xs text-[#7D9585]">
+                  <label className="mb-2 block text-xs text-[#455A64]">
                     {t("advisorWorkspace.startTime")}
                   </label>
 
@@ -316,12 +314,12 @@ export default function AdvisorProfilePage() {
                     type="time"
                     value={start}
                     onChange={(e) => setStart(e.target.value)}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-white px-4 py-3.5 text-sm font-medium text-[#173B28] outline-none transition focus:border-[#2F8F4E] focus:ring-4 focus:ring-[#E7F1E3]"
+                    className="glass-input w-full px-4 py-3.5 text-sm font-medium text-[#1E262C]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs text-[#7D9585]">
+                  <label className="mb-2 block text-xs text-[#455A64]">
                     {t("advisorWorkspace.endTime")}
                   </label>
 
@@ -329,7 +327,7 @@ export default function AdvisorProfilePage() {
                     type="time"
                     value={end}
                     onChange={(e) => setEnd(e.target.value)}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-white px-4 py-3.5 text-sm font-medium text-[#173B28] outline-none transition focus:border-[#2F8F4E] focus:ring-4 focus:ring-[#E7F1E3]"
+                    className="glass-input w-full px-4 py-3.5 text-sm font-medium text-[#1E262C]"
                   />
                 </div>
               </div>
@@ -337,8 +335,8 @@ export default function AdvisorProfilePage() {
 
             {/* Success */}
             {profileMessage && (
-              <div className="flex items-center gap-2 text-sm font-medium text-[#2F8F4E]">
-                <CheckCircle2 size={17} />
+              <div className="flex items-center gap-2 text-sm font-medium text-[#1E262C]">
+                <CheckCircle2 size={17} className="text-[#5CE1E6]" />
                 {profileMessage}
               </div>
             )}
@@ -347,7 +345,7 @@ export default function AdvisorProfilePage() {
             <button
               type="submit"
               disabled={savingProfile}
-              className="flex items-center justify-center gap-2 rounded-xl bg-[#176B3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#2F8F4E] disabled:cursor-not-allowed disabled:opacity-50"
+              className="glass-pill-glow flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Save size={17} />
 
@@ -359,17 +357,17 @@ export default function AdvisorProfilePage() {
         </section>
 
         {/* Security */}
-        <section className="py-10">
+        <section className="glass-card mt-8 p-6 sm:p-8">
           <div className="mb-7">
             <div className="flex items-center gap-3">
-              <LockKeyhole size={20} className="text-[#176B3A]" />
+              <LockKeyhole size={20} className="text-[#1E262C]" />
 
-              <h2 className="text-xl font-bold text-[#173B28]">
+              <h2 className="text-xl font-bold text-[#1E262C]">
                 {t("advisorWorkspace.accountSecurity")}
               </h2>
             </div>
 
-            <p className="mt-1 text-sm text-[#6B8173]">
+            <p className="mt-1 text-sm text-[#455A64]">
               {t("advisorWorkspace.updatePasswordDescription")}
             </p>
           </div>
@@ -378,14 +376,14 @@ export default function AdvisorProfilePage() {
             <div className="grid gap-6 sm:grid-cols-2">
               {/* New password */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#173B28]">
+                <label className="mb-2 block text-sm font-semibold text-[#1E262C]">
                   {t("advisorWorkspace.profileNewPassword")}
                 </label>
 
                 <div className="relative">
                   <KeyRound
                     size={17}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7D9585]"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#455A64]"
                   />
 
                   <input
@@ -393,21 +391,21 @@ export default function AdvisorProfilePage() {
                     placeholder={t("advisorWorkspace.profileEnterNewPassword")}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-white py-3.5 pl-11 pr-4 text-sm text-[#173B28] outline-none transition placeholder:text-[#9AAC9E] focus:border-[#2F8F4E] focus:ring-4 focus:ring-[#E7F1E3]"
+                    className="glass-input w-full py-3.5 pl-11 pr-4 text-sm text-[#1E262C] placeholder:text-[#60727D]"
                   />
                 </div>
               </div>
 
               {/* Confirm password */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#173B28]">
+                <label className="mb-2 block text-sm font-semibold text-[#1E262C]">
                   {t("advisorWorkspace.confirmPassword")}
                 </label>
 
                 <div className="relative">
                   <LockKeyhole
                     size={17}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7D9585]"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#455A64]"
                   />
 
                   <input
@@ -415,7 +413,7 @@ export default function AdvisorProfilePage() {
                     placeholder={t("advisorWorkspace.profileConfirmNewPassword")}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-white py-3.5 pl-11 pr-4 text-sm text-[#173B28] outline-none transition placeholder:text-[#9AAC9E] focus:border-[#2F8F4E] focus:ring-4 focus:ring-[#E7F1E3]"
+                    className="glass-input w-full py-3.5 pl-11 pr-4 text-sm text-[#1E262C] placeholder:text-[#60727D]"
                   />
                 </div>
               </div>
@@ -423,8 +421,8 @@ export default function AdvisorProfilePage() {
 
             {/* Password success */}
             {passwordMessage && (
-              <div className="flex items-center gap-2 text-sm font-medium text-[#2F8F4E]">
-                <CheckCircle2 size={17} />
+              <div className="flex items-center gap-2 text-sm font-medium text-[#1E262C]">
+                <CheckCircle2 size={17} className="text-[#5CE1E6]" />
                 {passwordMessage}
               </div>
             )}
@@ -433,7 +431,7 @@ export default function AdvisorProfilePage() {
             <button
               type="submit"
               disabled={savingPassword}
-              className="flex items-center justify-center gap-2 rounded-xl bg-[#176B3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#2F8F4E] disabled:cursor-not-allowed disabled:opacity-50"
+              className="glass-pill-glow flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
             >
               <LockKeyhole size={17} />
 
@@ -445,8 +443,8 @@ export default function AdvisorProfilePage() {
         </section>
 
         {/* Footer */}
-        <div className="border-t border-[#DCE8D9] py-6 text-center">
-          <div className="flex items-center justify-center gap-2 text-xs text-[#7D9585]">
+        <div className="mt-8 border-t border-white/35 py-6 text-center">
+          <div className="flex items-center justify-center gap-2 text-xs text-[#455A64]">
             <ShieldCheck size={14} />
             <span>{t("advisorWorkspace.accountProtected")}</span>
           </div>
@@ -474,15 +472,15 @@ function ProfileDetail({
 }: ProfileDetailProps) {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="text-[#2F8F4E]">{icon}</span>
+      <span className="text-[#5CE1E6]">{icon}</span>
 
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#7D9585]">
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#455A64]">
           {label}
         </p>
 
         <p
-          className={`text-sm font-medium text-[#173B28] ${
+          className={`text-sm font-medium text-[#1E262C] ${
             capitalize ? "capitalize" : ""
           }`}
         >

@@ -181,11 +181,11 @@ export default function VoiceNotePlayer({
         <Mic
           size={12}
           aria-hidden="true"
-          className={isDark ? "text-[#E7F1E3]" : "text-[#2F8F4E]"}
+          className={isDark ? "text-[#7FFFD4]" : "text-[#1E262C]"}
         />
         <span
           className={`text-[11px] font-semibold tracking-wide ${
-            isDark ? "text-[#E7F1E3]" : "text-[#176B3A]"
+            isDark ? "text-[#DCE4E8]" : "text-[#1E262C]"
           }`}
         >
           {t("voice.voiceNoteLabel")}
@@ -202,8 +202,8 @@ export default function VoiceNotePlayer({
           }
           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition focus:outline-none focus:ring-2 focus:ring-offset-1 ${
             isDark
-              ? "bg-white/20 text-white hover:bg-white/30 focus:ring-white"
-              : "bg-[#2F8F4E] text-white hover:bg-[#176B3A] focus:ring-[#2F8F4E]"
+              ? "border border-[#7FFFD4]/70 bg-white/20 text-white hover:bg-white/30 focus:ring-[#5CE1E6]"
+              : "border border-[#7FFFD4] bg-[#1E262C] text-white hover:bg-[#141A1E] focus:ring-[#5CE1E6]"
           } disabled:opacity-60`}
         >
           {loading ? (
@@ -225,18 +225,18 @@ export default function VoiceNotePlayer({
               value={Math.min(currentTimeSec, effectiveTotal)}
               onChange={handleSeek}
               aria-label={t("voice.seekVoiceNote")}
-              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-transparent accent-[#2F8F4E]"
+              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-transparent accent-[#5CE1E6]"
               style={{
                 background: isDark
-                  ? `linear-gradient(to right, #FFFFFF ${progressPct}%, rgba(255,255,255,0.28) ${progressPct}%)`
-                  : `linear-gradient(to right, #2F8F4E ${progressPct}%, #CFE0CF ${progressPct}%)`,
+                  ? `linear-gradient(to right, #7FFFD4 ${progressPct}%, rgba(255,255,255,0.28) ${progressPct}%)`
+                  : `linear-gradient(to right, #1E262C ${progressPct}%, rgba(30,38,44,0.2) ${progressPct}%)`,
               }}
             />
           </div>
 
           <div
             className={`mt-1 flex items-center justify-between text-[11px] tabular-nums ${
-              isDark ? "text-white/80" : "text-[#5D7464]"
+              isDark ? "text-white/80" : "text-[#495863]"
             }`}
           >
             <span>{formatAudioDuration(currentTimeSec * 1000)}</span>

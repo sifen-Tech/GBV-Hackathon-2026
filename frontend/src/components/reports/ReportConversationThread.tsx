@@ -130,11 +130,11 @@ export default function ReportConversationThread({
     voice.activeStatus === "preview" || voice.activeStatus === "uploading";
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-[#DCE8D9] bg-white">
+    <div className="glass-card flex flex-col overflow-hidden">
       {/* Messages stream */}
-      <div className="max-h-[460px] min-h-[260px] space-y-3 overflow-y-auto bg-[#FAFBF7] p-4 sm:p-5">
+      <div className="max-h-[460px] min-h-[260px] space-y-3 overflow-y-auto bg-white/10 p-4 sm:p-5">
         {messages.length === 0 ? (
-          <div className="flex h-44 items-center justify-center text-center text-sm text-[#607568]">
+          <div className="flex h-44 items-center justify-center text-center text-sm text-[#495863]">
             {t("report.chat.emptyThread")}
           </div>
         ) : (
@@ -151,14 +151,14 @@ export default function ReportConversationThread({
                 <div
                   className={`group relative max-w-[85%] rounded-2xl px-4 py-3 shadow-sm sm:max-w-[75%] ${
                     isOwn
-                      ? "rounded-br-sm bg-[#176B3A] text-white"
-                      : "rounded-bl-sm border border-[#DCE8D9] bg-white text-[#173B28]"
+                      ? "rounded-br-sm border border-[#7FFFD4]/45 bg-[#1E262C] text-white"
+                      : "rounded-bl-sm border border-white/50 bg-white/55 text-[#1E262C] backdrop-blur-md"
                   }`}
                 >
                   <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
                     <span
                       className={`text-[11px] font-semibold ${
-                        isOwn ? "text-[#D5ECD9]" : "text-[#2F8F4E]"
+                        isOwn ? "text-[#7FFFD4]" : "text-[#3D4B56]"
                       }`}
                     >
                       {msg.sender === "reviewer"
@@ -171,7 +171,7 @@ export default function ReportConversationThread({
                         className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                           isOwn
                             ? "bg-white/20 text-white"
-                            : "bg-[#E7F1E3] text-[#176B3A]"
+                            : "border border-[#5CE1E6]/45 bg-white/50 text-[#1E262C]"
                         }`}
                       >
                         {badge}
@@ -183,8 +183,8 @@ export default function ReportConversationThread({
                     <div
                       className={`mb-2 rounded-lg border-l-2 px-2.5 py-1 text-xs ${
                         isOwn
-                          ? "border-white/60 bg-white/10 text-white/90"
-                          : "border-[#2F8F4E] bg-[#F4F7F2] text-[#5B6F62]"
+                          ? "border-[#7FFFD4]/70 bg-white/10 text-white/90"
+                          : "border-[#5CE1E6] bg-white/45 text-[#3D4B56]"
                       }`}
                     >
                       {replyTarget.type === "audio"
@@ -210,7 +210,7 @@ export default function ReportConversationThread({
 
                   <div
                     className={`mt-1.5 flex items-center justify-end gap-2 text-[10px] ${
-                      isOwn ? "text-white/75" : "text-[#7B8F82]"
+                      isOwn ? "text-white/75" : "text-[#495863]"
                     }`}
                   >
                     <span>
@@ -240,9 +240,9 @@ export default function ReportConversationThread({
       </div>
 
       {/* Composer */}
-      <div className="border-t border-[#DCE8D9] bg-white p-3.5 sm:p-4">
+      <div className="border-t border-white/35 bg-white/25 p-3.5 sm:p-4 backdrop-blur-md">
         {disabled ? (
-          <p className="text-center text-xs text-[#607568]">
+          <p className="text-center text-xs text-[#495863]">
             {disabledReason || t("report.chat.closedNotice")}
           </p>
         ) : (
@@ -256,7 +256,7 @@ export default function ReportConversationThread({
             {error && (
               <div
                 role="alert"
-                className="mb-2 flex items-center justify-between rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+                className="mb-2 flex items-center justify-between rounded-xl border border-red-200 bg-red-50/85 px-3 py-2 text-xs text-red-700"
               >
                 <span>{error}</span>
                 <button
@@ -270,7 +270,7 @@ export default function ReportConversationThread({
             )}
 
             {replyTo && (
-              <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3 py-2 text-xs text-[#173B28]">
+              <div className="glass-subcard mb-2 flex items-center justify-between gap-2 px-3 py-2 text-xs text-[#1E262C]">
                 <span className="truncate">
                   {t("report.chat.replyingTo")}:{" "}
                   {replyTo.type === "audio"
@@ -306,8 +306,8 @@ export default function ReportConversationThread({
                     onClick={() => setMessageKind(kind)}
                     className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                       messageKind === kind
-                        ? "bg-[#176B3A] text-white"
-                        : "border border-[#DCE8D9] bg-[#FAFBF7] text-[#55705D] hover:bg-[#E7F1E3]"
+                        ? "bg-[#1E262C] text-white ring-1 ring-[#7FFFD4]/60"
+                        : "border border-white/45 bg-white/35 text-[#3D4B56] hover:bg-white/55"
                     }`}
                   >
                     {t(labelKey)}
@@ -352,14 +352,14 @@ export default function ReportConversationThread({
                   }}
                   rows={2}
                   placeholder={t("report.chat.inputPlaceholder")}
-                  className="min-h-[42px] flex-1 resize-none rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2.5 text-sm text-[#173B28] outline-none transition placeholder:text-[#8A9A90] focus:border-[#2F8F4E] focus:bg-white"
+                  className="glass-input min-h-[44px] flex-1 resize-none px-3.5 py-2.5 text-sm"
                 />
 
                 <button
                   type="submit"
                   disabled={!text.trim() || sending}
                   aria-label={t("report.chat.send")}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2F8F4E] text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="glass-pill-glow h-11 w-11 shrink-0 p-0 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {sending ? (
                     <Loader2 size={17} className="animate-spin" />

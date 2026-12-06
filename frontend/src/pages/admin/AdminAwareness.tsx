@@ -278,48 +278,48 @@ export default function AdminAwareness() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FAFBF7] via-[#E7F1E3] to-[#E7F1E3] pt-16 pb-16 sm:pt-20 sm:pb-20">
-        <div className="pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full bg-[#2F8F4E]/15 blur-3xl" />
-        <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-[#2F8F4E]/10 blur-3xl" />
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
+      <section className="relative overflow-hidden border-b border-white/35 bg-white/15 pt-14 pb-14 backdrop-blur-md sm:pt-18 sm:pb-16">
+        <div className="pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full bg-[#5CE1E6]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-[#7FFFD4]/15 blur-3xl" />
 
         <div className="relative mx-auto max-w-6xl px-5 text-center sm:px-8">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2F8F4E]/30 bg-white/70 px-3.5 py-1.5 text-xs font-medium text-[#2F8F4E] backdrop-blur-md">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#7FFFD4]/60 bg-white/40 px-4 py-1.5 text-xs font-semibold text-[#1E262C] backdrop-blur-md">
             {t("admin.brand.administration")}
           </div>
 
-          <h1 className="text-3xl font-bold tracking-tight text-[#176B3A] sm:text-4xl lg:text-5xl">
+          <h1 className="text-3xl font-bold tracking-tight text-[#1E262C] sm:text-4xl lg:text-5xl">
             {editingPostId
               ? t("admin.awareness.editTitle")
               : currentLabels.pageTitle}
           </h1>
 
-          <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-[#2F8F4E]" />
+          <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-gradient-to-r from-[#5CE1E6] to-[#7FFFD4]" />
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-[#173B28]/75 sm:text-base sm:leading-8">
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-[#455A64] sm:text-base sm:leading-8">
             {currentLabels.pageDescription}
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-14">
         {(success || error) && (
           <div className="mb-10 space-y-3">
             {success && (
-              <div className="flex items-start gap-3 rounded-2xl border border-[#2F8F4E]/30 bg-white p-4 shadow-sm">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2F8F4E] text-xs font-bold text-white">
+              <div className="glass-subcard flex items-start gap-3 border-[#7FFFD4]/60 p-4">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-xs font-bold text-[#7FFFD4]">
                   ✓
                 </span>
-                <p className="text-sm font-medium text-[#176B3A]">{success}</p>
+                <p className="text-sm font-medium text-[#1E262C]">{success}</p>
               </div>
             )}
 
             {error && (
-              <div className="flex items-start gap-3 rounded-2xl border border-[#2F8F4E]/30 bg-white p-4 shadow-sm">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#176B3A] text-xs font-bold text-white">
+              <div className="glass-subcard flex items-start gap-3 border-red-300/60 bg-red-50/75 p-4">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white">
                   !
                 </span>
-                <p className="text-sm font-medium text-[#176B3A]">{error}</p>
+                <p className="text-sm font-medium text-red-800">{error}</p>
               </div>
             )}
           </div>
@@ -329,11 +329,11 @@ export default function AdminAwareness() {
         <section>
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#455A64]">
                 {editingPostId ? t("admin.awareness.editing") : t("admin.awareness.newPublication")}
               </p>
 
-              <h2 className="mt-2 text-2xl font-semibold text-[#176B3A] sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-semibold text-[#1E262C] sm:text-3xl">
                 {editingPostId
                   ? t("admin.awareness.updateHeading")
                   : t("admin.awareness.writeHeading")}
@@ -341,7 +341,7 @@ export default function AdminAwareness() {
             </div>
 
             {editingPostId && (
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#2F8F4E]/30 bg-[#E7F1E3] px-3.5 py-1.5 text-xs font-semibold text-[#2F8F4E]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#7FFFD4]/60 bg-white/45 px-3.5 py-1.5 text-xs font-semibold text-[#1E262C]">
                 <Plus size={13} />
                 {t("admin.awareness.editingPost")}
               </span>
@@ -350,17 +350,17 @@ export default function AdminAwareness() {
 
           <form
             onSubmit={handleSubmit}
-            className="overflow-hidden rounded-2xl border border-[#2F8F4E]/30 bg-white shadow-lg"
+            className="glass-card-elevated overflow-hidden"
           >
-            <div className="grid gap-6 border-b border-[#E7F1E3] p-6 sm:grid-cols-[180px_1fr] sm:p-7">
+            <div className="grid gap-6 border-b border-white/35 p-6 sm:grid-cols-[180px_1fr] sm:p-7">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3]">
-                  <Globe2 size={17} className="text-[#2F8F4E]" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
+                  <Globe2 size={17} />
                 </div>
 
                 <label
                   htmlFor="language"
-                  className="pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#2F8F4E]"
+                  className="pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#455A64]"
                 >
                   {currentLabels.language}
                 </label>
@@ -372,7 +372,7 @@ export default function AdminAwareness() {
                 onChange={(event) =>
                   handleLanguageChange(event.target.value as Language)
                 }
-                className="w-full max-w-sm rounded-full border border-[#2F8F4E]/40 bg-[#FAFBF7] px-5 py-3 text-sm font-medium text-[#173B28] outline-none transition focus:border-[#2F8F4E] focus:ring-2 focus:ring-[#2F8F4E]/20"
+                className="glass-input w-full max-w-sm rounded-full px-5 py-3 text-sm font-medium text-[#1E262C]"
               >
                 <option value="en">{t("admin.languages.english")}</option>
                 <option value="am">{t("admin.languages.amharic")}</option>
@@ -381,15 +381,15 @@ export default function AdminAwareness() {
               </select>
             </div>
 
-            <div className="grid gap-6 border-b border-[#E7F1E3] p-6 sm:grid-cols-[180px_1fr] sm:p-7">
+            <div className="grid gap-6 border-b border-white/35 p-6 sm:grid-cols-[180px_1fr] sm:p-7">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3]">
-                  <BookOpen size={17} className="text-[#2F8F4E]" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
+                  <BookOpen size={17} />
                 </div>
 
                 <label
                   htmlFor="title"
-                  className="pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#2F8F4E]"
+                  className="pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#455A64]"
                 >
                   {currentLabels.title}
                 </label>
@@ -402,19 +402,19 @@ export default function AdminAwareness() {
                 onChange={(event) => setTitle(event.target.value)}
                 placeholder={currentLabels.titlePlaceholder}
                 required
-                className="w-full rounded-2xl border border-[#2F8F4E]/40 bg-[#FAFBF7] px-5 py-3.5 text-base font-semibold text-[#173B28] outline-none placeholder:text-[#2F8F4E]/60 focus:border-[#2F8F4E] focus:ring-2 focus:ring-[#2F8F4E]/20"
+                className="glass-input w-full px-5 py-3.5 text-base font-semibold text-[#1E262C] placeholder:text-[#60727D]"
               />
             </div>
 
             <div className="grid gap-6 p-6 sm:grid-cols-[180px_1fr] sm:p-7">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3]">
-                  <FileText size={17} className="text-[#2F8F4E]" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
+                  <FileText size={17} />
                 </div>
 
                 <label
                   htmlFor="content"
-                  className="pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#2F8F4E]"
+                  className="pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#455A64]"
                 >
                   {currentLabels.content}
                 </label>
@@ -427,16 +427,16 @@ export default function AdminAwareness() {
                 placeholder={currentLabels.contentPlaceholder}
                 rows={12}
                 required
-                className="w-full resize-y rounded-2xl border border-[#2F8F4E]/40 bg-[#FAFBF7] px-5 py-4 text-sm leading-7 text-[#173B28] outline-none placeholder:text-[#2F8F4E]/60 focus:border-[#2F8F4E] focus:ring-2 focus:ring-[#2F8F4E]/20"
+                className="glass-input w-full resize-y px-5 py-4 text-sm leading-7 text-[#1E262C] placeholder:text-[#60727D]"
               />
             </div>
 
-            <div className="flex flex-col-reverse gap-3 border-t border-[#E7F1E3] bg-[#FAFBF7] px-6 py-5 sm:flex-row sm:justify-end sm:px-7">
+            <div className="flex flex-col-reverse gap-3 border-t border-white/35 bg-white/20 px-6 py-5 sm:flex-row sm:justify-end sm:px-7">
               {editingPostId && (
                 <button
                   type="button"
                   onClick={handleCancelEdit}
-                  className="rounded-full border border-[#2F8F4E]/40 bg-white px-6 py-3 text-sm font-semibold text-[#2F8F4E] transition hover:border-[#2F8F4E] hover:bg-[#FAFBF7]"
+                  className="glass-pill-secondary px-6 py-3 text-sm font-semibold text-[#1E262C]"
                 >
                   {currentLabels.cancelButton}
                 </button>
@@ -445,7 +445,7 @@ export default function AdminAwareness() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2F8F4E] px-7 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-50"
+                className="glass-pill-glow inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Plus size={16} />
                 {loading
@@ -461,60 +461,60 @@ export default function AdminAwareness() {
         </section>
 
         {/* POSTS */}
-        <section className="mt-20">
+        <section className="mt-16">
           <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#455A64]">
                 {t("admin.awareness.publishedContent")}
               </p>
 
-              <h2 className="mt-2 text-2xl font-semibold text-[#176B3A] sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-semibold text-[#1E262C] sm:text-3xl">
                 {currentLabels.postsTitle}
               </h2>
 
-              <p className="mt-2 text-sm text-[#173B28]/65">
+              <p className="mt-2 text-sm text-[#455A64]">
                 {currentLabels.postsDescription}
               </p>
             </div>
 
-            <span className="inline-flex items-center gap-2 self-start rounded-full bg-[#E7F1E3] px-3.5 py-1.5 text-xs font-medium text-[#2F8F4E] sm:self-auto">
-              <BookOpen size={13} />
+            <span className="glass-subcard inline-flex items-center gap-2 self-start rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1E262C] sm:self-auto">
+              <BookOpen size={13} className="text-[#5CE1E6]" />
               {t("admin.awareness.postCount", { count: posts.length })}
             </span>
           </div>
 
           {postsLoading ? (
-            <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-[#2F8F4E]/30 bg-white shadow-sm">
+            <div className="glass-card flex min-h-[300px] items-center justify-center">
               <div className="flex flex-col items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F1E3]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C]">
                   <BookOpen
                     size={22}
-                    className="animate-pulse text-[#2F8F4E]"
+                    className="animate-pulse text-[#7FFFD4]"
                   />
                 </div>
 
                 <div className="text-center">
-                  <p className="text-sm font-semibold text-[#176B3A]">
+                  <p className="text-sm font-semibold text-[#1E262C]">
                     {currentLabels.loadingPosts}
                   </p>
 
-                  <p className="mt-1 text-xs text-[#173B28]/60">
+                  <p className="mt-1 text-xs text-[#455A64]">
                     {t("admin.awareness.loadingContent")}
                   </p>
                 </div>
               </div>
             </div>
           ) : posts.length === 0 ? (
-            <div className="rounded-2xl border border-[#2F8F4E]/30 bg-white p-10 text-center shadow-sm">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E7F1E3]">
-                <BookOpen size={25} className="text-[#2F8F4E]" />
+            <div className="glass-card p-10 text-center">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C]">
+                <BookOpen size={25} className="text-[#7FFFD4]" />
               </div>
 
-              <h3 className="text-lg font-semibold text-[#176B3A]">
+              <h3 className="text-lg font-semibold text-[#1E262C]">
                 {currentLabels.noPosts}
               </h3>
 
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#173B28]/65">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#455A64]">
                 {t("admin.awareness.emptyDescription")}
               </p>
             </div>
@@ -529,19 +529,19 @@ export default function AdminAwareness() {
                 return (
                   <article
                     key={post._id}
-                    className={`group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 ${
+                    className={`glass-card group flex flex-col overflow-hidden transition-all duration-300 ${
                       isEditing
-                        ? "border-[#176B3A] ring-2 ring-[#2F8F4E]/20"
-                        : "border-[#E7F1E3] hover:-translate-y-1 hover:border-[#2F8F4E] hover:shadow-xl"
+                        ? "border-[#5CE1E6] ring-2 ring-[#5CE1E6]/40"
+                        : "hover:-translate-y-1 hover:border-[#5CE1E6]"
                     }`}
                   >
-                    <div className="h-1.5 bg-[#2F8F4E]" />
+                    <div className="h-1.5 bg-gradient-to-r from-[#1E262C] via-[#5CE1E6] to-[#7FFFD4]" />
 
                     <div className="flex flex-1 flex-col p-6 sm:p-7">
                       {/* Top row: language chip + ⋮ menu */}
                       <div className="mb-5 flex items-center justify-between gap-3">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E7F1E3] px-3 py-1 text-xs font-semibold text-[#2F8F4E]">
-                          <Globe2 size={12} />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7FFFD4]/60 bg-white/45 px-3 py-1 text-xs font-semibold text-[#1E262C]">
+                          <Globe2 size={12} className="text-[#5CE1E6]" />
                           {getLanguageName(post.language)}
                         </span>
 
@@ -554,7 +554,7 @@ export default function AdminAwareness() {
                               )
                             }
                             aria-label={t("admin.awareness.postActions")}
-                            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E7F1E3] text-lg leading-none text-[#2F8F4E] transition hover:border-[#2F8F4E] hover:bg-[#E7F1E3]"
+                            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/50 bg-white/35 text-lg leading-none text-[#1E262C] transition hover:border-[#5CE1E6] hover:bg-white/60"
                           >
                             ⋮
                           </button>
@@ -568,14 +568,14 @@ export default function AdminAwareness() {
                                 className="fixed inset-0 z-20 cursor-default"
                               />
 
-                              <div className="absolute right-0 top-11 z-30 w-40 overflow-hidden rounded-2xl border border-[#E7F1E3] bg-white shadow-2xl">
+                              <div className="glass-card-elevated absolute right-0 top-11 z-30 w-40 overflow-hidden">
                                 <button
                                   type="button"
                                   onClick={() => {
                                     setMenuPostId(null);
                                     handleEdit(post);
                                   }}
-                                  className="w-full px-4 py-3 text-left text-sm text-[#176B3A] transition hover:bg-[#FAFBF7]"
+                                  className="w-full px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/40"
                                 >
                                   {currentLabels.editButton}
                                 </button>
@@ -587,7 +587,7 @@ export default function AdminAwareness() {
                                     setMenuPostId(null);
                                     handleDelete(post._id);
                                   }}
-                                  className="w-full px-4 py-3 text-left text-sm font-medium text-[#8B1F1F] transition hover:bg-[#F7EBEB] disabled:cursor-not-allowed disabled:opacity-50"
+                                  className="w-full px-4 py-3 text-left text-sm font-medium text-red-700 transition hover:bg-red-50/75 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                   {isDeleting
                                     ? t("admin.awareness.deleting")
@@ -599,26 +599,26 @@ export default function AdminAwareness() {
                         </div>
                       </div>
 
-                      <h3 className="text-xl font-bold leading-7 text-[#176B3A] transition group-hover:text-[#2F8F4E] sm:text-2xl">
+                      <h3 className="text-xl font-bold leading-7 text-[#1E262C] sm:text-2xl">
                         {post.title}
                       </h3>
 
-                      <div className="mt-3 flex items-center gap-2 text-xs text-[#173B28]/60">
+                      <div className="mt-3 flex items-center gap-2 text-xs text-[#455A64]">
                         <CalendarDays size={13} />
                         <span>
                           {new Date(post.created_at).toLocaleDateString()}
                         </span>
                       </div>
 
-                      <div className="my-5 h-px bg-[#E7F1E3]" />
+                      <div className="my-5 h-px bg-white/35" />
 
                       <div className="flex-1">
                         {isExpanded ? (
-                          <div className="whitespace-pre-wrap text-sm leading-7 text-[#173B28]/75">
+                          <div className="whitespace-pre-wrap text-sm leading-7 text-[#1E262C]">
                             {post.content}
                           </div>
                         ) : (
-                          <p className="text-sm leading-7 text-[#173B28]/70">
+                          <p className="text-sm leading-7 text-[#455A64]">
                             {getPreview(post.content)}
                           </p>
                         )}
@@ -628,7 +628,7 @@ export default function AdminAwareness() {
                         <button
                           type="button"
                           onClick={() => setExpandedPostId(post._id)}
-                          className="mt-4 inline-flex items-center gap-1 self-start text-xs font-semibold text-[#2F8F4E] underline underline-offset-4 transition hover:text-[#176B3A]"
+                          className="mt-4 inline-flex items-center gap-1 self-start text-xs font-semibold text-[#1E262C] underline decoration-[#5CE1E6] underline-offset-4 transition hover:text-[#455A64]"
                         >
                           {t("admin.awareness.readMore")}
                           <ChevronRight size={13} />
@@ -639,7 +639,7 @@ export default function AdminAwareness() {
                         <button
                           type="button"
                           onClick={() => setExpandedPostId(null)}
-                          className="mt-4 inline-flex items-center gap-1 self-start text-xs font-semibold text-[#2F8F4E] underline underline-offset-4 transition hover:text-[#176B3A]"
+                          className="mt-4 inline-flex items-center gap-1 self-start text-xs font-semibold text-[#1E262C] underline decoration-[#5CE1E6] underline-offset-4 transition hover:text-[#455A64]"
                         >
                           {t("admin.awareness.showLess")}
                           <ChevronDown size={13} />
@@ -653,13 +653,13 @@ export default function AdminAwareness() {
           )}
         </section>
 
-        <footer className="mt-16 border-t border-[#2F8F4E]/20 pt-8">
+        <footer className="mt-16 border-t border-white/35 pt-8">
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E7F1E3] text-xs font-bold text-[#2F8F4E]">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-xs font-bold text-[#7FFFD4]">
               ✓
             </span>
 
-            <p className="text-xs leading-6 text-[#173B28]/60">
+            <p className="text-xs leading-6 text-[#455A64]">
               {t("admin.awareness.footer")}
             </p>
           </div>

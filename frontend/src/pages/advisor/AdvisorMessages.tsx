@@ -9,16 +9,16 @@ const API_URL = API_ROOT;
 const SOCKET_URL = SOCKET_BASE_URL;
 
 const COLORS = {
-  background: "#FAFBF7",
-  surface: "#FFFFFF",
-  mint: "#E7F1E3",
-  leaf: "#2F8F4E",
-  forest: "#176B3A",
-  ink: "#173B28",
-  muted: "#6B7D70",
-  border: "#DCE8DD",
-  soft: "#F3F7F1",
-  danger: "#C94B4B",
+  background: "transparent",
+  surface: "rgba(255, 255, 255, 0.28)",
+  mint: "rgba(127, 255, 212, 0.24)",
+  leaf: "#5CE1E6",
+  forest: "#1E262C",
+  ink: "#1E262C",
+  muted: "#455A64",
+  border: "rgba(255, 255, 255, 0.42)",
+  soft: "rgba(255, 255, 255, 0.36)",
+  danger: "#DC2626",
 };
 
 interface Message {
@@ -798,7 +798,7 @@ function AdvisorMessages() {
       ===================================================== */}
 
       <aside
-        className={`w-full md:w-[350px] lg:w-[380px] flex-shrink-0 border-r flex flex-col ${
+        className={`w-full md:w-[350px] lg:w-[380px] flex-shrink-0 border-r flex flex-col backdrop-blur-xl ${
           selectedConversation ? "hidden md:flex" : "flex"
         }`}
         style={{
@@ -1181,7 +1181,7 @@ function AdvisorMessages() {
             ================================================= */}
 
             <header
-              className="h-[78px] px-4 md:px-6 flex items-center justify-between border-b flex-shrink-0"
+              className="h-[78px] px-4 md:px-6 flex items-center justify-between border-b flex-shrink-0 backdrop-blur-xl"
               style={{
                 background: COLORS.surface,
                 borderColor: COLORS.border,
@@ -1493,7 +1493,7 @@ function AdvisorMessages() {
                                               />
                                               <path
                                                 d="M9 9l5 5L23 5"
-                                                stroke="#9BE7B0"
+                                                stroke="#7FFFD4"
                                                 strokeWidth="2"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
@@ -1689,7 +1689,7 @@ function AdvisorMessages() {
             ================================================= */}
 
             <div
-              className="px-3 md:px-6 py-3 border-t flex-shrink-0"
+              className="px-3 md:px-6 py-3 border-t flex-shrink-0 backdrop-blur-xl"
               style={{
                 background: COLORS.surface,
                 borderColor: COLORS.border,
@@ -1823,15 +1823,12 @@ function AdvisorMessages() {
 
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: "rgba(23, 59, 40, 0.25)" }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
+          style={{ background: "rgba(30, 38, 44, 0.45)" }}
           onClick={() => setDeleteTarget(null)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl p-6 shadow-2xl"
-            style={{
-              background: COLORS.surface,
-            }}
+            className="glass-card-elevated w-full max-w-sm rounded-3xl p-6 shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div
@@ -1902,15 +1899,12 @@ function AdvisorMessages() {
 
       {deleteConversationModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: "rgba(23, 59, 40, 0.25)" }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
+          style={{ background: "rgba(30, 38, 44, 0.45)" }}
           onClick={() => setDeleteConversationModal(false)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl p-6 shadow-2xl"
-            style={{
-              background: COLORS.surface,
-            }}
+            className="glass-card-elevated w-full max-w-sm rounded-3xl p-6 shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div

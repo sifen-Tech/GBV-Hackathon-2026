@@ -717,18 +717,18 @@ export default function FloatingRagAdvisor() {
           setIsMinimized(false);
         }}
         aria-label="Open SafePath General Advisor"
-        className={`fixed z-40 inline-flex items-center gap-2.5 rounded-full bg-[#176B3A] px-4 py-3 text-sm font-semibold text-white shadow-xl ring-4 ring-[#E7F1E3]/80 transition hover:bg-[#12542d] focus:outline-none focus:ring-[#2F8F4E]/40 ${
+        className={`glass-pill-glow fixed z-40 gap-2.5 px-4 py-3 text-sm ${
           isOnAdvisorChatPage
             ? "bottom-24 right-4 sm:bottom-20 sm:right-5"
             : "bottom-5 right-4 sm:bottom-6 sm:right-6"
         }`}
       >
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-[#7FFFD4]">
           <Bot size={17} />
         </span>
         <span className="pr-0.5">General Advisor</span>
         {messages.length > 0 && (
-          <span className="rounded-full bg-[#FAFBF7] px-2 py-0.5 text-[10px] font-bold text-[#176B3A]">
+          <span className="rounded-full bg-[#7FFFD4]/20 px-2 py-0.5 text-[10px] font-bold text-[#7FFFD4]">
             {messages.length}
           </span>
         )}
@@ -740,7 +740,7 @@ export default function FloatingRagAdvisor() {
   if (isMinimized) {
     return (
       <div
-        className={`fixed z-40 flex items-center gap-2 rounded-2xl border border-[#BBD8C0] bg-white px-3.5 py-2.5 shadow-xl ${
+        className={`glass-card-elevated fixed z-40 flex items-center gap-2 px-3.5 py-2.5 ${
           isOnAdvisorChatPage
             ? "bottom-24 right-4 sm:bottom-20 sm:right-5"
             : "bottom-5 right-4 sm:bottom-6 sm:right-6"
@@ -751,14 +751,14 @@ export default function FloatingRagAdvisor() {
           onClick={() => setIsMinimized(false)}
           className="flex items-center gap-2 text-left"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
             <Bot size={17} />
           </span>
           <div>
-            <p className="text-xs font-bold text-[#173B28]">
+            <p className="text-xs font-bold text-[#1E262C]">
               SafePath General Advisor
             </p>
-            <p className="text-[10px] text-[#5C7764]">
+            <p className="text-[10px] text-[#495863]">
               {messages.length > 0
                 ? `${messages.length} messages · Click to resume`
                 : "Click to open assistant"}
@@ -770,7 +770,7 @@ export default function FloatingRagAdvisor() {
           type="button"
           onClick={() => setIsMinimized(false)}
           aria-label="Expand General Advisor"
-          className="rounded-lg p-1.5 text-[#176B3A] hover:bg-[#E7F1E3]"
+          className="rounded-full p-1.5 text-[#1E262C] hover:bg-white/45"
         >
           <Maximize2 size={14} />
         </button>
@@ -778,7 +778,7 @@ export default function FloatingRagAdvisor() {
           type="button"
           onClick={() => setIsOpen(false)}
           aria-label="Close General Advisor"
-          className="rounded-lg p-1.5 text-[#5C7764] hover:bg-gray-100"
+          className="rounded-full p-1.5 text-[#495863] hover:bg-white/45"
         >
           <X size={14} />
         </button>
@@ -791,27 +791,27 @@ export default function FloatingRagAdvisor() {
     <div
       role="dialog"
       aria-label="SafePath General Advisor"
-      className="fixed bottom-3 right-3 left-3 z-40 flex h-[min(82dvh,640px)] flex-col overflow-hidden rounded-3xl border border-[#C9DCCB] bg-[#FAFBF7] shadow-2xl sm:left-auto sm:bottom-5 sm:right-5 sm:w-[440px]"
+      className="glass-card-elevated fixed bottom-3 right-3 left-3 z-40 flex h-[min(82dvh,640px)] flex-col overflow-hidden sm:left-auto sm:bottom-5 sm:right-5 sm:w-[440px]"
     >
       {/* Popup Header */}
-      <header className="shrink-0 border-b border-[#DCE8DD] bg-white px-4 py-3">
+      <header className="shrink-0 border-b border-white/35 bg-white/30 px-4 py-3 backdrop-blur-md">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
               <Bot size={19} />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <h2 className="truncate text-sm font-bold text-[#173B28]">
+                <h2 className="truncate text-sm font-bold text-[#1E262C]">
                   SafePath General Advisor
                 </h2>
-                <span className="inline-flex items-center gap-0.5 rounded-full bg-[#E7F1E3] px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#176B3A]">
+                <span className="inline-flex items-center gap-0.5 rounded-full border border-[#5CE1E6]/50 bg-white/45 px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#1E262C]">
                   <Sparkles size={9} />
                   AI
                 </span>
               </div>
-              <p className="flex items-center gap-1 truncate text-[10px] text-[#5C7764]">
-                <Lock size={10} className="shrink-0 text-[#2F8F4E]" />
+              <p className="flex items-center gap-1 truncate text-[10px] text-[#3D4B56]">
+                <Lock size={10} className="shrink-0 text-[#1E262C]" />
                 <span>Encrypted general guidance · Not a human doctor/lawyer</span>
               </p>
             </div>
@@ -823,10 +823,10 @@ export default function FloatingRagAdvisor() {
               onClick={() => setHistoryOpen((p) => !p)}
               title={t("rag.historyButton")}
               aria-label={t("rag.historyButton")}
-              className={`rounded-lg p-1.5 transition ${
+              className={`rounded-full p-1.5 transition ${
                 historyOpen
-                  ? "bg-[#E7F1E3] text-[#176B3A]"
-                  : "text-[#5C7764] hover:bg-[#F3F7F1]"
+                  ? "bg-white/60 text-[#1E262C]"
+                  : "text-[#3D4B56] hover:bg-white/40"
               }`}
             >
               <History size={15} />
@@ -836,7 +836,7 @@ export default function FloatingRagAdvisor() {
               onClick={() => void handleNewConversation()}
               title={t("rag.newConversation")}
               aria-label={t("rag.newConversation")}
-              className="rounded-lg p-1.5 text-[#5C7764] hover:bg-[#F3F7F1] hover:text-[#176B3A]"
+              className="rounded-full p-1.5 text-[#3D4B56] hover:bg-white/40 hover:text-[#1E262C]"
             >
               <Plus size={16} />
             </button>
@@ -845,7 +845,7 @@ export default function FloatingRagAdvisor() {
               onClick={() => setIsMinimized(true)}
               title="Minimize"
               aria-label="Minimize General Advisor"
-              className="rounded-lg p-1.5 text-[#5C7764] hover:bg-[#F3F7F1]"
+              className="rounded-full p-1.5 text-[#3D4B56] hover:bg-white/40"
             >
               <Minimize2 size={15} />
             </button>
@@ -854,7 +854,7 @@ export default function FloatingRagAdvisor() {
               onClick={() => setIsOpen(false)}
               title="Close"
               aria-label="Close General Advisor"
-              className="rounded-lg p-1.5 text-[#5C7764] hover:bg-red-50 hover:text-red-700"
+              className="rounded-full p-1.5 text-[#3D4B56] hover:bg-red-50/75 hover:text-red-700"
             >
               <X size={16} />
             </button>
@@ -862,9 +862,9 @@ export default function FloatingRagAdvisor() {
         </div>
 
         {/* Compact Language Switcher Bar */}
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF4EB] pt-2">
-          <div className="flex items-center gap-1 text-[11px] font-medium text-[#5C7764]">
-            <Languages size={13} className="text-[#2F8F4E]" />
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/30 pt-2">
+          <div className="flex items-center gap-1 text-[11px] font-medium text-[#3D4B56]">
+            <Languages size={13} className="text-[#1E262C]" />
             <span>{t("rag.preferredLanguageLabel")}:</span>
           </div>
 
@@ -882,10 +882,10 @@ export default function FloatingRagAdvisor() {
                 key={opt.value}
                 type="button"
                 onClick={() => handleLanguageSelect(opt.value)}
-                className={`rounded-md px-2 py-0.5 text-[11px] font-semibold transition ${
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
                   selectedLang === opt.value
-                    ? "bg-[#176B3A] text-white"
-                    : "bg-[#F3F7F1] text-[#173B28] hover:bg-[#E7F1E3]"
+                    ? "bg-[#1E262C] text-white ring-1 ring-[#7FFFD4]/60"
+                    : "bg-white/35 text-[#1E262C] hover:bg-white/55"
                 }`}
               >
                 {opt.label}
@@ -895,8 +895,8 @@ export default function FloatingRagAdvisor() {
         </div>
 
         {activeCapability && (
-          <p className="mt-1 flex items-center gap-1 text-[10px] text-[#5C7764]">
-            <Info size={11} className="shrink-0 text-[#2F8F4E]" />
+          <p className="mt-1 flex items-center gap-1 text-[10px] text-[#3D4B56]">
+            <Info size={11} className="shrink-0 text-[#1E262C]" />
             <span className="truncate">{activeCapability.stt_note}</span>
           </p>
         )}
@@ -904,21 +904,21 @@ export default function FloatingRagAdvisor() {
 
       {/* Conversation History Drawer inside popup */}
       {historyOpen && (
-        <div className="shrink-0 border-b border-[#DCE8DD] bg-white px-4 py-3 max-h-52 overflow-y-auto">
+        <div className="shrink-0 border-b border-white/35 bg-white/35 px-4 py-3 max-h-52 overflow-y-auto backdrop-blur-md">
           <div className="mb-2 flex items-center justify-between">
-            <p className="text-xs font-bold text-[#173B28]">
+            <p className="text-xs font-bold text-[#1E262C]">
               {t("rag.historyTitle")}
             </p>
             <button
               type="button"
               onClick={() => setHistoryOpen(false)}
-              className="text-xs text-[#5C7764] hover:text-[#173B28]"
+              className="text-xs text-[#3D4B56] hover:text-[#1E262C]"
             >
               Close
             </button>
           </div>
           {conversationHistory.length === 0 ? (
-            <p className="text-xs text-[#5C7764]">{t("rag.historyEmpty")}</p>
+            <p className="text-xs text-[#495863]">{t("rag.historyEmpty")}</p>
           ) : (
             <div className="space-y-1.5">
               {conversationHistory.map((item) => {
@@ -928,10 +928,10 @@ export default function FloatingRagAdvisor() {
                 return (
                   <div
                     key={item.rag_conversation_id}
-                    className={`flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-xs ${
+                    className={`flex items-center justify-between gap-2 rounded-2xl border px-2.5 py-1.5 text-xs ${
                       isCurrent
-                        ? "border-[#2F8F4E] bg-[#E7F1E3]/50"
-                        : "border-[#DCE8DD] bg-[#FAFBF7]"
+                        ? "border-[#5CE1E6] bg-white/55"
+                        : "border-white/40 bg-white/30"
                     }`}
                   >
                     <button
@@ -941,10 +941,10 @@ export default function FloatingRagAdvisor() {
                       }
                       className="min-w-0 flex-1 text-left"
                     >
-                      <p className="truncate font-semibold text-[#173B28]">
+                      <p className="truncate font-semibold text-[#1E262C]">
                         {item.preview || t("rag.untitledConversation")}
                       </p>
-                      <p className="text-[10px] text-[#5C7764]">
+                      <p className="text-[10px] text-[#495863]">
                         {item.message_count} {t("rag.messagesCountLabel")} ·{" "}
                         {new Date(item.updatedAt).toLocaleString()}
                       </p>
@@ -953,7 +953,7 @@ export default function FloatingRagAdvisor() {
                       type="button"
                       onClick={() => setDeleteConvoId(item.rag_conversation_id)}
                       aria-label={t("rag.deleteConversation")}
-                      className="rounded p-1 text-[#718575] hover:bg-red-50 hover:text-red-700"
+                      className="rounded p-1 text-[#495863] hover:bg-red-50/75 hover:text-red-700"
                     >
                       <Trash2 size={13} />
                     </button>
@@ -968,16 +968,16 @@ export default function FloatingRagAdvisor() {
       {/* Messages & Dynamic Recommendations Scroll Area */}
       <div className="flex-1 overflow-y-auto px-3.5 py-3 space-y-3">
         {loading ? (
-          <div className="py-10 text-center text-xs text-[#5C7764]">
+          <div className="py-10 text-center text-xs text-[#495863]">
             Loading private conversation...
           </div>
         ) : messages.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#C9DCCB] bg-white px-4 py-6 text-center">
-            <Bot size={26} className="mx-auto text-[#2F8F4E]" />
-            <h3 className="mt-2 text-sm font-bold text-[#173B28]">
+          <div className="glass-subcard border-dashed px-4 py-6 text-center">
+            <Bot size={26} className="mx-auto text-[#1E262C]" />
+            <h3 className="mt-2 text-sm font-bold text-[#1E262C]">
               {t("rag.emptyStateTitle")}
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#5C7764]">
+            <p className="mt-1 text-xs leading-relaxed text-[#3D4B56]">
               {t("rag.emptyStateBody")}
             </p>
           </div>
@@ -998,8 +998,8 @@ export default function FloatingRagAdvisor() {
                 <div
                   className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 shadow-sm ${
                     isUser
-                      ? "bg-[#176B3A] text-white"
-                      : "border border-[#DCE8DD] bg-white text-[#173B28]"
+                      ? "bg-[#1E262C] text-white border border-[#7FFFD4]/40"
+                      : "border border-white/50 bg-white/55 text-[#1E262C] backdrop-blur-md"
                   }`}
                 >
                   {/* Warning badges on assistant messages */}
@@ -1032,7 +1032,7 @@ export default function FloatingRagAdvisor() {
                   {/* Timestamp + Actions */}
                   <div
                     className={`mt-2 flex items-center justify-between gap-2 text-[10px] ${
-                      isUser ? "text-white/75" : "text-[#718575]"
+                      isUser ? "text-white/75" : "text-[#495863]"
                     }`}
                   >
                     <div className="flex items-center gap-1.5">
@@ -1059,7 +1059,7 @@ export default function FloatingRagAdvisor() {
                       <button
                         type="button"
                         onClick={() => handleSpeak(msg)}
-                        className="inline-flex items-center gap-1 rounded-md border border-[#DCE8DD] px-1.5 py-0.5 text-[10px] font-semibold text-[#176B3A] hover:bg-[#E7F1E3]"
+                        className="inline-flex items-center gap-1 rounded-full border border-white/50 bg-white/40 px-2 py-0.5 text-[10px] font-semibold text-[#1E262C] hover:bg-white/65"
                       >
                         {isSpeaking ? (
                           <>
@@ -1078,9 +1078,9 @@ export default function FloatingRagAdvisor() {
 
                   {/* Verified Sources / Citations */}
                   {!isUser && msg.citations && msg.citations.length > 0 && (
-                    <div className="mt-2.5 border-t border-[#EEF4EB] pt-2">
+                    <div className="mt-2.5 border-t border-white/40 pt-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wide text-[#176B3A]">
+                        <span className="text-[10px] font-bold uppercase tracking-wide text-[#1E262C]">
                           {t("rag.sourcesTitle")} ({msg.citations.length})
                         </span>
                         <button
@@ -1091,7 +1091,7 @@ export default function FloatingRagAdvisor() {
                               [msg.message_id]: !prev[msg.message_id],
                             }))
                           }
-                          className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-[#2F8F4E] hover:underline"
+                          className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-[#1E262C] hover:underline"
                         >
                           <span>
                             {expandedSources[msg.message_id] ? "Hide" : "Details"}
@@ -1108,13 +1108,13 @@ export default function FloatingRagAdvisor() {
                         {msg.citations.map((cite, idx) => (
                           <span
                             key={`cite-${cite.documentId}-${cite.chunkIndex}-${idx}`}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#DCE8DD] bg-[#FAFBF7] px-2 py-0.5 text-[10px] font-medium text-[#173B28]"
+                            className="inline-flex items-center gap-1 rounded-full border border-white/50 bg-white/45 px-2 py-0.5 text-[10px] font-medium text-[#1E262C]"
                           >
                             <span className="truncate max-w-[160px]">
                               {cite.title}
                             </span>
                             {cite.pageNumber ? (
-                              <span className="text-[#5C7764]">
+                              <span className="text-[#495863]">
                                 p.{cite.pageNumber}
                               </span>
                             ) : null}
@@ -1127,9 +1127,9 @@ export default function FloatingRagAdvisor() {
                           {msg.citations.map((cite, idx) => (
                             <div
                               key={`det-${cite.documentId}-${cite.chunkIndex}-${idx}`}
-                              className="rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] p-2 text-[11px]"
+                              className="rounded-xl border border-white/50 bg-white/45 p-2 text-[11px]"
                             >
-                              <div className="flex flex-wrap items-center justify-between gap-1 font-semibold text-[#173B28]">
+                              <div className="flex flex-wrap items-center justify-between gap-1 font-semibold text-[#1E262C]">
                                 <span>
                                   {cite.title}
                                   {cite.sectionTitle
@@ -1139,12 +1139,12 @@ export default function FloatingRagAdvisor() {
                                     ? ` (Page ${cite.pageNumber})`
                                     : ""}
                                 </span>
-                                <span className="text-[9px] uppercase text-[#2F8F4E]">
+                                <span className="text-[9px] uppercase text-[#3D4B56]">
                                   {cite.category} · {cite.language} ·{" "}
                                   {Math.round(cite.score * 100)}%
                                 </span>
                               </div>
-                              <p className="mt-1 text-[#5C7764]">
+                              <p className="mt-1 text-[#3D4B56]">
                                 {cite.excerpt}
                               </p>
                             </div>
@@ -1161,15 +1161,15 @@ export default function FloatingRagAdvisor() {
 
         {/* Dismissible Recommended Human Advisors Card */}
         {displayedAdvisors.length > 0 && (
-          <section className="rounded-2xl border border-[#BBD8C0] bg-[#E7F1E3]/70 p-3">
+          <section className="glass-subcard p-3">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-xs font-bold text-[#173B28]">
+                <p className="text-xs font-bold text-[#1E262C]">
                   {recommendations.length > 0
                     ? t("rag.recommendationsHeading")
                     : t("rag.allAdvisorsTitle")}
                 </p>
-                <p className="text-[10px] text-[#5C7764]">
+                <p className="text-[10px] text-[#495863]">
                   {t("rag.recommendationsSubheading")}
                 </p>
               </div>
@@ -1177,7 +1177,7 @@ export default function FloatingRagAdvisor() {
                 type="button"
                 onClick={() => setRecsDismissed(true)}
                 aria-label="Dismiss advisor suggestion"
-                className="rounded p-1 text-[#5C7764] hover:bg-white/70"
+                className="rounded-full p-1 text-[#495863] hover:bg-white/50"
               >
                 <X size={13} />
               </button>
@@ -1191,18 +1191,18 @@ export default function FloatingRagAdvisor() {
                 return (
                   <div
                     key={advisor.advisor_type}
-                    className="rounded-xl border border-[#C9DCCB] bg-white p-2.5"
+                    className="rounded-2xl border border-white/50 bg-white/45 p-2.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E7F1E3] text-[#176B3A]">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#7FFFD4]/50 bg-white/55 text-[#1E262C]">
                           <Icon size={14} />
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-bold text-[#173B28]">
+                          <p className="truncate text-xs font-bold text-[#1E262C]">
                             {advisor.advisor_title}
                           </p>
-                          <p className="text-[10px] text-[#5C7764]">
+                          <p className="text-[10px] text-[#495863]">
                             {t(`rag.availability.${availStatus}`)}
                           </p>
                         </div>
@@ -1211,13 +1211,13 @@ export default function FloatingRagAdvisor() {
                       <button
                         type="button"
                         onClick={() => openConsentModal(advisor)}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#176B3A] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#12542d]"
+                        className="glass-pill-glow min-h-[32px] px-3 py-1 text-[11px]"
                       >
                         <span>Connect</span>
                         <ArrowRight size={12} />
                       </button>
                     </div>
-                    <p className="mt-1.5 text-[11px] leading-snug text-[#5C7764]">
+                    <p className="mt-1.5 text-[11px] leading-snug text-[#3D4B56]">
                       {advisor.reason}
                     </p>
                   </div>
@@ -1229,7 +1229,7 @@ export default function FloatingRagAdvisor() {
               <button
                 type="button"
                 onClick={() => setShowAllAdvisors((p) => !p)}
-                className="mt-2 text-[11px] font-semibold text-[#176B3A] hover:underline"
+                className="mt-2 text-[11px] font-semibold text-[#1E262C] hover:underline"
               >
                 {showAllAdvisors
                   ? t("rag.hideAllAdvisors")
@@ -1243,9 +1243,9 @@ export default function FloatingRagAdvisor() {
       </div>
 
       {/* Composer Footer (Multiline Text + Voice-to-Text Review + Manual Send) */}
-      <footer className="shrink-0 border-t border-[#DCE8DD] bg-white px-3.5 py-2.5">
+      <footer className="shrink-0 border-t border-white/35 bg-white/30 px-3.5 py-2.5 backdrop-blur-md">
         {error && (
-          <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] text-red-700">
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50/85 px-2.5 py-1.5 text-[11px] text-red-700">
             <span>{error}</span>
             <button type="button" onClick={() => setError("")}>
               <X size={12} />
@@ -1254,7 +1254,7 @@ export default function FloatingRagAdvisor() {
         )}
 
         {voiceUiError && (
-          <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-800">
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/85 px-2.5 py-1.5 text-[11px] text-amber-800">
             <span>{voiceUiError}</span>
             <button type="button" onClick={() => setVoiceUiError("")}>
               <X size={12} />
@@ -1269,18 +1269,18 @@ export default function FloatingRagAdvisor() {
         />
 
         {transcribing && (
-          <div className="mb-2 rounded-xl bg-[#E7F1E3] px-3 py-1.5 text-xs font-medium text-[#176B3A]">
+          <div className="mb-2 rounded-xl border border-[#5CE1E6]/40 bg-white/45 px-3 py-1.5 text-xs font-medium text-[#1E262C]">
             {t("rag.transcribing")}
           </div>
         )}
 
         {pendingVoiceMeta && !transcribing && (
-          <div className="mb-2 flex items-start justify-between gap-2 rounded-xl border border-[#BBD8C0] bg-[#E7F1E3]/60 px-2.5 py-1.5 text-[11px] text-[#173B28]">
+          <div className="mb-2 flex items-start justify-between gap-2 rounded-xl border border-white/45 bg-white/40 px-2.5 py-1.5 text-[11px] text-[#1E262C]">
             <div>
-              <p className="font-semibold text-[#176B3A]">
+              <p className="font-semibold text-[#1E262C]">
                 {t("rag.reviewTranscriptTitle")}
               </p>
-              <p className="text-[10px] text-[#5C7764]">
+              <p className="text-[10px] text-[#495863]">
                 {pendingVoiceMeta.note}
               </p>
             </div>
@@ -1288,7 +1288,7 @@ export default function FloatingRagAdvisor() {
               type="button"
               onClick={() => setPendingVoiceMeta(null)}
               aria-label="Dismiss voice note banner"
-              className="rounded p-0.5 text-[#5C7764] hover:bg-white"
+              className="rounded p-0.5 text-[#495863] hover:bg-white/60"
             >
               <X size={12} />
             </button>
@@ -1319,10 +1319,10 @@ export default function FloatingRagAdvisor() {
                     ? t("voice.errors.permissionDenied")
                     : t("rag.voiceButton")
               }
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition ${
                 !voice.isSupported || voice.permissionDenied
-                  ? "border-amber-200 bg-amber-50 text-amber-700"
-                  : "border-[#D5E2D7] bg-white text-[#176B3A] hover:bg-[#E7F1E3]"
+                  ? "border-amber-200 bg-amber-50/80 text-amber-700"
+                  : "border-white/50 bg-white/40 text-[#1E262C] hover:bg-white/65"
               } disabled:opacity-40`}
             >
               <Mic size={17} />
@@ -1346,7 +1346,7 @@ export default function FloatingRagAdvisor() {
               }}
               placeholder={t("rag.inputPlaceholder")}
               disabled={sending || transcribing}
-              className="max-h-28 flex-1 resize-none rounded-xl border border-[#C9DCCB] bg-[#FAFBF7] px-3 py-2 text-xs text-[#173B28] outline-none placeholder:text-[#8AA38F] focus:border-[#2F8F4E] focus:bg-white sm:text-sm"
+              className="glass-input max-h-28 flex-1 resize-none px-3 py-2 text-xs sm:text-sm"
             />
 
             <button
@@ -1354,7 +1354,7 @@ export default function FloatingRagAdvisor() {
               onClick={() => void handleSend()}
               disabled={!inputText.trim() || sending || transcribing}
               aria-label={t("rag.send")}
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#2F8F4E] px-3.5 text-xs font-semibold text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-45"
+              className="glass-pill-glow min-h-[40px] px-4 text-xs disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Send size={15} />
               <span className="hidden sm:inline">
@@ -1373,20 +1373,20 @@ export default function FloatingRagAdvisor() {
 
       {/* Consent Handoff Modal */}
       {consentTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-sm">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#DCE8DD] bg-white p-5 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/50 p-4 backdrop-blur-md">
+          <div className="glass-card-elevated max-h-[90vh] w-full max-w-lg overflow-y-auto p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
                   <ShieldCheck size={19} />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-[#173B28]">
+                  <h3 className="text-base font-bold text-[#1E262C]">
                     {t("rag.consentModal.title", {
                       advisor: consentTarget.advisor_title,
                     })}
                   </h3>
-                  <p className="text-xs text-[#5C7764]">
+                  <p className="text-xs text-[#495863]">
                     {t("rag.consentModal.subtitle")}
                   </p>
                 </div>
@@ -1394,7 +1394,7 @@ export default function FloatingRagAdvisor() {
               <button
                 type="button"
                 onClick={() => setConsentTarget(null)}
-                className="rounded-lg p-1 text-[#718575] hover:bg-[#E7F1E3]"
+                className="rounded-full p-1 text-[#495863] hover:bg-white/45"
               >
                 <X size={17} />
               </button>
@@ -1422,10 +1422,10 @@ export default function FloatingRagAdvisor() {
               ).map((opt) => (
                 <label
                   key={opt.value}
-                  className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-xs transition ${
+                  className={`flex cursor-pointer items-start gap-2.5 rounded-2xl border p-3 text-xs transition ${
                     consentScope === opt.value
-                      ? "border-[#2F8F4E] bg-[#E7F1E3]/50"
-                      : "border-[#DCE8DD] bg-[#FAFBF7]"
+                      ? "border-[#5CE1E6] bg-white/55"
+                      : "border-white/45 bg-white/30"
                   }`}
                 >
                   <input
@@ -1433,11 +1433,11 @@ export default function FloatingRagAdvisor() {
                     name="floating-consent-scope"
                     checked={consentScope === opt.value}
                     onChange={() => setConsentScope(opt.value)}
-                    className="mt-0.5 accent-[#2F8F4E]"
+                    className="mt-0.5 accent-[#1E262C]"
                   />
                   <div>
-                    <p className="font-semibold text-[#173B28]">{opt.title}</p>
-                    <p className="mt-0.5 text-[#5C7764]">{opt.desc}</p>
+                    <p className="font-semibold text-[#1E262C]">{opt.title}</p>
+                    <p className="mt-0.5 text-[#495863]">{opt.desc}</p>
                   </div>
                 </label>
               ))}
@@ -1445,26 +1445,26 @@ export default function FloatingRagAdvisor() {
 
             {consentScope !== "none" && (
               <div className="mt-3">
-                <label className="mb-1 block text-xs font-semibold text-[#173B28]">
+                <label className="mb-1 block text-xs font-semibold text-[#1E262C]">
                   {t("rag.consentModal.summaryLabel")}
                 </label>
                 <textarea
                   rows={3}
                   value={consentSummary}
                   onChange={(e) => setConsentSummary(e.target.value)}
-                  className="w-full rounded-xl border border-[#C9DCCB] bg-[#FAFBF7] px-3 py-2 text-xs text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
+                  className="glass-input w-full px-3 py-2 text-xs"
                 />
               </div>
             )}
 
             {consentScope === "selected_messages" && (
-              <div className="mt-3 max-h-32 overflow-y-auto space-y-1.5 rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] p-2.5">
+              <div className="glass-subcard mt-3 max-h-32 overflow-y-auto space-y-1.5 p-2.5">
                 {messages
                   .filter((m) => m.sender === "user")
                   .map((m) => (
                     <label
                       key={m.message_id}
-                      className="flex cursor-pointer items-start gap-2 text-xs text-[#173B28]"
+                      className="flex cursor-pointer items-start gap-2 text-xs text-[#1E262C]"
                     >
                       <input
                         type="checkbox"
@@ -1476,7 +1476,7 @@ export default function FloatingRagAdvisor() {
                               : prev.filter((id) => id !== m.message_id),
                           )
                         }
-                        className="mt-0.5 accent-[#2F8F4E]"
+                        className="mt-0.5 accent-[#1E262C]"
                       />
                       <span className="line-clamp-2">{m.text}</span>
                     </label>
@@ -1484,12 +1484,12 @@ export default function FloatingRagAdvisor() {
               </div>
             )}
 
-            <label className="mt-4 flex cursor-pointer items-start gap-2 rounded-xl border border-[#DCE8DD] bg-[#F3F7F1] p-3 text-xs text-[#173B28]">
+            <label className="glass-subcard mt-4 flex cursor-pointer items-start gap-2 p-3 text-xs text-[#1E262C]">
               <input
                 type="checkbox"
                 checked={consentChecked}
                 onChange={(e) => setConsentChecked(e.target.checked)}
-                className="mt-0.5 accent-[#2F8F4E]"
+                className="mt-0.5 accent-[#1E262C]"
               />
               <span>{t("rag.consentModal.consentCheckbox")}</span>
             </label>
@@ -1504,7 +1504,7 @@ export default function FloatingRagAdvisor() {
               <button
                 type="button"
                 onClick={() => setConsentTarget(null)}
-                className="rounded-xl border border-[#DCE8DD] px-4 py-2 text-xs font-semibold text-[#5C7764] hover:bg-[#FAFBF7]"
+                className="glass-pill-secondary px-4 py-2 text-xs"
               >
                 {t("rag.consentModal.cancel")}
               </button>
@@ -1512,7 +1512,7 @@ export default function FloatingRagAdvisor() {
                 type="button"
                 onClick={() => void handleConfirmConnect()}
                 disabled={connectingAdvisor}
-                className="rounded-xl bg-[#176B3A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#12542d] disabled:opacity-50"
+                className="glass-pill-glow min-h-[38px] px-4 py-2 text-xs disabled:opacity-50"
               >
                 {connectingAdvisor
                   ? t("rag.consentModal.connecting")
@@ -1525,19 +1525,19 @@ export default function FloatingRagAdvisor() {
 
       {/* Delete Message Confirmation */}
       {deleteMsgTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-2xl border border-[#DCE8DD] bg-white p-5 shadow-2xl">
-            <h3 className="text-sm font-bold text-[#173B28]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/50 p-4 backdrop-blur-md">
+          <div className="glass-card-elevated w-full max-w-sm p-5">
+            <h3 className="text-sm font-bold text-[#1E262C]">
               {t("rag.deleteMessageModal.title")}
             </h3>
-            <p className="mt-1.5 text-xs text-[#5C7764]">
+            <p className="mt-1.5 text-xs text-[#3D4B56]">
               {t("rag.deleteMessageModal.body")}
             </p>
             <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setDeleteMsgTarget(null)}
-                className="rounded-xl border border-[#DCE8DD] px-3 py-1.5 text-xs font-semibold text-[#5C7764]"
+                className="glass-pill-secondary min-h-[36px] px-3.5 py-1.5 text-xs"
               >
                 {t("rag.consentModal.cancel")}
               </button>
@@ -1545,7 +1545,7 @@ export default function FloatingRagAdvisor() {
                 type="button"
                 disabled={deletingItem}
                 onClick={() => void handleConfirmDeleteMessage()}
-                className="rounded-xl bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+                className="rounded-full bg-red-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
               >
                 {deletingItem
                   ? t("rag.deleting")
@@ -1558,19 +1558,19 @@ export default function FloatingRagAdvisor() {
 
       {/* Delete Conversation Confirmation */}
       {deleteConvoId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-2xl border border-[#DCE8DD] bg-white p-5 shadow-2xl">
-            <h3 className="text-sm font-bold text-[#173B28]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/50 p-4 backdrop-blur-md">
+          <div className="glass-card-elevated w-full max-w-sm p-5">
+            <h3 className="text-sm font-bold text-[#1E262C]">
               {t("rag.deleteConversationModal.title")}
             </h3>
-            <p className="mt-1.5 text-xs text-[#5C7764]">
+            <p className="mt-1.5 text-xs text-[#3D4B56]">
               {t("rag.deleteConversationModal.body")}
             </p>
             <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setDeleteConvoId(null)}
-                className="rounded-xl border border-[#DCE8DD] px-3 py-1.5 text-xs font-semibold text-[#5C7764]"
+                className="glass-pill-secondary min-h-[36px] px-3.5 py-1.5 text-xs"
               >
                 {t("rag.consentModal.cancel")}
               </button>
@@ -1578,7 +1578,7 @@ export default function FloatingRagAdvisor() {
                 type="button"
                 disabled={deletingItem}
                 onClick={() => void handleConfirmDeleteConversation()}
-                className="rounded-xl bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+                className="rounded-full bg-red-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
               >
                 {deletingItem
                   ? t("rag.deleting")

@@ -117,9 +117,9 @@ export default function ReportDetailPage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#FAFBF7] text-[#173B28]">
-        <div className="flex items-center gap-3 text-sm text-[#607568]">
-          <Loader2 size={18} className="animate-spin text-[#2F8F4E]" />
+      <main className="flex min-h-screen items-center justify-center bg-transparent text-[#1E262C]">
+        <div className="flex items-center gap-3 text-sm text-[#3D4B56]">
+          <Loader2 size={18} className="animate-spin text-[#1E262C]" />
           <span>{t("common.loading")}</span>
         </div>
       </main>
@@ -128,15 +128,15 @@ export default function ReportDetailPage() {
 
   if (error || !report) {
     return (
-      <main className="min-h-screen bg-[#FAFBF7] px-4 py-10 text-[#173B28]">
-        <div className="mx-auto max-w-2xl rounded-2xl border border-red-200 bg-white p-6 text-center">
+      <main className="min-h-screen bg-transparent px-4 py-10 text-[#1E262C]">
+        <div className="glass-card mx-auto max-w-2xl border-red-300/60 p-6 text-center">
           <p className="text-sm text-red-700">
             {error || t("report.errors.loadDetailFailed")}
           </p>
           <button
             type="button"
             onClick={() => navigate("/user/reports")}
-            className="mt-4 rounded-xl bg-[#176B3A] px-4 py-2 text-sm font-semibold text-white"
+            className="glass-pill-glow mt-4 px-5 py-2 text-sm"
           >
             {t("report.myReports.title")}
           </button>
@@ -146,20 +146,20 @@ export default function ReportDetailPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
-      <div className="mx-auto max-w-4xl space-y-6 px-4 py-7 sm:px-7 sm:py-9">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
+      <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-7 sm:py-10">
         <button
           type="button"
           onClick={() => navigate("/user/reports")}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#176B3A] hover:underline"
+          className="glass-pill-secondary gap-2 px-4 py-2 text-xs"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={15} />
           <span>{t("report.myReports.title")}</span>
         </button>
 
-        <header className="rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm">
+        <header className="glass-card p-6">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-mono text-lg font-bold text-[#176B3A]">
+            <span className="font-mono text-lg font-bold text-[#1E262C]">
               {report.reference_number}
             </span>
             <ReportStatusBadge status={report.status} />
@@ -167,14 +167,14 @@ export default function ReportDetailPage() {
             {report.needs_human_review && <NeedsReviewBadge />}
           </div>
 
-          <p className="mt-2 text-xs text-[#607568]">
+          <p className="mt-2 text-xs text-[#495863]">
             {t("report.myReports.submittedOn", {
               date: new Date(report.submitted_at).toLocaleString(),
             })}
           </p>
 
           {report.status === "Referred" && report.referral_info?.service_name && (
-            <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-950">
+            <div className="glass-subcard mt-4 border-sky-300/60 bg-sky-50/70 p-4 text-sm text-sky-950">
               <p className="font-semibold">
                 {t("report.detail.referredTo")}: {report.referral_info.service_name}
               </p>
@@ -188,15 +188,15 @@ export default function ReportDetailPage() {
         </header>
 
         {/* Submitted Information */}
-        <section className="rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm">
-          <h2 className="text-base font-bold text-[#173B28]">
+        <section className="glass-card p-6">
+          <h2 className="text-base font-bold text-[#1E262C]">
             {t("report.detail.submittedInfo")}
           </h2>
 
           <div className="mt-4 space-y-3 text-sm">
             {report.content.short_message && (
               <div>
-                <p className="text-xs font-semibold uppercase text-[#607568]">
+                <p className="text-xs font-semibold uppercase text-[#495863]">
                   {t("report.urgent.messageLabel")}
                 </p>
                 <p className="mt-1 whitespace-pre-wrap">
@@ -206,7 +206,7 @@ export default function ReportDetailPage() {
             )}
             {report.content.location_text && (
               <div>
-                <p className="text-xs font-semibold uppercase text-[#607568]">
+                <p className="text-xs font-semibold uppercase text-[#495863]">
                   {t("report.urgent.locationLabel")}
                 </p>
                 <p className="mt-1">{report.content.location_text}</p>
@@ -214,7 +214,7 @@ export default function ReportDetailPage() {
             )}
             {report.content.preferred_safe_contact && (
               <div>
-                <p className="text-xs font-semibold uppercase text-[#607568]">
+                <p className="text-xs font-semibold uppercase text-[#495863]">
                   {t("report.urgent.safeContactLabel")}
                 </p>
                 <p className="mt-1">{report.content.preferred_safe_contact}</p>
@@ -222,7 +222,7 @@ export default function ReportDetailPage() {
             )}
             {report.content.what_happened && (
               <div>
-                <p className="text-xs font-semibold uppercase text-[#607568]">
+                <p className="text-xs font-semibold uppercase text-[#495863]">
                   {t("report.form.whatHappened")}
                 </p>
                 <p className="mt-1 whitespace-pre-wrap">
@@ -232,7 +232,7 @@ export default function ReportDetailPage() {
             )}
             {report.content.where && (
               <div>
-                <p className="text-xs font-semibold uppercase text-[#607568]">
+                <p className="text-xs font-semibold uppercase text-[#495863]">
                   {t("report.form.where")}
                 </p>
                 <p className="mt-1">{report.content.where}</p>
@@ -240,7 +240,7 @@ export default function ReportDetailPage() {
             )}
             {report.content.when_text && (
               <div>
-                <p className="text-xs font-semibold uppercase text-[#607568]">
+                <p className="text-xs font-semibold uppercase text-[#495863]">
                   {t("report.form.when")}
                 </p>
                 <p className="mt-1">{report.content.when_text}</p>
@@ -248,7 +248,7 @@ export default function ReportDetailPage() {
             )}
             {report.content.who_involved && (
               <div>
-                <p className="text-xs font-semibold uppercase text-[#607568]">
+                <p className="text-xs font-semibold uppercase text-[#495863]">
                   {t("report.form.whoInvolved")}
                 </p>
                 <p className="mt-1">{report.content.who_involved}</p>
@@ -256,7 +256,7 @@ export default function ReportDetailPage() {
             )}
             {report.content.additional_details && (
               <div>
-                <p className="text-xs font-semibold uppercase text-[#607568]">
+                <p className="text-xs font-semibold uppercase text-[#495863]">
                   {t("report.form.additionalDetails")}
                 </p>
                 <p className="mt-1 whitespace-pre-wrap">
@@ -266,7 +266,7 @@ export default function ReportDetailPage() {
             )}
             {report.content.letter_title && (
               <div>
-                <p className="text-xs font-semibold uppercase text-[#607568]">
+                <p className="text-xs font-semibold uppercase text-[#495863]">
                   {t("report.letter.titleLabel")}
                 </p>
                 <p className="mt-1 font-semibold">{report.content.letter_title}</p>
@@ -274,7 +274,7 @@ export default function ReportDetailPage() {
             )}
             {report.content.letter_body && (
               <div>
-                <p className="text-xs font-semibold uppercase text-[#607568]">
+                <p className="text-xs font-semibold uppercase text-[#495863]">
                   {t("report.letter.bodyLabel")}
                 </p>
                 <p className="mt-1 whitespace-pre-wrap">
@@ -284,8 +284,8 @@ export default function ReportDetailPage() {
             )}
           </div>
 
-          <div className="mt-5 border-t border-[#E5ECE2] pt-4">
-            <h3 className="mb-2.5 text-sm font-semibold text-[#173B28]">
+          <div className="mt-5 border-t border-white/35 pt-4">
+            <h3 className="mb-2.5 text-sm font-semibold text-[#1E262C]">
               {t("report.evidence.title")}
             </h3>
             <EvidenceAttachmentList
@@ -297,8 +297,8 @@ export default function ReportDetailPage() {
         </section>
 
         {/* Status Timeline */}
-        <section className="rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm">
-          <h2 className="text-base font-bold text-[#173B28]">
+        <section className="glass-card p-6">
+          <h2 className="text-base font-bold text-[#1E262C]">
             {t("report.detail.statusHistory")}
           </h2>
           <div className="mt-4 space-y-3">
@@ -307,16 +307,16 @@ export default function ReportDetailPage() {
                 key={`${entry.changed_at}-${idx}`}
                 className="flex items-start gap-3 text-sm"
               >
-                <Clock size={15} className="mt-1 shrink-0 text-[#2F8F4E]" />
+                <Clock size={15} className="mt-1 shrink-0 text-[#5CE1E6]" />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <ReportStatusBadge status={entry.status} />
-                    <span className="text-xs text-[#607568]">
+                    <span className="text-xs text-[#495863]">
                       {new Date(entry.changed_at).toLocaleString()}
                     </span>
                   </div>
                   {entry.note && (
-                    <p className="mt-1 text-xs text-[#607568]">{entry.note}</p>
+                    <p className="mt-1 text-xs text-[#3D4B56]">{entry.note}</p>
                   )}
                 </div>
               </div>
@@ -327,10 +327,10 @@ export default function ReportDetailPage() {
         {/* Private Reviewer Conversation */}
         <section className="space-y-3">
           <div>
-            <h2 className="text-base font-bold text-[#173B28]">
+            <h2 className="text-base font-bold text-[#1E262C]">
               {t("report.detail.conversationTitle")}
             </h2>
-            <p className="text-xs text-[#607568]">
+            <p className="text-xs text-[#495863]">
               {t("report.detail.conversationSubtitle")}
             </p>
           </div>

@@ -20,6 +20,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { logoutUnified } from "../../api/authApi";
 import { useVoiceRecorder } from "../../context/VoiceRecorderContext";
+import LanguageSwitcher from "../LanguageSwitcher";
 
 type AdminSidebarProps = {
   mobileMenuOpen: boolean;
@@ -114,22 +115,22 @@ export default function AdminSidebar({
       aria-label={t("admin.navigation.sidebar")}
       className={`${
         mobileMenuOpen
-          ? "fixed inset-y-0 left-0 z-50 flex w-[min(18rem,88vw)] shadow-xl"
+          ? "fixed inset-y-0 left-0 z-50 flex w-[min(18rem,88vw)] shadow-2xl"
           : "fixed inset-y-0 left-0 z-30 hidden w-64 lg:flex"
-      } h-screen shrink-0 flex-col overflow-y-auto border-r border-[#DCE9D8] bg-white text-[#173B28]`}
+      } h-screen shrink-0 flex-col overflow-y-auto border-r border-white/40 bg-white/25 text-[#1E262C] backdrop-blur-[20px]`}
     >
       {/* Brand */}
-      <div className="flex items-center justify-between border-b border-[#E5ECE2] px-5 py-6 sm:px-6">
+      <div className="flex items-center justify-between border-b border-white/35 px-5 py-6 sm:px-6">
         <button
           type="button"
           onClick={() => {
             navigate("/admin/dashboard");
             onClose();
           }}
-          className="flex min-w-0 items-center gap-3 rounded-lg text-left focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] focus:ring-offset-2"
+          className="flex min-w-0 items-center gap-3 rounded-2xl text-left"
           aria-label={t("admin.navigation.goToDashboard")}
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/40">
             <img
               src="/safelink-logo.png"
               alt={t("admin.brand.logoAlt")}
@@ -137,10 +138,10 @@ export default function AdminSidebar({
             />
           </span>
           <span className="min-w-0">
-            <span className="block text-xl font-semibold tracking-tight text-[#173B28]">
+            <span className="block text-xl font-bold tracking-tight text-[#1E262C]">
               SafeLink
             </span>
-            <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#718575]">
+            <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#495863]">
               {t("admin.brand.privateSupport")}
             </span>
           </span>
@@ -150,15 +151,15 @@ export default function AdminSidebar({
           type="button"
           onClick={onClose}
           aria-label={t("admin.layout.closeNavigation")}
-          className="ml-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#55705D] transition hover:bg-[#E7F1E3] hover:text-[#176B3A] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] lg:hidden"
+          className="ml-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#3D4B56] transition hover:bg-white/40 hover:text-[#1E262C] lg:hidden"
         >
           <X size={19} aria-hidden="true" />
         </button>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-4 py-7" aria-label={t("admin.navigation.label")}>
-        <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#718575]">
+      <nav className="flex-1 px-4 py-6" aria-label={t("admin.navigation.label")}>
+        <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#495863]">
           {t("admin.navigation.management")}
         </p>
 
@@ -172,22 +173,22 @@ export default function AdminSidebar({
                 to={item.path}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `group flex min-h-12 items-center gap-3 rounded-xl px-3.5 py-3 text-sm transition duration-150 focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] ${
+                  `group flex min-h-11 items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm transition duration-150 ${
                     isActive
-                      ? "bg-[#E7F1E3] font-semibold text-[#176B3A]"
-                      : "font-medium text-[#55705D] hover:bg-[#F3F7F0] hover:text-[#176B3A]"
+                      ? "border border-[#7FFFD4]/70 bg-white/45 font-semibold text-[#1E262C] shadow-[0_0_14px_rgba(92,225,230,0.28)]"
+                      : "font-medium text-[#2D3942] hover:bg-white/30 hover:text-[#1E262C]"
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
                     <Icon
-                      size={19}
+                      size={18}
                       strokeWidth={isActive ? 2.1 : 1.8}
                       className={`shrink-0 ${
                         isActive
-                          ? "text-[#176B3A]"
-                          : "text-[#718575] transition group-hover:text-[#176B3A]"
+                          ? "text-[#1E262C]"
+                          : "text-[#495863] transition group-hover:text-[#1E262C]"
                       }`}
                       aria-hidden="true"
                     />
@@ -195,7 +196,7 @@ export default function AdminSidebar({
                     {isActive && (
                       <ChevronRight
                         size={15}
-                        className="shrink-0 text-[#2F8F4E]"
+                        className="shrink-0 text-[#5CE1E6]"
                         aria-hidden="true"
                       />
                     )}
@@ -208,12 +209,15 @@ export default function AdminSidebar({
       </nav>
 
       {/* Account and logout */}
-      <div className="border-t border-[#E5ECE2] px-4 py-5">
+      <div className="border-t border-white/35 px-4 py-5">
+        <div className="mb-3 sm:hidden">
+          <LanguageSwitcher inline />
+        </div>
         <div className="mb-4 flex items-center gap-2.5 px-3">
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#2F8F4E]" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5CE1E6] shadow-[0_0_8px_#5CE1E6]" />
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[#55705D]">{t("admin.brand.workspace")}</p>
-            <p className="mt-0.5 truncate text-xs text-[#718575]">
+            <p className="text-xs font-medium text-[#2D3942]">{t("admin.brand.workspace")}</p>
+            <p className="mt-0.5 truncate text-xs text-[#495863]">
               {t("admin.navigation.manageSafeLink")}
             </p>
           </div>
@@ -222,13 +226,9 @@ export default function AdminSidebar({
         <button
           type="button"
           onClick={handleLogout}
-          className="group inline-flex min-h-11 w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left text-sm font-medium text-[#55705D] transition hover:bg-[#F3F7F0] hover:text-[#176B3A] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] focus:ring-offset-2"
+          className="glass-pill-secondary w-full gap-2.5 px-4 py-2.5 text-sm font-semibold text-[#1E262C]"
         >
-          <LogOut
-            size={18}
-            className="shrink-0 text-[#718575] transition group-hover:text-[#176B3A]"
-            aria-hidden="true"
-          />
+          <LogOut size={17} aria-hidden="true" />
           {t("admin.navigation.logOut")}
         </button>
       </div>

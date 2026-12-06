@@ -166,21 +166,21 @@ export default function AdminEmergencyContacts() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
       <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <header className="flex flex-col gap-4 border-b border-[#2F8F4E]/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <header className="flex flex-col gap-4 border-b border-white/35 pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F8F4E]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#455A64]">
               {t("admin.navigation.emergencyContacts", {
                 defaultValue: "Urgent Help & Emergency Response",
               })}
             </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#173B28]">
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#1E262C]">
               {t("admin.emergency.title", {
                 defaultValue: "Emergency Sectors & Assistance Requests",
               })}
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-[#176B3A]/75">
+            <p className="mt-2 max-w-2xl text-sm text-[#455A64]">
               {t("admin.emergency.description", {
                 defaultValue:
                   "Configure verified sector phone numbers for the Urgent Help page and respond to incoming survivor assistance notifications.",
@@ -192,7 +192,7 @@ export default function AdminEmergencyContacts() {
             type="button"
             onClick={() => void loadAll()}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#2F8F4E]/25 bg-white px-4 py-2 text-xs font-semibold text-[#173B28] hover:bg-[#E7F1E3]"
+            className="glass-pill-secondary inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#1E262C]"
           >
             <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
             <span>{t("common.refresh", { defaultValue: "Refresh" })}</span>
@@ -202,7 +202,7 @@ export default function AdminEmergencyContacts() {
         {error && (
           <div
             role="alert"
-            className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+            className="glass-subcard mt-6 border-red-300/60 bg-red-50/75 px-4 py-3 text-sm font-medium text-red-800"
           >
             {error}
           </div>
@@ -211,34 +211,34 @@ export default function AdminEmergencyContacts() {
         {statusMessage && (
           <div
             role="status"
-            className="mt-6 flex items-center gap-2 rounded-xl border border-[#2F8F4E]/30 bg-[#E7F1E3] px-4 py-3 text-sm font-medium text-[#173B28]"
+            className="glass-subcard mt-6 flex items-center gap-2 border-[#7FFFD4]/60 px-4 py-3 text-sm font-medium text-[#1E262C]"
           >
-            <Check size={16} className="text-[#2F8F4E]" />
+            <Check size={16} className="text-[#5CE1E6]" />
             <span>{statusMessage}</span>
           </div>
         )}
 
         {loading ? (
-          <div className="flex items-center gap-2 py-14 text-sm text-[#607568]">
-            <Loader2 size={18} className="animate-spin text-[#2F8F4E]" />
+          <div className="flex items-center gap-2 py-14 text-sm text-[#455A64]">
+            <Loader2 size={18} className="animate-spin text-[#5CE1E6]" />
             <span>{t("common.loading")}</span>
           </div>
         ) : (
           <div className="mt-8 space-y-10">
             {/* Incoming Emergency Assistance Notifications */}
-            <section className="rounded-2xl border border-[#DCE8D9] bg-white p-5 shadow-xs sm:p-6">
+            <section className="glass-card p-5 sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-50 text-red-700">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-red-300/60 bg-red-50/75 text-red-700">
                     <BellRing size={18} />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-[#173B28]">
+                    <h2 className="text-lg font-bold text-[#1E262C]">
                       {t("admin.emergency.requestsHeading", {
                         defaultValue: "Incoming Assistance Notifications",
                       })}
                     </h2>
-                    <p className="text-xs text-[#607568]">
+                    <p className="text-xs text-[#455A64]">
                       {t("admin.emergency.requestsCount", {
                         count: requests.length,
                         defaultValue: `${requests.length} total request(s)`,
@@ -249,13 +249,13 @@ export default function AdminEmergencyContacts() {
               </div>
 
               {requests.length === 0 ? (
-                <p className="mt-4 rounded-xl bg-[#FAFBF7] p-4 text-sm text-[#607568]">
+                <p className="glass-subcard mt-4 p-4 text-sm text-[#455A64]">
                   {t("admin.emergency.noRequests", {
                     defaultValue: "No emergency assistance notifications received yet.",
                   })}
                 </p>
               ) : (
-                <div className="mt-4 divide-y divide-[#EEF4EB] rounded-xl border border-[#DCE8D9]">
+                <div className="mt-4 divide-y divide-white/35 overflow-hidden rounded-2xl border border-white/40 bg-white/20">
                   {requests.map((req) => (
                     <div
                       key={req.request_id}
@@ -263,26 +263,26 @@ export default function AdminEmergencyContacts() {
                     >
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-[#176B3A]">
+                          <span className="font-mono text-xs font-bold text-[#1E262C]">
                             {req.request_id}
                           </span>
-                          <span className="rounded-full bg-[#E7F1E3] px-2.5 py-0.5 text-xs font-semibold text-[#176B3A]">
+                          <span className="rounded-full border border-[#7FFFD4]/60 bg-white/45 px-2.5 py-0.5 text-xs font-semibold text-[#1E262C]">
                             {req.sector_name}
                           </span>
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${
                               req.status === "pending"
-                                ? "bg-red-100 text-red-800"
+                                ? "bg-red-100/80 text-red-800"
                                 : req.status === "resolved"
-                                  ? "bg-emerald-100 text-emerald-800"
-                                  : "bg-amber-100 text-amber-800"
+                                  ? "border border-[#7FFFD4]/60 bg-white/50 text-[#1E262C]"
+                                  : "bg-amber-100/80 text-amber-800"
                             }`}
                           >
                             {req.status}
                           </span>
                         </div>
-                        <p className="text-sm text-[#173B28]">{req.message}</p>
-                        <div className="flex flex-wrap gap-4 text-xs text-[#607568]">
+                        <p className="text-sm text-[#1E262C]">{req.message}</p>
+                        <div className="flex flex-wrap gap-4 text-xs text-[#455A64]">
                           {req.location_text && (
                             <span>Location: {req.location_text}</span>
                           )}
@@ -309,7 +309,7 @@ export default function AdminEmergencyContacts() {
                             onClick={() =>
                               void handleUpdateRequest(req.request_id, nextStatus)
                             }
-                            className="rounded-lg border border-[#DCE8D9] bg-[#FAFBF7] px-3 py-1.5 text-xs font-semibold capitalize text-[#173B28] transition hover:bg-[#E7F1E3] disabled:opacity-45"
+                            className="glass-pill-secondary px-3 py-1.5 text-xs font-semibold capitalize text-[#1E262C] disabled:opacity-45"
                           >
                             {nextStatus}
                           </button>
@@ -322,18 +322,18 @@ export default function AdminEmergencyContacts() {
             </section>
 
             {/* Emergency Contact Sectors Configuration */}
-            <section className="rounded-2xl border border-[#DCE8D9] bg-white p-5 shadow-xs sm:p-6">
+            <section className="glass-card p-5 sm:p-6">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
                   <Phone size={18} />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#173B28]">
+                  <h2 className="text-lg font-bold text-[#1E262C]">
                     {t("admin.emergency.contactsHeading", {
                       defaultValue: "Emergency Assistance Sectors",
                     })}
                   </h2>
-                  <p className="text-xs text-[#607568]">
+                  <p className="text-xs text-[#455A64]">
                     {t("admin.emergency.contactsSubtitle", {
                       defaultValue:
                         "Replace placeholder values with verified emergency telephone numbers.",
@@ -349,27 +349,27 @@ export default function AdminEmergencyContacts() {
                   return (
                     <div
                       key={contact.contact_id}
-                      className="space-y-3 rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4"
+                      className="glass-subcard space-y-3 p-4"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-semibold text-[#176B3A]">
+                        <span className="font-mono text-xs font-semibold text-[#1E262C]">
                           {contact.contact_id}
                         </span>
                         {isPlaceholder ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100/80 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
                             <AlertTriangle size={12} />
                             Unconfigured
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E7F1E3] px-2.5 py-0.5 text-[11px] font-semibold text-[#176B3A]">
-                            <ShieldAlert size={12} />
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#7FFFD4]/60 bg-white/50 px-2.5 py-0.5 text-[11px] font-semibold text-[#1E262C]">
+                            <ShieldAlert size={12} className="text-[#5CE1E6]" />
                             Verified
                           </span>
                         )}
                       </div>
 
                       <div>
-                        <label className="mb-1 block text-xs font-semibold text-[#173B28]">
+                        <label className="mb-1 block text-xs font-semibold text-[#1E262C]">
                           Sector Name
                         </label>
                         <input
@@ -382,13 +382,13 @@ export default function AdminEmergencyContacts() {
                               e.target.value,
                             )
                           }
-                          className="w-full rounded-lg border border-[#DCE8D9] bg-white px-3 py-2 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                          className="glass-input w-full px-3 py-2 text-sm text-[#1E262C]"
                         />
                       </div>
 
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div>
-                          <label className="mb-1 block text-xs font-semibold text-[#173B28]">
+                          <label className="mb-1 block text-xs font-semibold text-[#1E262C]">
                             Phone Number
                           </label>
                           <input
@@ -401,11 +401,11 @@ export default function AdminEmergencyContacts() {
                                 e.target.value,
                               )
                             }
-                            className="w-full rounded-lg border border-[#DCE8D9] bg-white px-3 py-2 font-mono text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                            className="glass-input w-full px-3 py-2 font-mono text-sm text-[#1E262C]"
                           />
                         </div>
                         <div>
-                          <label className="mb-1 block text-xs font-semibold text-[#173B28]">
+                          <label className="mb-1 block text-xs font-semibold text-[#1E262C]">
                             Availability
                           </label>
                           <input
@@ -418,13 +418,13 @@ export default function AdminEmergencyContacts() {
                                 e.target.value,
                               )
                             }
-                            className="w-full rounded-lg border border-[#DCE8D9] bg-white px-3 py-2 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                            className="glass-input w-full px-3 py-2 text-sm text-[#1E262C]"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="mb-1 block text-xs font-semibold text-[#173B28]">
+                        <label className="mb-1 block text-xs font-semibold text-[#1E262C]">
                           Short Description
                         </label>
                         <input
@@ -437,12 +437,12 @@ export default function AdminEmergencyContacts() {
                               e.target.value,
                             )
                           }
-                          className="w-full rounded-lg border border-[#DCE8D9] bg-white px-3 py-2 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                          className="glass-input w-full px-3 py-2 text-sm text-[#1E262C]"
                         />
                       </div>
 
                       <div className="flex items-center justify-between pt-1">
-                        <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#173B28]">
+                        <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#1E262C]">
                           <input
                             type="checkbox"
                             checked={contact.active !== false}
@@ -453,7 +453,7 @@ export default function AdminEmergencyContacts() {
                                 e.target.checked,
                               )
                             }
-                            className="h-4 w-4 accent-[#2F8F4E]"
+                            className="h-4 w-4 accent-[#1E262C]"
                           />
                           <span>Active</span>
                         </label>
@@ -462,7 +462,7 @@ export default function AdminEmergencyContacts() {
                           type="button"
                           disabled={savingId === contact.contact_id}
                           onClick={() => void handleSaveContact(contact)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#2F8F4E] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#176B3A] disabled:opacity-60"
+                          className="glass-pill-glow inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold disabled:opacity-60"
                         >
                           {savingId === contact.contact_id ? (
                             <Loader2 size={14} className="animate-spin" />

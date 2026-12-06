@@ -1,15 +1,22 @@
 import { useTranslation } from "react-i18next";
+import { LogOut } from "lucide-react";
 import { useVoiceRecorder } from "../context/VoiceRecorderContext";
 
 interface QuickExitProps {
   onExit?: () => void;
+  inline?: boolean;
+  className?: string;
 }
 
 export function executeQuickExit(): void {
   window.location.replace("https://www.google.com");
 }
 
-export default function QuickExit({ onExit }: QuickExitProps = {}) {
+export default function QuickExit({
+  onExit,
+  inline = false,
+  className = "",
+}: QuickExitProps = {}) {
   const { t } = useTranslation();
   const { cancelRecording } = useVoiceRecorder();
 
@@ -31,15 +38,11 @@ export default function QuickExit({ onExit }: QuickExitProps = {}) {
       type="button"
       onClick={handleQuickExit}
       aria-label={t("quickExit")}
-      className="fixed right-5 top-5 z-50 flex items-center gap-2 border border-[#a79093] bg-[#f7f5f6] px-4 py-2.5 text-sm font-semibold text-[#3e1919] shadow-sm transition hover:border-[#3e1919] hover:bg-[#f0e2d6] focus:outline-none focus:ring-2 focus:ring-[#a79093] focus:ring-offset-2"
+      className={`${
+        inline ? "relative" : "fixed right-5 top-5 z-50"
+      } glass-dark-pill min-h-[44px] gap-2 px-5 py-2.5 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CE1E6] focus-visible:ring-offset-2 ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className="text-lg leading-none text-[#3e1919]"
-      >
-        ×
-      </span>
-
+      <LogOut size={15} aria-hidden="true" className="text-[#7FFFD4]" />
       <span>{t("quickExit")}</span>
     </button>
   );

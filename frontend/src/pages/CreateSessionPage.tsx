@@ -189,26 +189,20 @@ function CreateSessionPage({
     }
   };
 
-  const inputClass =
-    "w-full rounded-xl border border-[#2F8F4E]/25 bg-[#FAFBF7] px-4 py-2.5 text-sm text-[#173B28] outline-none transition placeholder:text-[#91A197] focus:border-[#2F8F4E] focus:bg-white focus:ring-2 focus:ring-[#2F8F4E]/15";
+  const inputClass = "glass-input w-full px-4 py-2.5 text-sm";
 
   return (
-    <main
-      className="fixed inset-0 flex items-center justify-center overflow-y-auto bg-[#FAFBF7] bg-cover bg-center bg-no-repeat px-4 py-14"
-      style={{
-        backgroundImage: "url('/safelink-login-bg.png')",
-      }}
-    >
+    <main className="fixed inset-0 flex items-center justify-center overflow-y-auto bg-transparent px-4 py-14">
       <button
         type="button"
         onClick={() => (step === "choose" ? onBack() : resetFormState("choose"))}
-        className="fixed left-4 top-4 z-20 flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-2 text-sm font-medium text-[#173B28] shadow-sm backdrop-blur-sm transition hover:bg-white sm:left-6 sm:top-6"
+        className="glass-pill-secondary fixed left-4 top-4 z-20 gap-2 px-4 py-2 text-sm sm:left-6 sm:top-6"
       >
         <ArrowLeft size={17} />
         {t("back")}
       </button>
 
-      <div className="relative z-10 my-auto w-full max-w-[680px] rounded-3xl border border-white/70 bg-white/95 px-6 py-6 shadow-xl backdrop-blur-sm sm:px-8 sm:py-7">
+      <div className="glass-card-elevated relative z-10 my-auto w-full max-w-[680px] px-6 py-7 sm:px-9 sm:py-8">
         <div className="flex h-[54px] items-center justify-center">
           <img
             src="/safelink-logo.png"
@@ -220,33 +214,33 @@ function CreateSessionPage({
         {step === "choose" && (
           <div>
             <div className="mt-2 text-center">
-              <h1 className="text-2xl font-bold tracking-tight text-[#173B28]">
+              <h1 className="text-2xl font-bold tracking-tight text-[#1E262C]">
                 {t("auth.register.chooseTitle")}
               </h1>
-              <p className="mx-auto mt-1.5 max-w-md text-sm text-[#5B6F62]">
+              <p className="mx-auto mt-1.5 max-w-md text-sm text-[#495863]">
                 {t("auth.register.chooseSubtitle")}
               </p>
             </div>
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
               {/* Card A: Anonymous User */}
               <button
                 type="button"
                 onClick={() => resetFormState("anonymous")}
-                className="group flex flex-col justify-between rounded-2xl border border-[#2F8F4E]/25 bg-[#FAFBF7] p-5 text-left transition hover:border-[#2F8F4E] hover:bg-[#E7F1E3]/60 focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+                className="glass-subcard group flex flex-col justify-between p-6 text-left transition hover:border-[#5CE1E6] hover:bg-white/45"
               >
                 <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A] transition group-hover:bg-[#2F8F4E] group-hover:text-white">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#7FFFD4]/50 bg-white/45 text-[#1E262C] transition group-hover:bg-[#1E262C] group-hover:text-[#7FFFD4]">
                     <Shield size={21} />
                   </div>
-                  <h2 className="mt-4 text-lg font-bold text-[#173B28]">
+                  <h2 className="mt-4 text-lg font-bold text-[#1E262C]">
                     {t("auth.register.anonymousCardTitle")}
                   </h2>
-                  <p className="mt-2 text-sm leading-5 text-[#5B6F62]">
+                  <p className="mt-2 text-sm leading-5 text-[#495863]">
                     {t("auth.register.anonymousCardDescription")}
                   </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#176B3A]">
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#1E262C]">
                   {t("auth.register.chooseAnonymous")} →
                 </span>
               </button>
@@ -255,31 +249,31 @@ function CreateSessionPage({
               <button
                 type="button"
                 onClick={() => resetFormState("confidential")}
-                className="group flex flex-col justify-between rounded-2xl border border-[#2F8F4E]/25 bg-[#FAFBF7] p-5 text-left transition hover:border-[#2F8F4E] hover:bg-[#E7F1E3]/60 focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+                className="glass-subcard group flex flex-col justify-between p-6 text-left transition hover:border-[#5CE1E6] hover:bg-white/45"
               >
                 <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A] transition group-hover:bg-[#2F8F4E] group-hover:text-white">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#7FFFD4]/50 bg-white/45 text-[#1E262C] transition group-hover:bg-[#1E262C] group-hover:text-[#7FFFD4]">
                     <UserCheck size={21} />
                   </div>
-                  <h2 className="mt-4 text-lg font-bold text-[#173B28]">
+                  <h2 className="mt-4 text-lg font-bold text-[#1E262C]">
                     {t("auth.register.confidentialCardTitle")}
                   </h2>
-                  <p className="mt-2 text-sm leading-5 text-[#5B6F62]">
+                  <p className="mt-2 text-sm leading-5 text-[#495863]">
                     {t("auth.register.confidentialCardDescription")}
                   </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#176B3A]">
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#1E262C]">
                   {t("auth.register.chooseConfidential")} →
                 </span>
               </button>
             </div>
 
-            <div className="mt-6 text-center text-xs text-[#5B6F62]">
+            <div className="mt-6 text-center text-xs text-[#495863]">
               {t("auth.register.alreadyHaveAccount")}{" "}
               <button
                 type="button"
                 onClick={() => navigate("/login")}
-                className="font-semibold text-[#176B3A] hover:underline"
+                className="font-semibold text-[#1E262C] hover:underline"
               >
                 {t("auth.login.loginButton")}
               </button>
@@ -290,10 +284,10 @@ function CreateSessionPage({
         {step === "anonymous" && (
           <form onSubmit={handleAnonymousSubmit} className="mt-3 space-y-4">
             <div className="text-center">
-              <h1 className="text-2xl font-bold text-[#173B28]">
+              <h1 className="text-2xl font-bold text-[#1E262C]">
                 {t("auth.register.anonymousFormTitle")}
               </h1>
-              <p className="mt-1 text-sm text-[#5B6F62]">
+              <p className="mt-1 text-sm text-[#495863]">
                 {t("auth.register.anonymousFormSubtitle")}
               </p>
             </div>
@@ -301,7 +295,7 @@ function CreateSessionPage({
             <div>
               <label
                 htmlFor="anon-language"
-                className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
               >
                 {t("chooseLanguage")}
               </label>
@@ -321,7 +315,7 @@ function CreateSessionPage({
             <div>
               <label
                 htmlFor="anon-password"
-                className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
               >
                 {t("auth.fields.password")}
               </label>
@@ -340,12 +334,12 @@ function CreateSessionPage({
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={t(showPassword ? "login.hide" : "login.show")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6B7F72] hover:text-[#176B3A]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#495863] hover:text-[#1E262C]"
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
-              <p className="mt-1 text-xs text-[#6B7F72]">
+              <p className="mt-1 text-xs text-[#495863]">
                 {t("auth.fields.passwordHint")}
               </p>
             </div>
@@ -353,7 +347,7 @@ function CreateSessionPage({
             <div>
               <label
                 htmlFor="anon-confirm-password"
-                className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
               >
                 {t("auth.fields.confirmPassword")}
               </label>
@@ -369,14 +363,14 @@ function CreateSessionPage({
               />
             </div>
 
-            <div className="rounded-xl border border-[#2F8F4E]/20 bg-[#E7F1E3]/70 px-3.5 py-2.5 text-xs leading-5 text-[#365844]">
+            <div className="glass-subcard px-3.5 py-2.5 text-xs leading-5 text-[#2D3942]">
               {t("auth.register.anonymousHonestWarning")}
             </div>
 
             {errorMessage && (
               <div
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+                className="rounded-xl border border-red-200 bg-red-50/85 px-3 py-2 text-xs text-red-700"
               >
                 {errorMessage}
               </div>
@@ -385,7 +379,7 @@ function CreateSessionPage({
             <button
               type="submit"
               disabled={isCreating}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2F8F4E] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-60"
+              className="glass-pill-glow w-full gap-2 px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isCreating ? (
                 <>
@@ -402,24 +396,24 @@ function CreateSessionPage({
         {step === "confidential" && (
           <form onSubmit={handleConfidentialSubmit} className="mt-3 space-y-4">
             <div className="text-center">
-              <h1 className="text-2xl font-bold text-[#173B28]">
+              <h1 className="text-2xl font-bold text-[#1E262C]">
                 {t("auth.register.confidentialFormTitle")}
               </h1>
-              <p className="mt-1 text-sm text-[#5B6F62]">
+              <p className="mt-1 text-sm text-[#495863]">
                 {t("auth.register.confidentialFormSubtitle")}
               </p>
             </div>
 
-            <div className="flex items-start gap-2.5 rounded-xl border border-[#2F8F4E]/20 bg-[#E7F1E3]/70 px-3.5 py-2.5 text-xs leading-5 text-[#365844]">
-              <Lock size={15} className="mt-0.5 shrink-0 text-[#176B3A]" />
+            <div className="glass-subcard flex items-start gap-2.5 px-3.5 py-2.5 text-xs leading-5 text-[#2D3942]">
+              <Lock size={15} className="mt-0.5 shrink-0 text-[#1E262C]" />
               <span>{t("auth.register.confidentialPrivacyNote")}</span>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3.5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="conf-name"
-                  className="mb-1 block text-xs font-semibold text-[#173B28]"
+                  className="mb-1 block text-xs font-semibold text-[#1E262C]"
                 >
                   {t("auth.confidential.name")} ({t("sessionForm.optional")})
                 </label>
@@ -436,7 +430,7 @@ function CreateSessionPage({
               <div>
                 <label
                   htmlFor="conf-age"
-                  className="mb-1 block text-xs font-semibold text-[#173B28]"
+                  className="mb-1 block text-xs font-semibold text-[#1E262C]"
                 >
                   {t("auth.confidential.age")} ({t("sessionForm.optional")})
                 </label>
@@ -455,7 +449,7 @@ function CreateSessionPage({
               <div>
                 <label
                   htmlFor="conf-gender"
-                  className="mb-1 block text-xs font-semibold text-[#173B28]"
+                  className="mb-1 block text-xs font-semibold text-[#1E262C]"
                 >
                   {t("auth.confidential.gender")} ({t("sessionForm.optional")})
                 </label>
@@ -488,7 +482,7 @@ function CreateSessionPage({
               <div>
                 <label
                   htmlFor="conf-language"
-                  className="mb-1 block text-xs font-semibold text-[#173B28]"
+                  className="mb-1 block text-xs font-semibold text-[#1E262C]"
                 >
                   {t("chooseLanguage")}
                 </label>
@@ -508,7 +502,7 @@ function CreateSessionPage({
               <div>
                 <label
                   htmlFor="conf-email"
-                  className="mb-1 block text-xs font-semibold text-[#173B28]"
+                  className="mb-1 block text-xs font-semibold text-[#1E262C]"
                 >
                   {t("auth.confidential.email")} ({t("sessionForm.optional")})
                 </label>
@@ -525,7 +519,7 @@ function CreateSessionPage({
               <div>
                 <label
                   htmlFor="conf-phone"
-                  className="mb-1 block text-xs font-semibold text-[#173B28]"
+                  className="mb-1 block text-xs font-semibold text-[#1E262C]"
                 >
                   {t("auth.confidential.phone")} ({t("sessionForm.optional")})
                 </label>
@@ -541,15 +535,15 @@ function CreateSessionPage({
             </div>
 
             {/* Safe contact preferences */}
-            <div className="rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#176B3A]">
+            <div className="glass-subcard p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1E262C]">
                 {t("auth.confidential.safeContactTitle")}
               </p>
 
               <div className="mt-3">
                 <label
                   htmlFor="conf-method"
-                  className="mb-1 block text-xs font-semibold text-[#173B28]"
+                  className="mb-1 block text-xs font-semibold text-[#1E262C]"
                 >
                   {t("auth.confidential.preferredMethod")}
                 </label>
@@ -580,41 +574,41 @@ function CreateSessionPage({
               </div>
 
               <div className="mt-3 grid gap-2 sm:grid-cols-3">
-                <label className="flex items-center gap-2 text-xs text-[#173B28]">
+                <label className="flex items-center gap-2 text-xs text-[#1E262C]">
                   <input
                     type="checkbox"
                     checked={safeToCall}
                     onChange={(e) => setSafeToCall(e.target.checked)}
-                    className="h-4 w-4 accent-[#2F8F4E]"
+                    className="h-4 w-4 accent-[#1E262C]"
                   />
                   {t("auth.confidential.safeToCall")}
                 </label>
-                <label className="flex items-center gap-2 text-xs text-[#173B28]">
+                <label className="flex items-center gap-2 text-xs text-[#1E262C]">
                   <input
                     type="checkbox"
                     checked={safeToLeaveMessage}
                     onChange={(e) => setSafeToLeaveMessage(e.target.checked)}
-                    className="h-4 w-4 accent-[#2F8F4E]"
+                    className="h-4 w-4 accent-[#1E262C]"
                   />
                   {t("auth.confidential.safeToLeaveMessage")}
                 </label>
-                <label className="flex items-center gap-2 text-xs text-[#173B28]">
+                <label className="flex items-center gap-2 text-xs text-[#1E262C]">
                   <input
                     type="checkbox"
                     checked={doNotContact}
                     onChange={(e) => setDoNotContact(e.target.checked)}
-                    className="h-4 w-4 accent-[#2F8F4E]"
+                    className="h-4 w-4 accent-[#1E262C]"
                   />
                   {t("auth.confidential.doNotContact")}
                 </label>
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3.5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="conf-password"
-                  className="mb-1 block text-xs font-semibold text-[#173B28]"
+                  className="mb-1 block text-xs font-semibold text-[#1E262C]"
                 >
                   {t("auth.fields.password")}
                 </label>
@@ -633,7 +627,7 @@ function CreateSessionPage({
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={t(showPassword ? "login.hide" : "login.show")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#6B7F72] hover:text-[#176B3A]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#495863] hover:text-[#1E262C]"
                   >
                     {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                   </button>
@@ -643,7 +637,7 @@ function CreateSessionPage({
               <div>
                 <label
                   htmlFor="conf-confirm-password"
-                  className="mb-1 block text-xs font-semibold text-[#173B28]"
+                  className="mb-1 block text-xs font-semibold text-[#1E262C]"
                 >
                   {t("auth.fields.confirmPassword")}
                 </label>
@@ -660,14 +654,14 @@ function CreateSessionPage({
               </div>
             </div>
 
-            <p className="text-xs text-[#6B7F72]">
+            <p className="text-xs text-[#495863]">
               {t("auth.fields.passwordHint")}
             </p>
 
             {errorMessage && (
               <div
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+                className="rounded-xl border border-red-200 bg-red-50/85 px-3 py-2 text-xs text-red-700"
               >
                 {errorMessage}
               </div>
@@ -676,7 +670,7 @@ function CreateSessionPage({
             <button
               type="submit"
               disabled={isCreating}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2F8F4E] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-60"
+              className="glass-pill-glow w-full gap-2 px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isCreating ? (
                 <>

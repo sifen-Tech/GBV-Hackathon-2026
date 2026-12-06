@@ -5,7 +5,6 @@ import {
   MessageSquare,
   MessageCircle,
   Diamond,
-  
   User,
   LogOut,
   X,
@@ -13,6 +12,7 @@ import {
 import { useVoiceRecorder } from "../../context/VoiceRecorderContext";
 import { clearVoiceNoticeForRole } from "../voice/VoiceNoticeModal";
 import { logoutUnified } from "../../api/authApi";
+import LanguageSwitcher from "../LanguageSwitcher";
 
 type AdvisorSidebarProps = {
   mobileMenuOpen: boolean;
@@ -41,7 +41,6 @@ const navigationLinks = [
     path: "/advisor/awareness",
     icon: Diamond,
   },
-
   {
     label: "profile",
     path: "/advisor/profile",
@@ -68,21 +67,21 @@ export default function AdvisorSidebar({
   return (
     <aside
       aria-label={t("advisorPortal.sidebar.navigation")}
-      className={`fixed inset-y-0 left-0 z-50 h-screen flex-col overflow-y-auto border-r border-[#DCE8D9] bg-white px-4 py-6 transition-transform duration-200 lg:w-[230px] lg:translate-x-0 ${
+      className={`fixed inset-y-0 left-0 z-50 h-screen flex-col overflow-y-auto border-r border-white/40 bg-white/25 px-4 py-6 backdrop-blur-[20px] transition-transform duration-200 lg:w-[248px] lg:translate-x-0 ${
         mobileMenuOpen
-          ? "flex w-[min(85vw,300px)] shadow-xl lg:w-[230px]"
-          : "hidden w-[230px] lg:flex"
+          ? "flex w-[min(85vw,300px)] shadow-2xl lg:w-[248px]"
+          : "hidden w-[248px] lg:flex"
       }`}
     >
       {/* SafeLink logo and brand */}
-      <div className="mb-8 px-2 pt-1">
+      <div className="mb-7 px-2 pt-1">
         <button
           type="button"
           onClick={() => {
             navigate("/advisor/dashboard");
             onClose();
           }}
-          className="flex items-center gap-3 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8F4E] focus-visible:ring-offset-2"
+          className="flex items-center gap-3 rounded-2xl text-left"
           aria-label={t("advisorPortal.sidebar.goToDashboard")}
         >
           <img
@@ -92,22 +91,22 @@ export default function AdvisorSidebar({
           />
 
           <span className="min-w-0">
-            <span className="block text-[19px] font-bold leading-none text-[#173B28]">
+            <span className="block text-[19px] font-bold leading-none text-[#1E262C]">
               SafeLink
             </span>
-            <span className="mt-1.5 block text-[8px] font-semibold tracking-[0.18em] text-[#7B8F82]">
+            <span className="mt-1.5 block text-[8px] font-semibold tracking-[0.18em] text-[#495863]">
               {t("advisorPortal.common.privateSupport")}
             </span>
           </span>
         </button>
       </div>
 
-      <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A9A90]">
+      <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#495863]">
         {t("advisorPortal.sidebar.yourSpace")}
       </p>
 
       {/* Navigation */}
-      <nav className="flex-1 space-y-1" aria-label={t("advisorPortal.sidebar.menu")}>
+      <nav className="flex-1 space-y-1.5" aria-label={t("advisorPortal.sidebar.menu")}>
         {navigationLinks.map((link) => {
           const Icon = link.icon;
 
@@ -118,10 +117,10 @@ export default function AdvisorSidebar({
               end={link.end ?? false}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8F4E] ${
+                `flex min-h-[44px] w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm transition-colors ${
                   isActive
-                    ? "bg-[#E7F1E3] font-semibold text-[#176B3A]"
-                    : "text-[#607568] hover:bg-[#F4F7F2] hover:text-[#173B28]"
+                    ? "border border-[#7FFFD4]/70 bg-white/45 font-semibold text-[#1E262C] shadow-[0_0_14px_rgba(92,225,230,0.28)]"
+                    : "text-[#2D3942] hover:bg-white/30 hover:text-[#1E262C]"
                 }`
               }
             >
@@ -133,18 +132,21 @@ export default function AdvisorSidebar({
       </nav>
 
       {/* Session note and logout */}
-      <div className="mt-8 border-t border-[#E4ECE2] pt-4">
-        <div className="mb-3 flex items-center gap-2 px-3 text-xs text-[#607568]">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-[#2F8F4E]" />
+      <div className="mt-8 border-t border-white/35 pt-4">
+        <div className="mb-3 sm:hidden">
+          <LanguageSwitcher inline />
+        </div>
+        <div className="mb-3 flex items-center gap-2 px-3 text-xs text-[#3D4B56]">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5CE1E6] shadow-[0_0_8px_#5CE1E6]" />
           {t("advisorPortal.sidebar.workspace")}
         </div>
 
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-[#607568] transition-colors hover:bg-[#F4F7F2] hover:text-[#173B28] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8F4E]"
+          className="glass-pill-secondary w-full gap-2.5 px-4 py-2.5 text-sm font-semibold text-[#1E262C]"
         >
-          <LogOut size={18} strokeWidth={1.8} />
+          <LogOut size={17} strokeWidth={1.8} />
           <span>{t("advisorPortal.sidebar.logout")}</span>
         </button>
       </div>
@@ -154,7 +156,7 @@ export default function AdvisorSidebar({
         type="button"
         onClick={onClose}
         aria-label={t("advisorPortal.sidebar.closeNavigation")}
-        className="absolute right-3 top-3 rounded-lg p-2 text-[#607568] transition hover:bg-[#F4F7F2] hover:text-[#173B28] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8F4E] lg:hidden"
+        className="absolute right-3 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#3D4B56] transition hover:bg-white/40 hover:text-[#1E262C] lg:hidden"
       >
         <X size={18} />
       </button>

@@ -80,7 +80,7 @@ export default function ReportInjusticePage() {
   }
 
   return (
-    <main className="civic-scope min-h-screen bg-[#FAFBF7] px-4 py-8 text-[#173B28] sm:px-6 lg:px-10">
+    <main className="civic-scope min-h-screen bg-transparent px-4 py-8 text-[#1E262C] sm:px-6 lg:px-10">
       <div className="mx-auto max-w-3xl">
         <nav
           aria-label="Civic navigation"
@@ -88,65 +88,65 @@ export default function ReportInjusticePage() {
         >
           <Link
             to={getAuthRole() === "survivor" ? "/user/dashboard" : "/"}
-            className="inline-flex min-h-[44px] items-center rounded-xl border border-[#DCE9D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#176B3A] hover:bg-[#E7F1E3] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+            className="glass-pill-secondary min-h-[44px] px-4 py-2 text-xs"
           >
             &larr; {t("member4.nav.backHome")}
           </Link>
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/report-injustice/status"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#DCE9D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#176B3A] hover:bg-[#E7F1E3] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+              className="glass-pill-secondary min-h-[44px] gap-1.5 px-4 py-2 text-xs"
             >
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
               {t("member4.report.checkStatusLink")}
             </Link>
             <Link
               to="/justice"
-              className="inline-flex min-h-[44px] items-center rounded-xl border border-[#DCE9D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#176B3A] hover:bg-[#E7F1E3] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+              className="glass-pill-secondary min-h-[44px] px-4 py-2 text-xs"
             >
               {t("member4.report.justiceLink")}
             </Link>
           </div>
         </nav>
 
-        <section className="overflow-hidden rounded-2xl border-2 border-[#DCE9D8] bg-white">
-          <div className="h-1.5 bg-[#2F8F4E]" />
+        <section className="glass-card overflow-hidden">
+          <div className="h-1 bg-gradient-to-r from-[#7FFFD4] to-[#5CE1E6]" />
           <div className="p-6 sm:p-8">
             <div className="flex items-start gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C8DDC2] bg-[#E7F1E3] text-[#176B3A]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
                 <ShieldCheck className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
-                <h1 className="text-2xl font-semibold text-[#173B28]">
+                <h1 className="text-2xl font-semibold text-[#1E262C]">
                   {t("member4.report.title")}
                 </h1>
-                <p className="mt-1 text-sm leading-6 text-[#55705D]">
+                <p className="mt-1 text-sm leading-6 text-[#3D4B56]">
                   {t("member4.report.subtitle")}
                 </p>
               </div>
             </div>
 
             {submittedRef && (
-              <div className="mt-6 rounded-xl border-2 border-[#2F8F4E] bg-[#E7F1E3] p-5">
+              <div className="glass-subcard mt-6 border-[#7FFFD4]/70 p-5">
                 <div className="flex items-start gap-3">
                   <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#176B3A]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#5CE1E6]"
                     aria-hidden="true"
                   />
                   <div>
-                    <h2 className="font-semibold text-[#173B28]">
+                    <h2 className="font-semibold text-[#1E262C]">
                       {t("member4.report.successTitle")}
                     </h2>
-                    <p className="mt-1 text-sm text-[#244C33]">
+                    <p className="mt-1 text-sm text-[#3D4B56]">
                       {t("member4.report.successBody")}
                     </p>
-                    <p className="mt-2 inline-block rounded-lg border border-[#C8DDC2] bg-white px-3 py-1.5 font-mono text-base font-bold text-[#176B3A]">
+                    <p className="mt-2 inline-block rounded-xl border border-white/50 bg-white/55 px-3 py-1.5 font-mono text-base font-bold text-[#1E262C]">
                       {submittedRef}
                     </p>
                     <div className="mt-3">
                       <Link
                         to={`/report-injustice/status?ref=${encodeURIComponent(submittedRef)}`}
-                        className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#176B3A] underline focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+                        className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#1E262C] underline"
                       >
                         {t("member4.report.trackNow")}
                       </Link>
@@ -159,7 +159,7 @@ export default function ReportInjusticePage() {
             {error && (
               <div
                 role="alert"
-                className="mt-5 flex items-start gap-2 rounded-xl border-2 border-[#E8CFC5] bg-[#FFF7F3] px-4 py-3 text-sm text-[#844431]"
+                className="mt-5 flex items-start gap-2 rounded-2xl border border-red-300/70 bg-red-50/80 px-4 py-3 text-sm text-red-900"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{error}</span>
@@ -171,7 +171,7 @@ export default function ReportInjusticePage() {
                 <div>
                   <label
                     htmlFor="civic-category"
-                    className="block text-sm font-medium text-[#173B28]"
+                    className="block text-sm font-medium text-[#1E262C]"
                   >
                     {t("member4.report.categoryLabel")}
                   </label>
@@ -181,7 +181,7 @@ export default function ReportInjusticePage() {
                     onChange={(e) =>
                       setCategory(e.target.value as CivicReportCategory)
                     }
-                    className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3.5 py-2.5 text-sm text-[#173B28] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+                    className="glass-input mt-1.5 min-h-[44px] w-full px-3.5 py-2.5 text-sm"
                   >
                     {CIVIC_REPORT_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -194,7 +194,7 @@ export default function ReportInjusticePage() {
                 <div>
                   <label
                     htmlFor="civic-date"
-                    className="block text-sm font-medium text-[#173B28]"
+                    className="block text-sm font-medium text-[#1E262C]"
                   >
                     {t("member4.report.dateLabel")}
                   </label>
@@ -204,7 +204,7 @@ export default function ReportInjusticePage() {
                     required
                     value={incidentDate}
                     onChange={(e) => setIncidentDate(e.target.value)}
-                    className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3.5 py-2.5 text-sm text-[#173B28] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+                    className="glass-input mt-1.5 min-h-[44px] w-full px-3.5 py-2.5 text-sm"
                   />
                 </div>
               </div>
@@ -212,7 +212,7 @@ export default function ReportInjusticePage() {
               <div>
                 <label
                   htmlFor="civic-region"
-                  className="block text-sm font-medium text-[#173B28]"
+                  className="block text-sm font-medium text-[#1E262C]"
                 >
                   {t("member4.report.regionLabel")}
                 </label>
@@ -224,14 +224,14 @@ export default function ReportInjusticePage() {
                   placeholder={t("member4.report.regionPlaceholder")}
                   value={region}
                   onChange={(e) => setRegion(e.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3.5 py-2.5 text-sm text-[#173B28] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+                  className="glass-input mt-1.5 min-h-[44px] w-full px-3.5 py-2.5 text-sm"
                 />
               </div>
 
               <div className="space-y-2">
                 <label
                   htmlFor="civic-description"
-                  className="block text-sm font-medium text-[#173B28]"
+                  className="block text-sm font-medium text-[#1E262C]"
                 >
                   {t("member4.report.descriptionLabel")}
                 </label>
@@ -244,7 +244,7 @@ export default function ReportInjusticePage() {
                   placeholder={t("member4.report.descriptionPlaceholder")}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3.5 py-2.5 text-sm text-[#173B28] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+                  className="glass-input w-full px-3.5 py-2.5 text-sm"
                 />
                 <DictationButton
                   value={description}
@@ -254,11 +254,11 @@ export default function ReportInjusticePage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#173B28]">
+                <label className="block text-sm font-medium text-[#1E262C]">
                   {t("member4.report.evidenceLabel")}
                 </label>
-                <label className="mt-1.5 flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-[#C8DDC2] bg-[#FAFBF7] px-4 py-3 text-sm text-[#55705D] hover:bg-[#E7F1E3]">
-                  <FileUp className="h-5 w-5 shrink-0 text-[#176B3A]" aria-hidden="true" />
+                <label className="glass-subcard mt-1.5 flex min-h-[44px] cursor-pointer items-center gap-3 border-dashed px-4 py-3 text-sm text-[#3D4B56] hover:bg-white/45">
+                  <FileUp className="h-5 w-5 shrink-0 text-[#1E262C]" aria-hidden="true" />
                   <span className="truncate">
                     {file ? file.name : t("member4.report.evidenceChoose")}
                   </span>
@@ -271,19 +271,19 @@ export default function ReportInjusticePage() {
                 </label>
               </div>
 
-              <label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] p-4">
+              <label className="glass-subcard flex min-h-[44px] cursor-pointer items-start gap-3 p-4">
                 <input
                   type="checkbox"
                   checked={anonymous}
                   onChange={(e) => setAnonymous(e.target.checked)}
-                  className="mt-1 h-5 w-5 rounded border-[#C8DDC2] text-[#2F8F4E] focus:ring-[#2F8F4E]"
+                  className="mt-1 h-5 w-5 rounded accent-[#1E262C]"
                 />
-                <span className="text-sm text-[#244C33]">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#173B28]">
-                    <Lock className="h-3.5 w-3.5 text-[#176B3A]" aria-hidden="true" />
+                <span className="text-sm text-[#2D3942]">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#1E262C]">
+                    <Lock className="h-3.5 w-3.5 text-[#1E262C]" aria-hidden="true" />
                     {t("member4.report.anonymousTitle")}
                   </span>
-                  <span className="mt-0.5 block text-xs text-[#55705D]">
+                  <span className="mt-0.5 block text-xs text-[#495863]">
                     {t("member4.report.anonymousHelp")}
                   </span>
                 </span>
@@ -292,7 +292,7 @@ export default function ReportInjusticePage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="civic-btn civic-btn-primary w-full px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] focus:ring-offset-2"
+                className="civic-btn civic-btn-primary w-full px-5 py-3 text-sm"
               >
                 {submitting
                   ? t("member4.report.submittingBtn")

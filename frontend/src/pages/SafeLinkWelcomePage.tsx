@@ -17,24 +17,24 @@ export default function SafeLinkWelcomePage() {
     : "/support";
 
   return (
-    <main className="flex min-h-[100dvh] items-center justify-center bg-[#FAFBF7] px-4 pt-8 pb-24 text-[#173B28] sm:px-6 sm:py-12">
+    <main className="flex min-h-[100dvh] items-center justify-center bg-transparent px-4 pt-10 pb-24 text-[#1E262C] sm:px-6 sm:py-12">
       <section
         aria-labelledby="safelink-welcome-title"
-        className="w-full max-w-lg rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm sm:p-9"
+        className="glass-card-elevated w-full max-w-lg p-7 sm:p-10"
       >
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#E7F1E3] text-[#2F8F4E]">
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
             <ShieldCheck size={22} aria-hidden="true" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F8F4E]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#3D4B56]">
               {t("safelinkWelcome.eyebrow", {
                 defaultValue: "Private Support Space",
               })}
             </p>
             <h1
               id="safelink-welcome-title"
-              className="text-2xl font-semibold tracking-tight text-[#173B28]"
+              className="text-2xl font-bold tracking-tight text-[#1E262C]"
             >
               {t("safelinkWelcome.title", {
                 defaultValue: "Welcome to SafeLink",
@@ -43,18 +43,18 @@ export default function SafeLinkWelcomePage() {
           </div>
         </div>
 
-        <p className="mt-4 text-sm leading-6 text-[#607568] sm:text-base sm:leading-7">
+        <p className="mt-5 text-sm leading-7 text-[#3D4B56] sm:text-base sm:leading-7">
           {t("safelinkWelcome.description", {
             defaultValue:
               "SafeLink offers a private space to read trusted awareness resources or access confidential support services at your own pace.",
           })}
         </p>
 
-        <ul className="mt-5 space-y-2.5 rounded-2xl border border-[#E7F1E3] bg-[#FAFBF7] p-4 text-xs leading-5 text-[#496253] sm:text-sm">
+        <ul className="glass-subcard mt-6 space-y-3 p-4.5 text-xs leading-5 text-[#2D3942] sm:text-sm">
           <li className="flex items-start gap-2.5">
             <BookOpen
               size={16}
-              className="mt-0.5 shrink-0 text-[#2F8F4E]"
+              className="mt-0.5 shrink-0 text-[#1E262C]"
               aria-hidden="true"
             />
             <span>
@@ -67,7 +67,7 @@ export default function SafeLinkWelcomePage() {
           <li className="flex items-start gap-2.5">
             <HeartHandshake
               size={16}
-              className="mt-0.5 shrink-0 text-[#2F8F4E]"
+              className="mt-0.5 shrink-0 text-[#1E262C]"
               aria-hidden="true"
             />
             <span>
@@ -80,7 +80,7 @@ export default function SafeLinkWelcomePage() {
           <li className="flex items-start gap-2.5">
             <Lock
               size={16}
-              className="mt-0.5 shrink-0 text-[#2F8F4E]"
+              className="mt-0.5 shrink-0 text-[#1E262C]"
               aria-hidden="true"
             />
             <span>
@@ -92,18 +92,18 @@ export default function SafeLinkWelcomePage() {
           </li>
         </ul>
 
-        <div className="mt-6 flex flex-col gap-3">
+        <div className="mt-7 flex flex-col gap-3.5">
           <Link
             to="/awareness"
-            className="group flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-[#DCE8D9] bg-[#E7F1E3] px-5 py-3.5 text-left transition hover:bg-[#DCEBD7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8F4E] focus-visible:ring-offset-2"
+            className="group flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-white/50 bg-white/35 px-5 py-3.5 text-left transition hover:border-[#5CE1E6]/80 hover:bg-white/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CE1E6] focus-visible:ring-offset-2"
           >
             <div>
-              <span className="block text-sm font-semibold text-[#173B28]">
+              <span className="block text-sm font-semibold text-[#1E262C]">
                 {t("safelinkWelcome.exploreAwareness", {
                   defaultValue: "Explore awareness resources",
                 })}
               </span>
-              <span className="mt-0.5 block text-xs text-[#496253]">
+              <span className="mt-0.5 block text-xs text-[#495863]">
                 {t("safelinkWelcome.exploreAwarenessHint", {
                   defaultValue: "Read helpful guides and safety information",
                 })}
@@ -111,14 +111,14 @@ export default function SafeLinkWelcomePage() {
             </div>
             <ArrowRight
               size={18}
-              className="shrink-0 text-[#176B3A] transition-transform group-hover:translate-x-0.5"
+              className="shrink-0 text-[#1E262C] transition-transform group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </Link>
 
           <Link
             to={supportDestination}
-            className="group flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-[#2F8F4E] px-5 py-3.5 text-left text-white transition hover:bg-[#176B3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8F4E] focus-visible:ring-offset-2"
+            className="glass-pill-glow group flex min-h-12 w-full items-center justify-between gap-3 rounded-full px-6 py-3.5 text-left"
           >
             <div>
               <span className="block text-sm font-semibold">
@@ -126,7 +126,7 @@ export default function SafeLinkWelcomePage() {
                   defaultValue: "Continue to support services",
                 })}
               </span>
-              <span className="mt-0.5 block text-xs text-white/85">
+              <span className="mt-0.5 block text-xs text-white/80">
                 {hasActiveSurvivorSession
                   ? t("safelinkWelcome.continueSupportActiveHint", {
                       defaultValue: "Open your private SafeLink support space",
@@ -139,14 +139,14 @@ export default function SafeLinkWelcomePage() {
             </div>
             <ArrowRight
               size={18}
-              className="shrink-0 transition-transform group-hover:translate-x-0.5"
+              className="shrink-0 text-[#7FFFD4] transition-transform group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </Link>
 
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[#DCE8D9] px-5 py-3 text-sm font-medium text-[#607568] transition hover:bg-[#F5F8F3] hover:text-[#173B28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8F4E] focus-visible:ring-offset-2"
+            className="glass-pill-secondary inline-flex min-h-11 items-center justify-center gap-2 px-5 py-3 text-sm"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             <span>

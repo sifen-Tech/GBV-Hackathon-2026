@@ -1102,11 +1102,11 @@ export default function AdminMessages() {
 
     if (message.readAt) {
       return (
-        <CheckCheck size={15} strokeWidth={2.8} className="text-sky-500" />
+        <CheckCheck size={15} strokeWidth={2.8} className="text-[#7FFFD4]" />
       );
     }
 
-    return <Check size={15} strokeWidth={2.8} className="text-slate-400" />;
+    return <Check size={15} strokeWidth={2.8} className="text-white/60" />;
   };
 
   /* ================================================================ */
@@ -1115,10 +1115,10 @@ export default function AdminMessages() {
 
   if (loading) {
     return (
-      <div className="flex h-[100dvh] items-center justify-center bg-[#FAFBF7]">
-        <div className="flex flex-col items-center gap-3">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#DCE8DD] border-t-[#2F8F4E]" />
-          <p className="text-sm text-[#6B7D70]">{t("admin.messages.loading")}</p>
+      <div className="flex h-[100dvh] items-center justify-center bg-transparent">
+        <div className="glass-card-elevated flex flex-col items-center gap-3 px-8 py-6">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-white/50 border-t-[#5CE1E6]" />
+          <p className="text-sm font-medium text-[#455A64]">{t("admin.messages.loading")}</p>
         </div>
       </div>
     );
@@ -1145,7 +1145,7 @@ export default function AdminMessages() {
   /* ================================================================ */
 
   return (
-    <div className="relative flex h-[calc(100dvh-80px)] overflow-hidden bg-[#FAFBF7] text-[#173B28]">
+    <div className="glass-card-elevated relative flex h-[calc(100dvh-110px)] overflow-hidden p-0 text-[#1E262C]">
       {/* ============================================================
           CONVERSATION LIST
       ============================================================ */}
@@ -1153,17 +1153,17 @@ export default function AdminMessages() {
       <aside
         className={`${
           mobileChatOpen ? "hidden" : "flex"
-        } h-full w-full flex-col border-r border-[#DCE8DD] bg-[#FAFBF7] md:flex md:w-[350px] lg:w-[390px]`}
+        } h-full w-full flex-col border-r border-white/40 bg-white/20 backdrop-blur-md md:flex md:w-[350px] lg:w-[390px]`}
       >
         {/* Title */}
-        <div className="shrink-0 px-6 pb-4 pt-7">
+        <div className="shrink-0 px-6 pb-4 pt-6">
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-[#176B3A]">
+              <h1 className="text-2xl font-semibold tracking-tight text-[#1E262C]">
                 {t("admin.messages.title")}
               </h1>
 
-              <p className="mt-1 text-sm text-[#2F8F4E]">
+              <p className="mt-1 text-sm text-[#455A64]">
                 {t("admin.messages.subtitle")}
               </p>
             </div>
@@ -1172,7 +1172,7 @@ export default function AdminMessages() {
               <button
                 type="button"
                 onClick={() => setShowListMenu((current) => !current)}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-[#173B28] transition hover:bg-[#E7F1E3]"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#1E262C] transition hover:bg-white/40"
                 aria-label={t("admin.messages.conversationListMenu")}
               >
                 <MoreVertical size={19} />
@@ -1185,7 +1185,7 @@ export default function AdminMessages() {
                     onClick={() => setShowListMenu(false)}
                   />
 
-                  <div className="absolute right-0 top-11 z-30 w-52 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
+                  <div className="absolute right-0 top-11 z-30 w-52 overflow-hidden rounded-2xl border border-white/60 bg-white/85 shadow-xl backdrop-blur-xl">
                     {!chatDeleteMode ? (
                       <>
                         <button
@@ -1196,7 +1196,7 @@ export default function AdminMessages() {
                             setShowListMenu(false);
                             exitDeleteMode();
                           }}
-                          className="w-full px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                          className="w-full px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/60"
                         >
                           {t("admin.messages.deleteChats")}
                         </button>
@@ -1211,7 +1211,7 @@ export default function AdminMessages() {
                             cancelChatDeleteMode();
                             setMobileChatOpen(true);
                           }}
-                          className="w-full px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#F3F7F1] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="w-full px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/60 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           {t("admin.chat.deleteMessages")}
                         </button>
@@ -1223,7 +1223,7 @@ export default function AdminMessages() {
                           cancelChatDeleteMode();
                           setShowListMenu(false);
                         }}
-                        className="w-full px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                        className="w-full px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/60"
                       >
                         {t("admin.chat.cancelSelection")}
                       </button>
@@ -1238,7 +1238,7 @@ export default function AdminMessages() {
           <div className="relative mt-5">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#2F8F4E]"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#455A64]"
             />
 
             <input
@@ -1246,14 +1246,14 @@ export default function AdminMessages() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder={t("admin.messages.searchAdvisors")}
-              className="h-12 w-full rounded-2xl border border-[#DCE8DD] bg-white pl-11 pr-4 text-sm text-[#173B28] outline-none placeholder:text-[#8A968D] focus:border-[#2F8F4E]"
+              className="glass-input h-12 w-full rounded-2xl pl-11 pr-4 text-sm text-[#1E262C] outline-none placeholder:text-[#64748B]"
             />
           </div>
         </div>
 
         {/* Connection */}
         {!socketConnected && (
-          <div className="mx-4 mb-3 flex items-center gap-2 rounded-xl bg-[#E7F1E3] px-3 py-2.5 text-xs font-medium text-[#176B3A]">
+          <div className="mx-4 mb-3 flex items-center gap-2 rounded-xl border border-white/50 bg-[#7FFFD4]/25 px-3 py-2.5 text-xs font-medium text-[#1E262C]">
             <WifiOff size={14} />
             {t("admin.chat.connecting")}
           </div>
@@ -1261,8 +1261,8 @@ export default function AdminMessages() {
 
         {/* Chat selection bar */}
         {chatDeleteMode && (
-          <div className="flex shrink-0 items-center justify-between border-y border-[#DCE8DD] bg-[#E7F1E3] px-5 py-3">
-            <span className="text-sm font-medium text-[#173B28]">
+          <div className="flex shrink-0 items-center justify-between border-y border-white/40 bg-[#7FFFD4]/20 px-5 py-3 backdrop-blur-md">
+            <span className="text-sm font-medium text-[#1E262C]">
               {t("admin.messages.selectedChats", { count: selectedConversationIds.length })}
             </span>
 
@@ -1270,7 +1270,7 @@ export default function AdminMessages() {
               <button
                 type="button"
                 onClick={cancelChatDeleteMode}
-                className="rounded-full px-3 py-1.5 text-xs font-medium text-[#173B28] hover:bg-white"
+                className="rounded-full px-3 py-1.5 text-xs font-medium text-[#1E262C] hover:bg-white/60"
               >
                 {t("admin.common.cancel")}
               </button>
@@ -1291,15 +1291,15 @@ export default function AdminMessages() {
         <div className="flex-1 overflow-y-auto">
           {filteredConversations.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center px-8 text-center">
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#E7F1E3] text-[#176B3A]">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-white/60 bg-white/45 text-[#1E262C]">
                 <Send size={22} />
               </div>
 
-              <p className="font-semibold text-[#173B28]">
+              <p className="font-semibold text-[#1E262C]">
                 {search ? t("admin.messages.noAdvisorsFound") : t("admin.messages.noConversations")}
               </p>
 
-              <p className="mt-1 text-sm leading-6 text-[#6B7D70]">
+              <p className="mt-1 text-sm leading-6 text-[#455A64]">
                 {search
                   ? t("admin.chat.tryAnotherSearch")
                   : t("admin.messages.conversationListEmpty")}
@@ -1333,18 +1333,18 @@ export default function AdminMessages() {
 
                     selectConversation(conversation.conversation_id);
                   }}
-                  className={`flex w-full items-center gap-3 border-b border-[#DCE8DD] px-5 py-4 text-left transition ${
+                  className={`flex w-full items-center gap-3 border-b border-white/30 px-5 py-4 text-left transition ${
                     isChatSelected || (isSelected && !chatDeleteMode)
-                      ? "bg-[#E7F1E3]"
-                      : "bg-[#FAFBF7] hover:bg-[#F3F7F1]"
+                      ? "bg-white/45 shadow-[inset_3px_0_0_#5CE1E6]"
+                      : "bg-transparent hover:bg-white/25"
                   }`}
                 >
                   {chatDeleteMode && (
                     <div
                       className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                         isChatSelected
-                          ? "border-[#2F8F4E] bg-[#2F8F4E] text-white"
-                          : "border-[#DCE8DD] bg-white text-transparent"
+                          ? "border-[#1E262C] bg-[#1E262C] text-[#7FFFD4]"
+                          : "border-white/60 bg-white/50 text-transparent"
                       }`}
                     >
                       <Check size={13} strokeWidth={3} />
@@ -1353,22 +1353,22 @@ export default function AdminMessages() {
 
                   {/* Avatar */}
                   <div className="relative shrink-0">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E7F1E3] text-sm font-semibold text-[#176B3A]">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-white/50 text-sm font-semibold text-[#1E262C]">
                       {getInitials(advisorName)}
                     </div>
 
                     {getAdvisor(conversation.advisor_id)?.active && (
-                      <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#2F8F4E]" />
+                      <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#5CE1E6]" />
                     )}
                   </div>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="truncate font-semibold text-[#173B28]">
+                      <p className="truncate font-semibold text-[#1E262C]">
                         {advisorName}
                       </p>
 
-                      <span className="shrink-0 text-[11px] text-[#6B7D70]">
+                      <span className="shrink-0 text-[11px] text-[#455A64]">
                         {lastMessage
                           ? formatTime(lastMessage.timestamp)
                           : formatTime(conversation.updatedAt)}
@@ -1378,7 +1378,7 @@ export default function AdminMessages() {
                     <div className="mt-1 flex items-center gap-2">
                       <p
                         className={`min-w-0 flex-1 truncate text-sm ${
-                          typing ? "text-[#2F8F4E]" : "text-[#6B7D70]"
+                          typing ? "font-medium text-[#0F766E]" : "text-[#455A64]"
                         }`}
                       >
                         {typing
@@ -1393,7 +1393,7 @@ export default function AdminMessages() {
                       </p>
 
                       {unread > 0 && !isSelected && (
-                        <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#2F8F4E] px-1.5 text-[10px] font-semibold text-white">
+                        <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#1E262C] px-1.5 text-[10px] font-semibold text-[#7FFFD4]">
                           {unread}
                         </span>
                       )}
@@ -1413,20 +1413,20 @@ export default function AdminMessages() {
       <main
         className={`${
           mobileChatOpen ? "flex" : "hidden"
-        } relative h-full min-w-0 flex-1 flex-col bg-[#FAFBF7] md:flex`}
+        } relative h-full min-w-0 flex-1 flex-col bg-transparent md:flex`}
       >
         {!selectedConversation ? (
           <div className="hidden h-full flex-col items-center justify-center md:flex">
             <div className="max-w-sm px-8 text-center">
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#E7F1E3] text-[#176B3A]">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-white/60 bg-white/45 text-[#1E262C]">
                 <Send size={26} />
               </div>
 
-              <h2 className="text-xl font-semibold text-[#173B28]">
+              <h2 className="text-xl font-semibold text-[#1E262C]">
                 {t("admin.messages.yourMessages")}
               </h2>
 
-              <p className="mt-2 text-sm leading-6 text-[#6B7D70]">
+              <p className="mt-2 text-sm leading-6 text-[#455A64]">
                 {t("admin.messages.selectAdvisor")}
               </p>
             </div>
@@ -1434,37 +1434,37 @@ export default function AdminMessages() {
         ) : (
           <>
             {/* Header */}
-            <header className="relative z-20 flex h-[76px] shrink-0 items-center gap-3 border-b border-[#DCE8DD] bg-white px-4 shadow-sm sm:px-6">
+            <header className="relative z-20 flex h-[76px] shrink-0 items-center gap-3 border-b border-white/40 bg-white/30 px-4 backdrop-blur-xl sm:px-6">
               <button
                 type="button"
                 onClick={() => {
                   setMobileChatOpen(false);
                   resetChatUi();
                 }}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-[#173B28] transition hover:bg-[#F3F7F1] md:hidden"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#1E262C] transition hover:bg-white/40 md:hidden"
                 aria-label={t("admin.messages.backToConversations")}
               >
                 <ArrowLeft size={19} />
               </button>
 
               <div className="relative shrink-0">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E7F1E3] text-sm font-semibold text-[#176B3A]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-white/50 text-sm font-semibold text-[#1E262C]">
                   {getInitials(selectedAdvisorName)}
                 </div>
 
                 {getAdvisor(selectedConversation.advisor_id)?.active && (
-                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#2F8F4E]" />
+                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#5CE1E6]" />
                 )}
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold text-[#173B28]">
+                <p className="truncate font-semibold text-[#1E262C]">
                   {selectedAdvisorName}
                 </p>
 
-                <p className="truncate text-sm text-[#6B7D70]">
+                <p className="truncate text-sm text-[#455A64]">
                   {selectedTyping ? (
-                    <span className="text-[#2F8F4E]">{t("admin.chat.typing")}</span>
+                    <span className="font-medium text-[#0F766E]">{t("admin.chat.typing")}</span>
                   ) : (
                     selectedAdvisorEmail || t("admin.advisorChat.advisor")
                   )}
@@ -1477,7 +1477,7 @@ export default function AdminMessages() {
                   setShowChatSearch((current) => !current);
                   if (showChatSearch) setChatSearch("");
                 }}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-[#173B28] transition hover:bg-[#F3F7F1]"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-[#1E262C] transition hover:bg-white/40"
                 aria-label={t("admin.chat.searchMessages")}
               >
                 <Search size={19} />
@@ -1487,7 +1487,7 @@ export default function AdminMessages() {
                 <button
                   type="button"
                   onClick={() => setShowHeaderMenu((current) => !current)}
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-[#173B28] transition hover:bg-[#F3F7F1]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-[#1E262C] transition hover:bg-white/40"
                   aria-label={t("admin.chat.conversationMenu")}
                 >
                   <MoreVertical size={19} />
@@ -1500,7 +1500,7 @@ export default function AdminMessages() {
                       onClick={() => setShowHeaderMenu(false)}
                     />
 
-                    <div className="absolute right-0 top-12 z-40 w-52 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
+                    <div className="absolute right-0 top-12 z-40 w-52 overflow-hidden rounded-2xl border border-white/60 bg-white/85 shadow-xl backdrop-blur-xl">
                       <button
                         type="button"
                         onClick={() => {
@@ -1509,12 +1509,12 @@ export default function AdminMessages() {
                           setSelectedMessageIds([]);
                           setOpenMessageMenu(null);
                         }}
-                        className="w-full px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                        className="w-full px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/60"
                       >
                         {t("admin.chat.deleteMessages")}
                       </button>
 
-                      <div className="border-t border-[#DCE8DD]" />
+                      <div className="border-t border-white/40" />
 
                       <button
                         type="button"
@@ -1522,7 +1522,7 @@ export default function AdminMessages() {
                           setShowHeaderMenu(false);
                           setShowDeleteConversationModal(true);
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-red-600 transition hover:bg-red-50"
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-red-600 transition hover:bg-red-50/80"
                       >
                         <Trash2 size={17} />
                         {t("admin.chat.deleteConversation")}
@@ -1535,8 +1535,8 @@ export default function AdminMessages() {
 
             {/* Message selection bar */}
             {deleteMode && (
-              <div className="flex shrink-0 items-center justify-between border-b border-[#DCE8DD] bg-[#E7F1E3] px-4 py-3 sm:px-6">
-                <span className="text-sm font-medium text-[#173B28]">
+              <div className="flex shrink-0 items-center justify-between border-b border-white/40 bg-[#7FFFD4]/20 px-4 py-3 backdrop-blur-md sm:px-6">
+                <span className="text-sm font-medium text-[#1E262C]">
                   {t("admin.chat.selectedMessages", { count: selectedMessageIds.length })}
                 </span>
 
@@ -1544,7 +1544,7 @@ export default function AdminMessages() {
                   <button
                     type="button"
                     onClick={exitDeleteMode}
-                    className="rounded-full px-3 py-1.5 text-xs font-medium text-[#173B28] hover:bg-white"
+                    className="rounded-full px-3 py-1.5 text-xs font-medium text-[#1E262C] hover:bg-white/60"
                   >
                     {t("admin.common.cancel")}
                   </button>
@@ -1569,11 +1569,11 @@ export default function AdminMessages() {
 
             {/* Chat search bar */}
             {showChatSearch && (
-              <div className="shrink-0 border-b border-[#DCE8DD] bg-white px-4 py-3 sm:px-6">
+              <div className="shrink-0 border-b border-white/40 bg-white/25 px-4 py-3 backdrop-blur-md sm:px-6">
                 <div className="relative mx-auto w-full max-w-4xl">
                   <Search
                     size={16}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#2F8F4E]"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#455A64]"
                   />
 
                   <input
@@ -1581,14 +1581,14 @@ export default function AdminMessages() {
                     value={chatSearch}
                     onChange={(event) => setChatSearch(event.target.value)}
                     placeholder={t("admin.chat.searchMessages")}
-                    className="h-11 w-full rounded-2xl border border-[#DCE8DD] bg-[#FAFBF7] pl-10 pr-10 text-sm text-[#173B28] outline-none placeholder:text-[#8A968D] focus:border-[#2F8F4E]"
+                    className="glass-input h-11 w-full rounded-2xl pl-10 pr-10 text-sm text-[#1E262C] outline-none placeholder:text-[#64748B]"
                   />
 
                   {chatSearch && (
                     <button
                       type="button"
                       onClick={() => setChatSearch("")}
-                      className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full hover:bg-[#F3F7F1]"
+                      className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full hover:bg-white/50"
                       aria-label={t("admin.common.clearSearch")}
                     >
                       <X size={16} />
@@ -1599,11 +1599,7 @@ export default function AdminMessages() {
             )}
 
             {/* Messages */}
-            <div className="relative min-h-0 flex-1 bg-[#F3F7F1]/60">
-              <div className="pointer-events-none absolute inset-0 opacity-[0.05]">
-                <div className="h-full w-full bg-[radial-gradient(circle_at_20%_20%,#2F8F4E_1px,transparent_1px)] [background-size:24px_24px]" />
-              </div>
-
+            <div className="relative min-h-0 flex-1 bg-transparent">
               <div
                 ref={messagesContainerRef}
                 onScroll={handleMessagesScroll}
@@ -1611,7 +1607,7 @@ export default function AdminMessages() {
               >
                 <div className="mx-auto flex max-w-4xl flex-col">
                   <div className="mb-4 flex justify-center px-2 sm:mb-6">
-                    <span className="max-w-full rounded-full bg-[#E7F1E3] px-3 py-1.5 text-center text-[10px] text-[#176B3A] sm:px-4 sm:py-2 sm:text-xs">
+                    <span className="max-w-full rounded-full border border-white/50 bg-[#7FFFD4]/20 px-3 py-1.5 text-center text-[10px] font-medium text-[#1E262C] backdrop-blur-md sm:px-4 sm:py-2 sm:text-xs">
                       {t("admin.messages.privacyNotice")}
                     </span>
                   </div>
@@ -1619,15 +1615,15 @@ export default function AdminMessages() {
                   {visibleMessages.length === 0 ? (
                     <div className="flex min-h-[40vh] items-center justify-center px-4">
                       <div className="text-center">
-                        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#E7F1E3] text-[#176B3A]">
+                        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-white/60 bg-white/45 text-[#1E262C]">
                           <Send size={23} />
                         </div>
 
-                        <h2 className="text-sm font-semibold text-[#173B28]">
+                        <h2 className="text-sm font-semibold text-[#1E262C]">
                           {chatSearch ? t("admin.chat.noMessagesFound") : t("admin.chat.noMessages")}
                         </h2>
 
-                        <p className="mx-auto mt-1 max-w-xs text-sm text-[#6B7D70]">
+                        <p className="mx-auto mt-1 max-w-xs text-sm text-[#455A64]">
                           {chatSearch
                             ? t("admin.chat.tryAnotherSearch")
                             : t("admin.messages.startConversation", { name: selectedAdvisorName })}
@@ -1651,7 +1647,7 @@ export default function AdminMessages() {
                         <div key={message.message_id}>
                           {showDate && (
                             <div className="my-4 flex justify-center">
-                              <span className="rounded-full border border-[#DCE8DD] bg-white px-3 py-1 text-[10px] text-[#6B7D70] shadow-sm sm:text-xs">
+                              <span className="rounded-full border border-white/50 bg-white/45 px-3 py-1 text-[10px] text-[#455A64] shadow-sm backdrop-blur-md sm:text-xs">
                                 {formatDate(
                                   message.timestamp,
                                   t("admin.chat.today"),
@@ -1679,8 +1675,8 @@ export default function AdminMessages() {
                                   }
                                   className={`mb-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition ${
                                     isSelectedForDelete
-                                      ? "border-[#2F8F4E] bg-[#2F8F4E] text-white"
-                                      : "border-[#DCE8DD] bg-white text-transparent"
+                                      ? "border-[#1E262C] bg-[#1E262C] text-[#7FFFD4]"
+                                      : "border-white/60 bg-white/50 text-transparent"
                                   }`}
                                   aria-label={t("admin.chat.selectMessage")}
                                 >
@@ -1690,8 +1686,8 @@ export default function AdminMessages() {
 
                               <div className="relative min-w-0">
                                 {isEditing ? (
-                                  <div className="w-[340px] max-w-[78vw] rounded-2xl bg-[#2F8F4E] p-3 shadow-sm">
-                                    <div className="mb-2 text-xs font-semibold text-white/90">
+                                  <div className="w-[340px] max-w-[78vw] rounded-2xl border border-[#5CE1E6]/40 bg-[#1E262C] p-3 shadow-lg">
+                                    <div className="mb-2 text-xs font-semibold text-[#7FFFD4]">
                                       {t("admin.chat.editingMessage")}
                                     </div>
 
@@ -1703,7 +1699,7 @@ export default function AdminMessages() {
                                       onKeyDown={handleInputKeyDown}
                                       autoFocus
                                       rows={3}
-                                      className="w-full resize-none rounded-xl bg-white px-3 py-2 text-sm text-[#173B28] outline-none"
+                                      className="w-full resize-none rounded-xl bg-white/95 px-3 py-2 text-sm text-[#1E262C] outline-none"
                                     />
 
                                     <div className="mt-2 flex justify-end gap-2">
@@ -1720,7 +1716,7 @@ export default function AdminMessages() {
                                         type="button"
                                         disabled={!editingText.trim()}
                                         onClick={() => void saveEdit()}
-                                        className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#2F8F4E] transition disabled:opacity-50"
+                                        className="rounded-full bg-[#7FFFD4] px-3 py-1.5 text-xs font-semibold text-[#1E262C] transition disabled:opacity-50"
                                       >
                                         {t("admin.common.save")}
                                       </button>
@@ -1730,23 +1726,35 @@ export default function AdminMessages() {
                                   <div
                                     className={`rounded-2xl px-4 py-2.5 shadow-sm ${
                                       isAdmin
-                                        ? "rounded-br-md bg-[#E7F1E3] text-[#173B28]"
-                                        : "rounded-bl-md border border-[#DCE8DD] bg-white text-[#173B28]"
+                                        ? "rounded-br-md border border-[#5CE1E6]/30 bg-[#1E262C] text-white shadow-[0_8px_20px_rgba(30,38,44,0.16)]"
+                                        : "rounded-bl-md border border-white/50 bg-white/45 text-[#1E262C] backdrop-blur-md"
                                     } ${deleted ? "opacity-75" : ""} ${
                                       isSelectedForDelete
-                                        ? "ring-2 ring-[#2F8F4E]/40"
+                                        ? "ring-2 ring-[#5CE1E6]"
                                         : ""
                                     }`}
                                   >
                                     {message.replyTo && !deleted && (
-                                      <div className="mb-2 min-w-0 border-l-2 border-[#2F8F4E] pl-3">
-                                        <div className="text-[11px] font-semibold text-[#2F8F4E]">
+                                      <div
+                                        className={`mb-2 min-w-0 border-l-2 pl-3 ${
+                                          isAdmin ? "border-[#7FFFD4]" : "border-[#5CE1E6]"
+                                        }`}
+                                      >
+                                        <div
+                                          className={`text-[11px] font-semibold ${
+                                            isAdmin ? "text-[#7FFFD4]" : "text-[#0F766E]"
+                                          }`}
+                                        >
                                           {message.replyTo.sender === "admin"
                                             ? t("admin.chat.you")
                                             : selectedAdvisorName}
                                         </div>
 
-                                        <div className="max-w-[200px] truncate text-xs text-[#6B7D70] sm:max-w-[280px]">
+                                        <div
+                                          className={`max-w-[200px] truncate text-xs sm:max-w-[280px] ${
+                                            isAdmin ? "text-white/75" : "text-[#455A64]"
+                                          }`}
+                                        >
                                           {message.replyTo.text}
                                         </div>
                                       </div>
@@ -1754,7 +1762,11 @@ export default function AdminMessages() {
 
                                     <p
                                       className={`whitespace-pre-wrap break-words text-[15px] leading-relaxed ${
-                                        deleted ? "italic text-[#6B7D70]" : ""
+                                        deleted
+                                          ? isAdmin
+                                            ? "italic text-white/65"
+                                            : "italic text-[#455A64]"
+                                          : ""
                                       }`}
                                     >
                                       {deleted
@@ -1764,12 +1776,20 @@ export default function AdminMessages() {
 
                                     {!deleted && (
                                       <div className="mt-1 flex min-h-[14px] items-center justify-end gap-1.5">
-                                        <span className="whitespace-nowrap text-[11px] leading-none text-[#6B7D70]">
+                                        <span
+                                          className={`whitespace-nowrap text-[11px] leading-none ${
+                                            isAdmin ? "text-white/65" : "text-[#455A64]"
+                                          }`}
+                                        >
                                           {formatTime(message.timestamp)}
                                         </span>
 
                                         {message.edited === true && (
-                                          <span className="whitespace-nowrap text-[10px] leading-none text-slate-400">
+                                          <span
+                                            className={`whitespace-nowrap text-[10px] leading-none ${
+                                              isAdmin ? "text-white/55" : "text-[#64748B]"
+                                            }`}
+                                          >
                                             {t("admin.chat.edited")}
                                           </span>
                                         )}
@@ -1794,14 +1814,14 @@ export default function AdminMessages() {
                                       />
 
                                       <div
-                                        className={`absolute top-full z-40 mt-1 w-40 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl ${
+                                        className={`absolute top-full z-40 mt-1 w-40 overflow-hidden rounded-2xl border border-white/60 bg-white/85 shadow-xl backdrop-blur-xl ${
                                           isAdmin ? "right-0" : "left-0"
                                         }`}
                                       >
                                         <button
                                           type="button"
                                           onClick={() => handleReply(message)}
-                                          className="flex w-full items-center gap-3 px-3 py-2.5 text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                                          className="flex w-full items-center gap-3 px-3 py-2.5 text-sm text-[#1E262C] transition hover:bg-white/60"
                                         >
                                           <Reply size={16} />
                                           {t("admin.chat.reply")}
@@ -1812,7 +1832,7 @@ export default function AdminMessages() {
                                           onClick={() =>
                                             void handleCopy(message)
                                           }
-                                          className="flex w-full items-center gap-3 px-3 py-2.5 text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                                          className="flex w-full items-center gap-3 px-3 py-2.5 text-sm text-[#1E262C] transition hover:bg-white/60"
                                         >
                                           <Copy size={16} />
                                           {t("admin.chat.copy")}
@@ -1824,7 +1844,7 @@ export default function AdminMessages() {
                                             onClick={() =>
                                               startEditing(message)
                                             }
-                                            className="flex w-full items-center gap-3 px-3 py-2.5 text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                                            className="flex w-full items-center gap-3 px-3 py-2.5 text-sm text-[#1E262C] transition hover:bg-white/60"
                                           >
                                             <Edit3 size={16} />
                                             {t("admin.common.edit")}
@@ -1836,7 +1856,7 @@ export default function AdminMessages() {
                                           onClick={() =>
                                             openDeleteModal([message])
                                           }
-                                          className="flex w-full items-center gap-3 px-3 py-2.5 text-sm text-red-600 transition hover:bg-red-50"
+                                          className="flex w-full items-center gap-3 px-3 py-2.5 text-sm text-red-600 transition hover:bg-red-50/80"
                                         >
                                           <Trash2 size={16} />
                                           {t("admin.common.delete")}
@@ -1856,7 +1876,7 @@ export default function AdminMessages() {
                                         : message.message_id,
                                     )
                                   }
-                                  className="mb-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#6B7D70] transition hover:bg-white sm:opacity-0 sm:group-hover:opacity-100"
+                                  className="mb-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#455A64] transition hover:bg-white/60 sm:opacity-0 sm:group-hover:opacity-100"
                                   aria-label={t("admin.chat.messageActions")}
                                 >
                                   <MoreVertical size={15} />
@@ -1871,15 +1891,15 @@ export default function AdminMessages() {
 
                   {selectedTyping && (
                     <div className="mt-2 flex justify-start">
-                      <div className="rounded-2xl rounded-bl-md border border-[#DCE8DD] bg-white px-4 py-3 shadow-sm">
+                      <div className="rounded-2xl rounded-bl-md border border-white/50 bg-white/45 px-4 py-3 shadow-sm backdrop-blur-md">
                         <div className="flex gap-1">
-                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#6B7D70]" />
+                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#455A64]" />
                           <span
-                            className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#6B7D70]"
+                            className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#455A64]"
                             style={{ animationDelay: "150ms" }}
                           />
                           <span
-                            className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#6B7D70]"
+                            className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#455A64]"
                             style={{ animationDelay: "300ms" }}
                           />
                         </div>
@@ -1895,7 +1915,7 @@ export default function AdminMessages() {
                 <button
                   type="button"
                   onClick={scrollToBottom}
-                  className="absolute bottom-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#DCE8DD] bg-white text-[#173B28] shadow-lg transition hover:bg-[#F3F7F1]"
+                  className="absolute bottom-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/65 text-[#1E262C] shadow-lg backdrop-blur-md transition hover:bg-white/85"
                   aria-label={t("admin.chat.scrollToBottom")}
                 >
                   <ArrowDown size={19} />
@@ -1905,17 +1925,17 @@ export default function AdminMessages() {
 
             {/* Reply bar */}
             {replyingTo && (
-              <div className="flex shrink-0 items-center gap-3 border-t border-[#DCE8DD] bg-white px-4 py-3 sm:px-6">
-                <div className="h-10 w-1 shrink-0 rounded-full bg-[#2F8F4E]" />
+              <div className="flex shrink-0 items-center gap-3 border-t border-white/40 bg-white/35 px-4 py-3 backdrop-blur-md sm:px-6">
+                <div className="h-10 w-1 shrink-0 rounded-full bg-[#5CE1E6]" />
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-[#2F8F4E]">
+                  <p className="text-xs font-semibold text-[#0F766E]">
                     {replyingTo.sender === "admin"
                       ? t("admin.chat.replyingToYourself")
                       : t("admin.chat.replyingTo", { name: selectedAdvisorName })}
                   </p>
 
-                  <p className="truncate text-sm text-[#6B7D70]">
+                  <p className="truncate text-sm text-[#455A64]">
                     {replyingTo.text}
                   </p>
                 </div>
@@ -1923,7 +1943,7 @@ export default function AdminMessages() {
                 <button
                   type="button"
                   onClick={() => setReplyingTo(null)}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-[#F3F7F1]"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-white/50"
                   aria-label={t("admin.chat.cancelReply")}
                 >
                   <X size={17} />
@@ -1933,15 +1953,15 @@ export default function AdminMessages() {
 
             {/* Edit bar */}
             {editingMessageId && (
-              <div className="flex shrink-0 items-center gap-3 border-t border-[#DCE8DD] bg-white px-4 py-3 sm:px-6">
-                <div className="h-10 w-1 shrink-0 rounded-full bg-[#2F8F4E]" />
+              <div className="flex shrink-0 items-center gap-3 border-t border-white/40 bg-white/35 px-4 py-3 backdrop-blur-md sm:px-6">
+                <div className="h-10 w-1 shrink-0 rounded-full bg-[#5CE1E6]" />
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-[#2F8F4E]">
+                  <p className="text-xs font-semibold text-[#0F766E]">
                     {t("admin.chat.editingMessage")}
                   </p>
 
-                  <p className="truncate text-sm text-[#6B7D70]">
+                  <p className="truncate text-sm text-[#455A64]">
                     {editingText}
                   </p>
                 </div>
@@ -1949,7 +1969,7 @@ export default function AdminMessages() {
                 <button
                   type="button"
                   onClick={cancelEditing}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-[#F3F7F1]"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-white/50"
                   aria-label={t("admin.chat.cancelEditing")}
                 >
                   <X size={17} />
@@ -1958,7 +1978,7 @@ export default function AdminMessages() {
             )}
 
             {/* Composer */}
-            <footer className="shrink-0 border-t border-[#DCE8DD] bg-white px-4 py-4 sm:px-6">
+            <footer className="shrink-0 border-t border-white/40 bg-white/30 px-4 py-4 backdrop-blur-xl sm:px-6">
               <div className="mx-auto flex max-w-4xl items-end gap-3">
                 <textarea
                   ref={inputRef}
@@ -1971,7 +1991,7 @@ export default function AdminMessages() {
                       ? t("admin.chat.editPlaceholder")
                       : t("admin.chat.messagePlaceholder", { name: selectedAdvisorName })
                   }
-                  className="max-h-32 min-h-[48px] flex-1 resize-none rounded-3xl border border-[#DCE8DD] bg-[#FAFBF7] px-5 py-3 text-sm text-[#173B28] outline-none placeholder:text-[#8A968D] focus:border-[#2F8F4E]"
+                  className="glass-input max-h-32 min-h-[48px] flex-1 resize-none rounded-3xl px-5 py-3 text-sm text-[#1E262C] outline-none placeholder:text-[#64748B]"
                 />
 
                 <button
@@ -1986,7 +2006,7 @@ export default function AdminMessages() {
                       ? editingText.trim()
                       : messageText.trim())
                   }
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#2F8F4E] text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="glass-pill-glow flex h-12 w-12 shrink-0 items-center justify-center rounded-full p-0 disabled:cursor-not-allowed disabled:opacity-40"
                   aria-label={editingMessageId ? t("admin.common.saveEdit") : t("admin.chat.sendMessage")}
                 >
                   {editingMessageId ? (
@@ -1997,7 +2017,7 @@ export default function AdminMessages() {
                 </button>
               </div>
 
-              <p className="mx-auto mt-2 hidden max-w-4xl text-[11px] text-[#6B7D70] sm:block">
+              <p className="mx-auto mt-2 hidden max-w-4xl text-[11px] text-[#455A64] sm:block">
                 {socketConnected
                   ? t("admin.chat.keyboardHint", { action: editingMessageId ? t("admin.common.save") : t("admin.chat.sendMessage") })
                   : t("admin.messages.connecting")}
@@ -2013,14 +2033,14 @@ export default function AdminMessages() {
 
       {statusMessage && (
         <div className="fixed bottom-5 left-1/2 z-[200] w-[calc(100%-24px)] max-w-[420px] -translate-x-1/2">
-          <div className="flex items-center gap-3 rounded-xl border border-[#DCE8DD] bg-white px-4 py-3 shadow-xl">
+          <div className="glass-card-elevated flex items-center gap-3 px-4 py-3">
             {statusMessage.type === "error" ? (
               <WifiOff size={18} className="shrink-0 text-red-500" />
             ) : (
-              <Check size={18} className="shrink-0 text-[#2F8F4E]" />
+              <Check size={18} className="shrink-0 text-[#0F766E]" />
             )}
 
-            <p className="flex-1 text-sm font-medium text-[#173B28]">
+            <p className="flex-1 text-sm font-medium text-[#1E262C]">
               {statusMessage.text}
             </p>
 
@@ -2029,7 +2049,7 @@ export default function AdminMessages() {
               onClick={() => setStatusMessage(null)}
               aria-label={t("admin.common.dismiss")}
             >
-              <X size={16} className="text-[#6B7D70]" />
+              <X size={16} className="text-[#455A64]" />
             </button>
           </div>
         </div>
@@ -2041,19 +2061,19 @@ export default function AdminMessages() {
 
       {showDeleteModal && deleteTargets.length > 0 && (
         <div
-          className="fixed inset-0 z-[300] flex items-end justify-center bg-black/30 backdrop-blur-[1px] sm:items-center"
+          className="fixed inset-0 z-[300] flex items-end justify-center bg-slate-900/35 backdrop-blur-sm sm:items-center"
           onClick={closeDeleteModal}
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-sm sm:rounded-2xl"
+            className="glass-card-elevated w-full overflow-hidden rounded-b-none p-0 sm:max-w-sm sm:rounded-3xl"
           >
-            <div className="border-b border-[#DCE8DD] p-4 sm:p-5">
-              <h3 className="text-base font-semibold text-[#173B28]">
+            <div className="border-b border-white/40 p-4 sm:p-5">
+              <h3 className="text-base font-semibold text-[#1E262C]">
                 {t("admin.chat.deleteTargetTitle", { count: deleteTargets.length })}
               </h3>
 
-              <p className="mt-1 text-xs text-[#6B7D70] sm:text-sm">
+              <p className="mt-1 text-xs text-[#455A64] sm:text-sm">
                 {t("admin.chat.deleteTargetDescription", { count: deleteTargets.length })}
               </p>
             </div>
@@ -2062,15 +2082,15 @@ export default function AdminMessages() {
               <button
                 type="button"
                 onClick={() => void confirmDelete("me")}
-                className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-[#F3F7F1]"
+                className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-white/40"
               >
-                <Trash2 size={18} className="shrink-0 text-[#6B7D70]" />
+                <Trash2 size={18} className="shrink-0 text-[#455A64]" />
 
                 <div>
-                  <p className="text-sm font-medium text-[#173B28]">
+                  <p className="text-sm font-medium text-[#1E262C]">
                     {t("admin.chat.deleteForMe")}
                   </p>
-                  <p className="text-xs text-[#6B7D70]">
+                  <p className="text-xs text-[#455A64]">
                     {t("admin.messages.removeFromMessages")}
                   </p>
                 </div>
@@ -2080,7 +2100,7 @@ export default function AdminMessages() {
                 <button
                   type="button"
                   onClick={() => void confirmDelete("everyone")}
-                  className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-red-50"
+                  className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-red-50/70"
                 >
                   <Trash2 size={18} className="shrink-0 text-red-500" />
 
@@ -2088,7 +2108,7 @@ export default function AdminMessages() {
                     <p className="text-sm font-medium text-red-600">
                       {t("admin.chat.deleteForEveryone")}
                     </p>
-                    <p className="text-xs text-[#6B7D70]">
+                    <p className="text-xs text-[#455A64]">
                       {t("admin.chat.removeForBoth")}
                     </p>
                   </div>
@@ -2096,11 +2116,11 @@ export default function AdminMessages() {
               )}
             </div>
 
-            <div className="flex justify-end border-t border-[#DCE8DD] p-3">
+            <div className="flex justify-end border-t border-white/40 p-3">
               <button
                 type="button"
                 onClick={closeDeleteModal}
-                className="rounded-lg px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
+                className="rounded-xl px-4 py-2 text-sm font-medium text-[#1E262C] hover:bg-white/40"
               >
                 {t("admin.common.cancel")}
               </button>
@@ -2115,38 +2135,38 @@ export default function AdminMessages() {
 
       {showDeleteConversationModal && selectedConversation && (
         <div
-          className="fixed inset-0 z-[300] flex items-end justify-center bg-black/30 backdrop-blur-[1px] sm:items-center"
+          className="fixed inset-0 z-[300] flex items-end justify-center bg-slate-900/35 backdrop-blur-sm sm:items-center"
           onClick={() => setShowDeleteConversationModal(false)}
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-md sm:rounded-2xl"
+            className="glass-card-elevated w-full overflow-hidden rounded-b-none p-0 sm:max-w-md sm:rounded-3xl"
           >
             <div className="p-5 sm:p-6">
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-500">
                 <Trash2 size={22} />
               </div>
 
-              <h3 className="text-lg font-semibold text-[#173B28]">
+              <h3 className="text-lg font-semibold text-[#1E262C]">
                 {t("admin.chat.hideConversationQuestion")}
               </h3>
 
-              <div className="mt-3 flex items-center gap-3 rounded-xl bg-[#F3F7F1] p-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E7F1E3] text-sm font-semibold text-[#176B3A]">
+              <div className="glass-subcard mt-3 flex items-center gap-3 p-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/50 text-sm font-semibold text-[#1E262C]">
                   {getInitials(selectedAdvisorName)}
                 </div>
 
                 <div className="min-w-0">
-                  <p className="truncate font-semibold text-[#173B28]">
+                  <p className="truncate font-semibold text-[#1E262C]">
                     {selectedAdvisorName}
                   </p>
-                  <p className="truncate text-xs text-[#6B7D70]">
+                  <p className="truncate text-xs text-[#455A64]">
                     {selectedAdvisorEmail}
                   </p>
                 </div>
               </div>
 
-              <p className="mt-3 text-sm leading-6 text-[#6B7D70]">
+              <p className="mt-3 text-sm leading-6 text-[#455A64]">
                 {t("admin.messages.hideConversationDescription")}
               </p>
 
@@ -2154,7 +2174,7 @@ export default function AdminMessages() {
                 <button
                   type="button"
                   onClick={() => setShowDeleteConversationModal(false)}
-                  className="w-full rounded-xl px-4 py-2.5 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1] sm:w-auto"
+                  className="w-full rounded-xl border border-white/50 bg-white/40 px-4 py-2.5 text-sm font-medium text-[#1E262C] hover:bg-white/60 sm:w-auto"
                 >
                   {t("admin.common.cancel")}
                 </button>
@@ -2178,23 +2198,23 @@ export default function AdminMessages() {
 
       {showDeleteChatsModal && (
         <div
-          className="fixed inset-0 z-[300] flex items-end justify-center bg-black/30 backdrop-blur-[1px] sm:items-center"
+          className="fixed inset-0 z-[300] flex items-end justify-center bg-slate-900/35 backdrop-blur-sm sm:items-center"
           onClick={() => setShowDeleteChatsModal(false)}
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-md sm:rounded-2xl"
+            className="glass-card-elevated w-full overflow-hidden rounded-b-none p-0 sm:max-w-md sm:rounded-3xl"
           >
             <div className="p-5 sm:p-6">
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-500">
                 <Trash2 size={22} />
               </div>
 
-              <h3 className="text-lg font-semibold text-[#173B28]">
+              <h3 className="text-lg font-semibold text-[#1E262C]">
                 {t("admin.messages.hideChatsQuestion", { count: selectedConversationIds.length })}
               </h3>
 
-              <p className="mt-2 text-sm leading-6 text-[#6B7D70]">
+              <p className="mt-2 text-sm leading-6 text-[#455A64]">
                 {t("admin.messages.hideChatsDescription")}
               </p>
 
@@ -2202,7 +2222,7 @@ export default function AdminMessages() {
                 <button
                   type="button"
                   onClick={() => setShowDeleteChatsModal(false)}
-                  className="w-full rounded-xl px-4 py-2.5 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1] sm:w-auto"
+                  className="w-full rounded-xl border border-white/50 bg-white/40 px-4 py-2.5 text-sm font-medium text-[#1E262C] hover:bg-white/60 sm:w-auto"
                 >
                   {t("admin.common.cancel")}
                 </button>

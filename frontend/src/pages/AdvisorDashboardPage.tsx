@@ -136,26 +136,26 @@ export default function AdvisorDashboardPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
       <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-9">
         {/* Main page heading */}
         <header className="mb-6 sm:mb-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F8F4E]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#455A64]">
             {t("advisorPortal.dashboard.workspace")}
           </p>
-          <h1 className="mt-2 max-w-4xl text-2xl font-bold leading-tight tracking-tight text-[#173B28] sm:text-3xl lg:text-[2.15rem]">
+          <h1 className="mt-2 max-w-4xl text-2xl font-bold leading-tight tracking-tight text-[#1E262C] sm:text-3xl lg:text-[2.15rem]">
             {t("advisorPortal.dashboard.welcome")}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#607568] sm:text-base sm:leading-7">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#455A64] sm:text-base sm:leading-7">
             {t("advisorPortal.dashboard.intro")}
           </p>
         </header>
 
         {/* Rotating motivational hero — no illustration on the right */}
-        <section className="relative mb-7 overflow-hidden rounded-[1.75rem] bg-[#E7F1E3] px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
+        <section className="glass-card-elevated relative mb-7 overflow-hidden px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-16 h-40 w-40 rounded-full border border-[#2F8F4E]/10 sm:-right-4 sm:-top-16 sm:h-56 sm:w-56"
+            className="pointer-events-none absolute -right-12 -top-16 h-40 w-40 rounded-full border border-[#5CE1E6]/25 sm:-right-4 sm:-top-16 sm:h-56 sm:w-56"
           />
           <div
             aria-hidden="true"
@@ -167,20 +167,20 @@ export default function AdvisorDashboardPage() {
             aria-live="polite"
             className="relative max-w-3xl"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#176B3A]">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#455A64]">
               {t(`advisorPortal.dashboard.motivation.${currentMotivation.key}.label`)}
             </p>
-            <h2 className="mt-4 max-w-3xl font-serif text-2xl italic leading-snug tracking-tight text-[#173B28] sm:text-3xl sm:leading-snug lg:text-[2.2rem]">
+            <h2 className="mt-4 max-w-3xl font-serif text-2xl italic leading-snug tracking-tight text-[#1E262C] sm:text-3xl sm:leading-snug lg:text-[2.2rem]">
               {t(`advisorPortal.dashboard.motivation.${currentMotivation.key}.headline`)}
             </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-[#607568] sm:text-base sm:leading-7">
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-[#455A64] sm:text-base sm:leading-7">
               {t(`advisorPortal.dashboard.motivation.${currentMotivation.key}.body`)}
             </p>
             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="button"
                 onClick={openUserConversations}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#176B3A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2F8F4E] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] focus:ring-offset-2 focus:ring-offset-[#E7F1E3] sm:w-auto"
+                className="glass-pill-glow inline-flex w-full items-center justify-center gap-2 px-6 py-3 text-sm font-semibold sm:w-auto"
               >
                 {t("advisorPortal.dashboard.goToConversations")}
                 <ArrowRight size={16} />
@@ -193,12 +193,12 @@ export default function AdvisorDashboardPage() {
                     aria-hidden="true"
                     className={`h-1.5 rounded-full transition-all duration-300 ${
                       index === motivationIndex
-                        ? "w-6 bg-[#2F8F4E]"
-                        : "w-1.5 bg-[#2F8F4E]/25"
+                        ? "w-6 bg-[#1E262C]"
+                        : "w-1.5 bg-[#1E262C]/25"
                     }`}
                   />
                 ))}
-                <span className="ml-1 text-[11px] text-[#607568]">
+                <span className="ml-1 text-[11px] text-[#455A64]">
                   {t("advisorPortal.dashboard.newThought")}
                 </span>
               </div>
@@ -207,17 +207,17 @@ export default function AdvisorDashboardPage() {
         </section>
 
         {/* Privacy reminder: plain text, not a card */}
-        <aside className="mb-8 flex max-w-5xl items-start gap-3 border-l-2 border-[#2F8F4E] py-1 pl-4 sm:mb-10 sm:gap-4 sm:pl-5">
+        <aside className="mb-8 flex max-w-5xl items-start gap-3 border-l-2 border-[#5CE1E6] py-1 pl-4 sm:mb-10 sm:gap-4 sm:pl-5">
           <ShieldCheck
             size={21}
             strokeWidth={1.8}
-            className="mt-0.5 shrink-0 text-[#2F8F4E]"
+            className="mt-0.5 shrink-0 text-[#1E262C]"
           />
           <div>
-            <h2 className="font-semibold text-[#173B28]">
+            <h2 className="font-semibold text-[#1E262C]">
               {t("advisorPortal.dashboard.privacyTitle")}
             </h2>
-            <p className="mt-1.5 text-sm leading-6 text-[#607568]">
+            <p className="mt-1.5 text-sm leading-6 text-[#455A64]">
               {t("advisorPortal.dashboard.privacyDescription")}
             </p>
           </div>
@@ -227,7 +227,7 @@ export default function AdvisorDashboardPage() {
         {error && (
           <div
             role="alert"
-            className="mb-6 rounded-xl border border-[#D5E5D1] bg-[#E7F1E3] px-4 py-3 text-sm text-[#173B28] sm:px-5"
+            className="glass-subcard mb-6 border-red-300/60 bg-red-50/75 px-4 py-3 text-sm text-red-700 sm:px-5"
           >
             {error}
           </div>
@@ -236,18 +236,18 @@ export default function AdvisorDashboardPage() {
         {/* Separate recent message lists */}
         <section>
           <div className="mb-5">
-            <h2 className="text-xl font-bold tracking-tight text-[#173B28] sm:text-2xl">
+            <h2 className="text-xl font-bold tracking-tight text-[#1E262C] sm:text-2xl">
               {t("advisorPortal.dashboard.recentMessages")}
             </h2>
-            <p className="mt-1 text-sm leading-6 text-[#607568]">
+            <p className="mt-1 text-sm leading-6 text-[#455A64]">
               {t("advisorPortal.dashboard.recentMessagesDescription")}
             </p>
           </div>
 
           {loading ? (
-            <div className="rounded-2xl border border-[#DCE8D9] bg-white px-5 py-8">
-              <div className="flex items-center justify-center gap-3 text-sm text-[#607568]">
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#DCE8D9] border-t-[#2F8F4E]" />
+            <div className="glass-card px-5 py-8">
+              <div className="flex items-center justify-center gap-3 text-sm text-[#455A64]">
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-[#5CE1E6]" />
                 {t("advisorPortal.dashboard.loading")}
               </div>
             </div>
@@ -272,7 +272,7 @@ export default function AdvisorDashboardPage() {
           )}
         </section>
 
-        <footer className="mt-8 border-t border-[#DCE8D9] pt-4 text-xs leading-5 text-[#7B8F82]">
+        <footer className="mt-8 border-t border-white/35 pt-4 text-xs leading-5 text-[#455A64]">
           {t("advisorPortal.dashboard.footer")}
         </footer>
       </div>
@@ -300,36 +300,36 @@ function RecentMessageSection({
   return (
     <section className="min-w-0">
       <div className="mb-3">
-        <h3 className="font-semibold text-[#173B28]">{title}</h3>
-        <p className="mt-1 text-xs leading-5 text-[#7B8F82]">{description}</p>
+        <h3 className="font-semibold text-[#1E262C]">{title}</h3>
+        <p className="mt-1 text-xs leading-5 text-[#455A64]">{description}</p>
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#D5E5D1] px-4 py-6">
-          <MessageCircle size={19} className="mb-2 text-[#2F8F4E]" />
-          <p className="text-sm text-[#607568]">{emptyMessage}</p>
+        <div className="glass-subcard border-dashed px-4 py-6">
+          <MessageCircle size={19} className="mb-2 text-[#5CE1E6]" />
+          <p className="text-sm text-[#455A64]">{emptyMessage}</p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[#DCE8D9] bg-white">
+        <div className="glass-card overflow-hidden">
           {items.map(({ conversation, message }, index) => (
             <button
               key={`${conversation.conversation_id}-${String(message.sender)}-${index}`}
               type="button"
               onClick={onOpenMessages}
               aria-label={t("advisorPortal.dashboard.openMessages", { session: conversation.session_id })}
-              className={`group flex w-full min-w-0 items-start gap-3 px-4 py-4 text-left transition hover:bg-[#F7FAF5] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2F8F4E] sm:px-5 ${
-                index < items.length - 1 ? "border-b border-[#E4ECE2]" : ""
+              className={`group flex w-full min-w-0 items-start gap-3 px-4 py-4 text-left transition hover:bg-white/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#5CE1E6] sm:px-5 ${
+                index < items.length - 1 ? "border-b border-white/35" : ""
               }`}
             >
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
                 <MessageCircle size={17} />
               </span>
 
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-[#173B28]">
+                <span className="block text-sm font-semibold text-[#1E262C]">
                   {t("advisorPortal.dashboard.session", { session: conversation.session_id.slice(0, 8) })}
                 </span>
-                <span className="mt-1 block break-words text-sm leading-5 text-[#607568]">
+                <span className="mt-1 block break-words text-sm leading-5 text-[#455A64]">
                   {message.type === "audio"
                     ? t("voice.lastMessageWithDuration", {
                         duration: formatAudioDuration(message.audio?.duration_ms),
@@ -340,7 +340,7 @@ function RecentMessageSection({
 
               <ArrowRight
                 size={16}
-                className="mt-1 shrink-0 text-[#2F8F4E] transition-transform group-hover:translate-x-0.5"
+                className="mt-1 shrink-0 text-[#1E262C] transition-transform group-hover:translate-x-0.5"
               />
             </button>
           ))}

@@ -17,11 +17,11 @@ import {
 } from "lucide-react";
 
 const COLORS = {
-  mist: "#FAFBF7",
-  mint: "#E7F1E3",
-  leaf: "#2F8F4E",
-  forest: "#176B3A",
-  ink: "#173B28",
+  mist: "rgba(255, 255, 255, 0.22)",
+  mint: "rgba(255, 255, 255, 0.36)",
+  leaf: "#5CE1E6",
+  forest: "#1E262C",
+  ink: "#1E262C",
 };
 
 export default function AdvisorConversation() {

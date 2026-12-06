@@ -116,17 +116,17 @@ export default function TranslatedText({
     <div className={className}>
       <span>{displayedText}</span>
       {loading && (
-        <span className="mt-1 block text-xs text-[#55705D]">
+        <span className="mt-1 block text-xs text-[#495863]">
           {t("member4.translate.translating")}
         </span>
       )}
       {!loading && failed && (
-        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#718575]">
+        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#495863]">
           <span>{t("member4.translate.unavailable")}</span>
           <button
             type="button"
             onClick={() => setRetryTick((n) => n + 1)}
-            className="inline-flex items-center gap-1 font-semibold text-[#176B3A] underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+            className="inline-flex items-center gap-1 font-semibold text-[#1E262C] underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-[#5CE1E6]"
           >
             <RotateCw className="h-3 w-3" aria-hidden="true" />
             {t("member4.common.tryAgain")}
@@ -136,7 +136,7 @@ export default function TranslatedText({
       {!loading && translated && (
         <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
           {!showOriginal && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#C8DDC2] bg-[#E7F1E3] px-2 py-0.5 font-medium text-[#176B3A]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#5CE1E6]/50 bg-white/45 px-2.5 py-0.5 font-medium text-[#1E262C]">
               <Languages className="h-3 w-3" aria-hidden="true" />
               {t("member4.translate.badge")}
               {sourceLang ? ` (${sourceLang})` : ""}
@@ -145,7 +145,7 @@ export default function TranslatedText({
           <button
             type="button"
             onClick={() => setShowOriginal((prev) => !prev)}
-            className="font-semibold text-[#176B3A] underline underline-offset-2 hover:no-underline focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+            className="font-semibold text-[#1E262C] underline underline-offset-2 hover:no-underline focus:outline-none focus:ring-2 focus:ring-[#5CE1E6]"
           >
             {showOriginal
               ? t("member4.translate.showTranslation")

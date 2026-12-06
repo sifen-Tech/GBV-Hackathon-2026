@@ -11,7 +11,7 @@ export default function EmergencyDisclaimerBanner({
   return (
     <div
       role="note"
-      className={`flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-sm text-amber-950 ${className}`}
+      className={`glass-subcard flex items-start gap-3 border-amber-300/60 bg-amber-50/65 p-4 text-sm text-[#1E262C] ${className}`}
     >
       <AlertTriangle
         size={18}

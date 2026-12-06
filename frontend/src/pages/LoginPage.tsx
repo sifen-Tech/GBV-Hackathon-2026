@@ -149,56 +149,49 @@ export default function LoginPage() {
   };
 
   return (
-    <main
-      className="relative min-h-screen w-full overflow-x-hidden bg-[#FAFBF7] bg-cover bg-center bg-no-repeat px-4 pt-16 pb-10 sm:px-6 sm:py-12"
-      style={{
-        backgroundImage: "url('/safelink-login-bg.png')",
-      }}
-    >
-      <div className="pointer-events-none fixed inset-0 bg-[#FAFBF7]/30" />
-
+    <main className="relative min-h-screen w-full overflow-x-hidden bg-transparent px-4 pt-16 pb-12 sm:px-6 sm:py-12">
       <div
-        className={`relative z-10 mx-auto flex min-h-[calc(100vh-6rem)] w-full flex-col items-center justify-center gap-6 ${
+        className={`relative z-10 mx-auto flex min-h-[calc(100vh-6rem)] w-full flex-col items-center justify-center gap-8 ${
           SHOW_DEMO_LOGIN
-            ? "max-w-[1040px] lg:flex-row lg:items-start lg:justify-center"
-            : "max-w-[400px]"
+            ? "max-w-[1060px] lg:flex-row lg:items-start lg:justify-center"
+            : "max-w-[420px]"
         }`}
       >
         <form
           ref={formRef}
           onSubmit={handleLogin}
-          className="w-full max-w-[410px] shrink-0 rounded-[1.5rem] border border-[#2F8F4E]/15 bg-white/95 px-5 py-6 shadow-[0_20px_60px_rgba(23,59,40,0.14)] backdrop-blur-sm sm:px-7"
+          className="glass-card-elevated w-full max-w-[420px] shrink-0 px-6 py-7 sm:px-8"
         >
           {/* Logo */}
           <div className="mb-3 flex justify-center">
             <img
               src="/safelink-logo.png"
               alt="SafeLink"
-              className="w-[108px] object-contain sm:w-[118px]"
+              className="w-[104px] object-contain sm:w-[114px]"
             />
           </div>
 
           {/* Heading */}
-          <div className="mb-3 text-center">
-            <h1 className="text-2xl font-bold text-[#173B28]">
+          <div className="mb-4 text-center">
+            <h1 className="text-2xl font-bold text-[#1E262C]">
               {t("login.heading")}
             </h1>
-            <p className="mt-1 text-xs text-[#789187]">
+            <p className="mt-1.5 text-xs text-[#495863]">
               {t("login.description")}
             </p>
           </div>
 
           {/* Backend Health / Wakeup Status */}
           {serverStatus === "ready" ? (
-            <div className="mb-3 flex items-center justify-center gap-1.5 rounded-xl bg-[#E7F1E3]/70 px-3 py-1.5 text-[11px] font-medium text-[#176B3A]">
-              <CheckCircle2 size={13} className="shrink-0" />
+            <div className="mb-4 flex items-center justify-center gap-1.5 rounded-full border border-[#7FFFD4]/60 bg-white/40 px-3 py-1.5 text-[11px] font-medium text-[#1E262C]">
+              <CheckCircle2 size={13} className="shrink-0 text-[#5CE1E6]" />
               <span>{t("demoLogin.server.ready")}</span>
             </div>
           ) : (
             <div
               role="status"
               aria-live="polite"
-              className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-xs text-amber-900"
+              className="mb-4 flex items-center justify-between gap-2 rounded-2xl border border-amber-300/60 bg-amber-50/75 px-3 py-2 text-xs text-amber-950 backdrop-blur-sm"
             >
               <div className="flex items-center gap-2">
                 <Loader2
@@ -219,7 +212,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => void pingBackendHealth()}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2 py-1 text-[11px] font-semibold text-amber-900 shadow-xs transition hover:bg-amber-100"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-amber-900 shadow-xs transition hover:bg-white"
                 >
                   <RefreshCw size={11} />
                   <span>{t("demoLogin.server.retry")}</span>
@@ -229,10 +222,10 @@ export default function LoginPage() {
           )}
 
           {/* Language Selection */}
-          <div className="mb-3">
+          <div className="mb-4">
             <label
               htmlFor="login-language"
-              className="mb-1 block text-xs font-semibold text-[#173B28]"
+              className="mb-1.5 block text-xs font-semibold text-[#1E262C]"
             >
               {t("chooseLanguage")}
             </label>
@@ -240,7 +233,7 @@ export default function LoginPage() {
               id="login-language"
               value={language}
               onChange={(e) => setLanguage(e.target.value as Language)}
-              className="w-full rounded-xl border border-[#2F8F4E]/20 bg-[#FAFBF7] px-4 py-2 text-sm text-[#173B28] outline-none transition focus:border-[#2F8F4E] focus:bg-white focus:ring-2 focus:ring-[#2F8F4E]/10"
+              className="glass-input w-full px-4 py-2.5 text-sm"
             >
               <option value="en">{t("language.en")}</option>
               <option value="am">{t("language.am")}</option>
@@ -250,10 +243,10 @@ export default function LoginPage() {
           </div>
 
           {/* ID */}
-          <div className="mb-3">
+          <div className="mb-4">
             <label
               htmlFor="login-id"
-              className="mb-1 block text-xs font-semibold text-[#173B28]"
+              className="mb-1.5 block text-xs font-semibold text-[#1E262C]"
             >
               {t("auth.login.idLabel")}
             </label>
@@ -267,15 +260,15 @@ export default function LoginPage() {
               }}
               placeholder={t("auth.login.idPlaceholder")}
               autoComplete="username"
-              className="w-full rounded-xl border border-[#2F8F4E]/20 bg-[#FAFBF7] px-4 py-2.5 text-sm text-[#173B28] outline-none transition placeholder:text-[#9AAEA4] focus:border-[#2F8F4E] focus:bg-white focus:ring-2 focus:ring-[#2F8F4E]/10"
+              className="glass-input w-full px-4 py-2.5 text-sm"
             />
           </div>
 
           {/* Password + Show/Hide */}
-          <div className="mb-2">
+          <div className="mb-2.5">
             <label
               htmlFor="login-password"
-              className="mb-1 block text-xs font-semibold text-[#173B28]"
+              className="mb-1.5 block text-xs font-semibold text-[#1E262C]"
             >
               {t("auth.fields.password")}
             </label>
@@ -291,14 +284,14 @@ export default function LoginPage() {
                 }}
                 placeholder={t("auth.login.passwordPlaceholder")}
                 autoComplete="current-password"
-                className="w-full rounded-xl border border-[#2F8F4E]/20 bg-[#FAFBF7] px-4 py-2.5 pr-16 text-sm text-[#173B28] outline-none transition placeholder:text-[#9AAEA4] focus:border-[#2F8F4E] focus:bg-white focus:ring-2 focus:ring-[#2F8F4E]/10"
+                className="glass-input w-full px-4 py-2.5 pr-16 text-sm"
               />
 
               <button
                 type="button"
                 onClick={() => setShowPassword((current) => !current)}
                 aria-label={t(showPassword ? "login.hide" : "login.show")}
-                className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-1 text-xs font-semibold text-[#2F8F4E] hover:text-[#176B3A]"
+                className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-1 text-xs font-semibold text-[#1E262C] hover:opacity-75"
               >
                 {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 <span>{t(showPassword ? "login.hide" : "login.show")}</span>
@@ -307,11 +300,11 @@ export default function LoginPage() {
           </div>
 
           {/* Forgot Password link */}
-          <div className="mb-3 text-right">
+          <div className="mb-4 text-right">
             <button
               type="button"
               onClick={() => navigate("/forgot-password")}
-              className="text-xs font-semibold text-[#176B3A] hover:underline"
+              className="text-xs font-semibold text-[#1E262C] hover:underline"
             >
               {t("auth.login.forgotPassword")}
             </button>
@@ -321,7 +314,7 @@ export default function LoginPage() {
           {error && (
             <div
               role="alert"
-              className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600"
+              className="mb-4 rounded-xl border border-red-200 bg-red-50/85 px-3 py-2 text-xs text-red-700"
             >
               {error}
             </div>
@@ -331,26 +324,26 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center rounded-xl bg-[#2F8F4E] py-2.5 text-sm font-semibold text-white shadow-md shadow-[#2F8F4E]/20 transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-60"
+            className="glass-pill-glow w-full py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? t("login.signingIn") : t("auth.login.loginButton")}
           </button>
 
           {/* Create Account */}
-          <div className="mt-4 text-center">
-            <span className="text-xs text-[#789187]">
+          <div className="mt-5 text-center">
+            <span className="text-xs text-[#495863]">
               {t("login.newSession")}{" "}
             </span>
             <button
               type="button"
               onClick={() => navigate("/create")}
-              className="text-xs font-semibold text-[#176B3A] hover:underline"
+              className="text-xs font-semibold text-[#1E262C] hover:underline"
             >
               {t("auth.login.createAccount")}
             </button>
           </div>
 
-          <div className="mt-3 border-t border-[#E5ECE2] pt-3 text-center">
+          <div className="mt-4 border-t border-white/35 pt-4 text-center">
             <button
               type="button"
               onClick={() =>
