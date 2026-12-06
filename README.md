@@ -13,6 +13,8 @@ Women need a safer, more accessible way to understand their options, request sup
 
 ## 2. Our Solution
 
+Demo Video: https://claude.ai/artifact/4EQjJNnJcHp1akDvEybrpF
+
 SafeLink brings awareness, private reporting, support access, and accountability into one platform.
 
 It allows users to explore educational resources, submit reports, access support information, and communicate with advisors while maintaining control over the information they share.
@@ -91,3 +93,4 @@ SafeLink is built around three principles:
 - **Accountability:** Reporting processes and verified updates should be more transparent.
 
 **SafeLink — Her Safety, Our Innovation.**
+
