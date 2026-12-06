@@ -101,34 +101,34 @@ export default function ResetPassword() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f7f5f6] px-5 py-10 text-[#3e1919] sm:px-6">
+    <main className="relative min-h-screen overflow-hidden px-5 py-10 text-[#1E262C] sm:px-6">
       <div className="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-lg items-center justify-center">
         <div className="w-full">
           {/* HEADER */}
           <div className="mb-8 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#3e1919] text-2xl text-[#f0e2d6]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#5CE1E6]/45 bg-[#1E262C] text-2xl text-[#7FFFD4] shadow-[0_8px_24px_rgba(30,38,44,0.2)]">
               🔐
             </div>
 
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#a79093]">
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#455A64]">
               {t("advisorPortal.common.portal")}
             </p>
 
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#3e1919] sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#1E262C] sm:text-3xl">
               {t("advisorWorkspace.resetPassword.title")}
             </h1>
 
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#a79093]">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#455A64]">
               {t("advisorWorkspace.resetPassword.description")}
             </p>
           </div>
 
           {/* FORM */}
-          <div className="border-y border-[#a79093]/30 bg-white px-6 py-7 sm:px-8 sm:py-8">
+          <div className="glass-card-elevated px-6 py-7 sm:px-8 sm:py-8">
             {/* ERROR */}
             {error && (
-              <div className="mb-6 border-l-4 border-[#3e1919] bg-[#f0e2d6] px-4 py-3">
-                <p className="text-sm leading-5 text-[#3e1919]">
+              <div className="mb-6 rounded-2xl border border-red-200/80 bg-red-50/80 px-4 py-3">
+                <p className="text-sm leading-5 text-red-700">
                   {error}
                 </p>
               </div>
@@ -136,8 +136,8 @@ export default function ResetPassword() {
 
             {/* SUCCESS */}
             {success && (
-              <div className="mb-6 border-l-4 border-[#3e1919] bg-[#f0e2d6] px-4 py-3">
-                <p className="text-sm leading-5 text-[#3e1919]">
+              <div className="mb-6 rounded-2xl border border-[#7FFFD4]/70 bg-[#7FFFD4]/20 px-4 py-3">
+                <p className="text-sm leading-5 text-[#1E262C]">
                   {success}
                 </p>
               </div>
@@ -148,7 +148,7 @@ export default function ResetPassword() {
               <div>
                 <label
                   htmlFor="newPassword"
-                  className="mb-2 block text-sm font-semibold text-[#3e1919]"
+                  className="mb-2 block text-sm font-semibold text-[#1E262C]"
                 >
                   {t("advisorWorkspace.profileNewPassword")}
                 </label>
@@ -163,7 +163,7 @@ export default function ResetPassword() {
                   placeholder={t("advisorWorkspace.enterNewPassword")}
                   autoComplete="new-password"
                   disabled={loading}
-                  className="w-full border border-[#a79093]/40 bg-[#f7f5f6] px-4 py-3 text-sm text-[#3e1919] outline-none transition placeholder:text-[#a79093] focus:border-[#3e1919] focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                  className="glass-input w-full px-4 py-3 text-sm text-[#1E262C] outline-none placeholder:text-[#64748B] disabled:cursor-not-allowed disabled:opacity-60"
                 />
               </div>
 
@@ -171,7 +171,7 @@ export default function ResetPassword() {
               <div>
                 <label
                   htmlFor="confirmPassword"
-                  className="mb-2 block text-sm font-semibold text-[#3e1919]"
+                  className="mb-2 block text-sm font-semibold text-[#1E262C]"
                 >
                   {t("advisorWorkspace.confirmPassword")}
                 </label>
@@ -186,13 +186,13 @@ export default function ResetPassword() {
                   placeholder={t("advisorWorkspace.confirmNewPassword")}
                   autoComplete="new-password"
                   disabled={loading}
-                  className="w-full border border-[#a79093]/40 bg-[#f7f5f6] px-4 py-3 text-sm text-[#3e1919] outline-none transition placeholder:text-[#a79093] focus:border-[#3e1919] focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                  className="glass-input w-full px-4 py-3 text-sm text-[#1E262C] outline-none placeholder:text-[#64748B] disabled:cursor-not-allowed disabled:opacity-60"
                 />
               </div>
 
               {/* PASSWORD REQUIREMENT */}
-              <div className="border-l-2 border-[#a79093] pl-3">
-                <p className="text-xs leading-5 text-[#a79093]">
+              <div className="border-l-2 border-[#5CE1E6] pl-3">
+                <p className="text-xs leading-5 text-[#455A64]">
                   {t("advisorWorkspace.passwordLengthError")}
                 </p>
               </div>
@@ -201,7 +201,7 @@ export default function ResetPassword() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#3e1919] px-4 py-3 text-sm font-semibold text-[#f0e2d6] transition hover:bg-[#3e1919]/90 focus:outline-none focus:ring-2 focus:ring-[#3e1919]/30 disabled:cursor-not-allowed disabled:opacity-50"
+                className="glass-pill-glow w-full py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading
                   ? t("advisorWorkspace.resetPassword.resetting")
@@ -210,10 +210,10 @@ export default function ResetPassword() {
             </form>
 
             {/* BACK TO LOGIN */}
-            <div className="mt-6 border-t border-[#a79093]/20 pt-6 text-center">
+            <div className="mt-6 border-t border-white/40 pt-6 text-center">
               <Link
                 to="/advisor/login"
-                className="text-sm font-semibold text-[#3e1919] transition hover:text-[#a79093] hover:underline"
+                className="text-sm font-semibold text-[#1E262C] transition hover:text-[#0F766E] hover:underline"
               >
                 {t("advisorPortal.common.backToLogin")}
               </Link>
@@ -224,12 +224,12 @@ export default function ResetPassword() {
           <div className="mt-6 flex items-start gap-3 px-2">
             <span className="text-sm">🔒</span>
 
-            <p className="text-xs leading-5 text-[#a79093]">
+            <p className="text-xs leading-5 text-[#455A64]">
               {t("advisorWorkspace.resetPassword.securityNote")}
             </p>
           </div>
 
-          <p className="mt-6 text-center text-xs text-[#a79093]">
+          <p className="mt-6 text-center text-xs text-[#455A64]">
             {t("advisorWorkspace.safeLinkAdvisorPortal")}
           </p>
         </div>

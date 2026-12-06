@@ -129,18 +129,18 @@ function FeedPreferencesPage() {
   const canSave: boolean = isValidActionSequence(sequence);
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] px-4 py-10 text-[#173B28]">
+    <main className="min-h-screen bg-transparent px-4 py-10 text-[#1E262C]">
       <section
         aria-labelledby="feed-preferences-title"
-        className="mx-auto w-full max-w-xl rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm sm:p-8"
+        className="glass-card-elevated mx-auto w-full max-w-xl p-6 sm:p-8"
       >
         <h1 id="feed-preferences-title" className="text-2xl font-semibold tracking-tight">
           Settings
         </h1>
-        <p className="mt-3 text-sm leading-6 text-[#607568]">
+        <p className="mt-3 text-sm leading-6 text-[#3D4B56]">
           Choose an optional shortcut using actions already available in Kora.
         </p>
-        <p className="mt-2 text-xs leading-5 text-[#7B8F82]">
+        <p className="mt-2 text-xs leading-5 text-[#495863]">
           These preferences are stored only in this browser profile.
         </p>
 
@@ -161,7 +161,7 @@ function FeedPreferencesPage() {
                   id={`action-step-${index}`}
                   value={action}
                   onChange={(event) => updateAction(index, event.target.value)}
-                  className="min-h-11 w-full rounded-xl border border-[#DCE8D9] bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8F4E]"
+                  className="glass-input min-h-11 w-full px-3 text-sm"
                 >
                   {ACTION_SEQUENCE_ACTIONS.map((option) => (
                     <option
@@ -181,7 +181,7 @@ function FeedPreferencesPage() {
                 onClick={() => moveAction(index, -1)}
                 disabled={index === 0}
                 aria-label={`Move step ${index + 1} up`}
-                className="min-h-11 rounded-xl border border-[#DCE8D9] px-3 text-sm disabled:opacity-40"
+                className="glass-pill-secondary min-h-11 px-3.5 text-sm disabled:opacity-40"
               >
                 ↑
               </button>
@@ -189,7 +189,7 @@ function FeedPreferencesPage() {
                 type="button"
                 onClick={() => removeAction(index)}
                 aria-label={`Remove step ${index + 1}`}
-                className="min-h-11 rounded-xl border border-[#DCE8D9] px-3 text-sm text-[#607568] hover:bg-[#F5F8F3]"
+                className="glass-pill-secondary min-h-11 px-3.5 text-sm"
               >
                 Remove
               </button>
@@ -197,12 +197,12 @@ function FeedPreferencesPage() {
           ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={addAction}
             disabled={sequence.length >= ACTION_SEQUENCE_ACTIONS.length}
-            className="rounded-xl border border-[#DCE8D9] px-4 py-2.5 text-sm font-medium text-[#365844] hover:bg-[#F5F8F3] disabled:cursor-not-allowed disabled:opacity-50"
+            className="glass-pill-secondary px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
           >
             Add step
           </button>
@@ -210,7 +210,7 @@ function FeedPreferencesPage() {
             type="button"
             onClick={handleSave}
             disabled={!canSave || isSaving}
-            className="rounded-xl bg-[#2F8F4E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-50"
+            className="glass-pill-glow px-5 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
           >
             Save
           </button>
@@ -218,14 +218,14 @@ function FeedPreferencesPage() {
             type="button"
             onClick={handleDisable}
             disabled={!isConfigured || isSaving}
-            className="rounded-xl px-4 py-2.5 text-sm font-medium text-[#607568] hover:bg-[#F5F8F3] disabled:cursor-not-allowed disabled:opacity-50"
+            className="glass-pill-secondary px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
           >
             Turn off
           </button>
         </div>
 
         {!canSave && sequence.length > 0 && (
-          <p className="mt-3 text-xs text-[#7B8F82]">
+          <p className="mt-3 text-xs text-[#495863]">
             Choose at least three different actions.
           </p>
         )}
@@ -235,7 +235,7 @@ function FeedPreferencesPage() {
           </p>
         )}
         {status && (
-          <p role="status" className="mt-4 text-sm text-[#365844]">
+          <p role="status" className="mt-4 text-sm font-medium text-[#1E262C]">
             {status}
           </p>
         )}
@@ -243,7 +243,7 @@ function FeedPreferencesPage() {
         <Link
           to="/"
           onClick={() => setSequence([])}
-          className="mt-7 inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-[#607568] hover:bg-[#F5F8F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8F4E]"
+          className="glass-pill-secondary mt-7 inline-flex min-h-11 items-center px-5 text-sm"
         >
           Return to Kora
         </Link>

@@ -209,9 +209,9 @@ export default function ReviewerReportDetailPage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#FAFBF7] text-[#173B28]">
-        <div className="flex items-center gap-3 text-sm text-[#607568]">
-          <Loader2 size={18} className="animate-spin text-[#2F8F4E]" />
+      <main className="flex min-h-screen items-center justify-center bg-transparent text-[#1E262C]">
+        <div className="glass-card flex items-center gap-3 px-6 py-4 text-sm text-[#455A64]">
+          <Loader2 size={18} className="animate-spin text-[#5CE1E6]" />
           <span>{t("common.loading")}</span>
         </div>
       </main>
@@ -220,16 +220,18 @@ export default function ReviewerReportDetailPage() {
 
   if (!report) {
     return (
-      <main className="min-h-screen bg-[#FAFBF7] px-4 py-10 text-[#173B28]">
-        <QuickExit />
-        <div className="mx-auto max-w-xl rounded-2xl border border-red-200 bg-white p-6 text-center">
+      <main className="min-h-screen bg-transparent px-4 py-10 text-[#1E262C]">
+        <div className="glass-card-elevated mx-auto max-w-xl p-6 text-center">
+          <div className="mb-4 flex justify-end">
+            <QuickExit inline />
+          </div>
           <p className="text-sm text-red-700">
             {error || t("report.errors.loadDetailFailed")}
           </p>
           <button
             type="button"
             onClick={() => navigate("/reviewer/dashboard")}
-            className="mt-4 rounded-xl bg-[#176B3A] px-4 py-2 text-sm font-semibold text-white"
+            className="glass-pill-glow mt-4 px-5 py-2 text-sm font-semibold"
           >
             {t("auth.reviewer.heading")}
           </button>
@@ -239,43 +241,44 @@ export default function ReviewerReportDetailPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] px-4 py-8 text-[#173B28] sm:px-7">
-      <QuickExit />
-
-      <div className="mx-auto max-w-6xl space-y-6 pt-8 sm:pt-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <main className="min-h-screen bg-transparent px-4 py-8 text-[#1E262C] sm:px-7">
+      <div className="mx-auto max-w-6xl space-y-6">
+        <div className="glass-nav flex flex-wrap items-center justify-between gap-3 rounded-full px-5 py-3">
           <button
             type="button"
             onClick={() => navigate("/reviewer/dashboard")}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#176B3A] hover:underline"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1E262C] hover:underline"
           >
             <ArrowLeft size={16} />
             <span>{t("auth.reviewer.heading")}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-white px-4 py-2 text-sm font-semibold text-[#173B28] hover:bg-[#F4F7F2]"
-          >
-            <LogOut size={15} />
-            <span>{t("common.logOut")}</span>
-          </button>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="glass-pill-secondary inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#1E262C]"
+            >
+              <LogOut size={15} />
+              <span>{t("common.logOut")}</span>
+            </button>
+            <QuickExit inline />
+          </div>
         </div>
 
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="rounded-2xl border border-red-300/60 bg-red-50/75 px-4 py-3 text-sm text-red-700 backdrop-blur-sm"
           >
             {error}
           </div>
         )}
 
         {/* Report Header (SAFE ID only) */}
-        <header className="rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm">
+        <header className="glass-card-elevated p-6">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-mono text-xl font-bold text-[#176B3A]">
+            <span className="font-mono text-xl font-bold text-[#1E262C]">
               {report.reference_number}
             </span>
             <ReportStatusBadge status={report.status} />
@@ -283,17 +286,17 @@ export default function ReviewerReportDetailPage() {
             {report.needs_human_review && <NeedsReviewBadge />}
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-4 text-xs text-[#607568]">
+          <div className="mt-3 flex flex-wrap gap-4 text-xs text-[#455A64]">
             <span>
               {t("report.reviewer.safeId")}:{" "}
-              <strong className="font-mono text-[#173B28]">
+              <strong className="font-mono text-[#1E262C]">
                 {report.safelink_id}
               </strong>
             </span>
             <span>•</span>
             <span>
               {t("report.reviewer.roleLabel")}:{" "}
-              <strong className="text-[#173B28]">
+              <strong className="text-[#1E262C]">
                 {roleLabel(report.reporter_role, report.reporter_role_other)}
               </strong>
             </span>
@@ -305,15 +308,15 @@ export default function ReviewerReportDetailPage() {
         <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           {/* Left column: Report content, Evidence, Secure Chat */}
           <div className="space-y-6">
-            <section className="rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm">
-              <h2 className="text-base font-bold text-[#173B28]">
+            <section className="glass-card p-6">
+              <h2 className="text-base font-bold text-[#1E262C]">
                 {t("report.detail.submittedInfo")}
               </h2>
 
-              <div className="mt-4 space-y-3 text-sm">
+              <div className="mt-4 space-y-3 text-sm text-[#1E262C]">
                 {report.content.short_message && (
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#455A64]">
                       {t("report.urgent.messageLabel")}
                     </p>
                     <p className="mt-1 whitespace-pre-wrap">
@@ -323,7 +326,7 @@ export default function ReviewerReportDetailPage() {
                 )}
                 {report.content.location_text && (
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#455A64]">
                       {t("report.urgent.locationLabel")}
                     </p>
                     <p className="mt-1">{report.content.location_text}</p>
@@ -331,7 +334,7 @@ export default function ReviewerReportDetailPage() {
                 )}
                 {report.content.preferred_safe_contact && (
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#455A64]">
                       {t("report.urgent.safeContactLabel")}
                     </p>
                     <p className="mt-1">
@@ -341,7 +344,7 @@ export default function ReviewerReportDetailPage() {
                 )}
                 {report.content.what_happened && (
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#455A64]">
                       {t("report.form.whatHappened")}
                     </p>
                     <p className="mt-1 whitespace-pre-wrap">
@@ -351,7 +354,7 @@ export default function ReviewerReportDetailPage() {
                 )}
                 {report.content.where && (
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#455A64]">
                       {t("report.form.where")}
                     </p>
                     <p className="mt-1">{report.content.where}</p>
@@ -359,7 +362,7 @@ export default function ReviewerReportDetailPage() {
                 )}
                 {report.content.when_text && (
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#455A64]">
                       {t("report.form.when")}
                     </p>
                     <p className="mt-1">{report.content.when_text}</p>
@@ -367,7 +370,7 @@ export default function ReviewerReportDetailPage() {
                 )}
                 {report.content.who_involved && (
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#455A64]">
                       {t("report.form.whoInvolved")}
                     </p>
                     <p className="mt-1">{report.content.who_involved}</p>
@@ -375,7 +378,7 @@ export default function ReviewerReportDetailPage() {
                 )}
                 {report.content.additional_details && (
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#455A64]">
                       {t("report.form.additionalDetails")}
                     </p>
                     <p className="mt-1 whitespace-pre-wrap">
@@ -385,7 +388,7 @@ export default function ReviewerReportDetailPage() {
                 )}
                 {report.content.letter_title && (
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#455A64]">
                       {t("report.letter.titleLabel")}
                     </p>
                     <p className="mt-1 font-semibold">
@@ -395,7 +398,7 @@ export default function ReviewerReportDetailPage() {
                 )}
                 {report.content.letter_body && (
                   <div>
-                    <p className="text-xs font-semibold uppercase text-[#607568]">
+                    <p className="text-xs font-semibold uppercase text-[#455A64]">
                       {t("report.letter.bodyLabel")}
                     </p>
                     <p className="mt-1 whitespace-pre-wrap">
@@ -406,28 +409,28 @@ export default function ReviewerReportDetailPage() {
               </div>
 
               {report.screening && (
-                <div className="mt-5 rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#2F8F4E]">
+                <div className="glass-subcard mt-5 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#455A64]">
                     {t("report.reviewer.screeningSummaryTitle")}
                   </p>
-                  <p className="mt-1 text-xs text-[#607568]">
+                  <p className="mt-1 text-xs text-[#455A64]">
                     {t("report.reviewer.screeningNeutralNote")}
                   </p>
-                  <p className="mt-2 text-sm font-medium text-[#173B28]">
+                  <p className="mt-2 text-sm font-medium text-[#1E262C]">
                     {report.screening.outcome === "unclear"
                       ? t("report.reviewer.screeningUnclear")
                       : t("report.reviewer.screeningPotential")}
                   </p>
                   {report.screening.answers.q6_brief_description && (
-                    <p className="mt-2 whitespace-pre-wrap text-xs text-[#607568]">
+                    <p className="mt-2 whitespace-pre-wrap text-xs text-[#455A64]">
                       {report.screening.answers.q6_brief_description}
                     </p>
                   )}
                 </div>
               )}
 
-              <div className="mt-5 border-t border-[#E5ECE2] pt-4">
-                <h3 className="mb-2.5 text-sm font-semibold text-[#173B28]">
+              <div className="mt-5 border-t border-white/35 pt-4">
+                <h3 className="mb-2.5 text-sm font-semibold text-[#1E262C]">
                   {t("report.evidence.title")}
                 </h3>
                 <EvidenceAttachmentList
@@ -447,7 +450,7 @@ export default function ReviewerReportDetailPage() {
 
             {/* Secure Chat with Reporter */}
             <section className="space-y-2.5">
-              <h2 className="text-base font-bold text-[#173B28]">
+              <h2 className="text-base font-bold text-[#1E262C]">
                 {t("report.reviewer.chatTitle")}
               </h2>
               <ReportConversationThread
@@ -464,10 +467,10 @@ export default function ReviewerReportDetailPage() {
           {/* Right column: Status Update, Internal Actions, Audit Log */}
           <div className="space-y-6">
             {/* Update Status */}
-            <section className="rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm">
+            <section className="glass-card p-6">
               <div className="flex items-center gap-2">
-                <ShieldCheck size={18} className="text-[#2F8F4E]" />
-                <h2 className="text-base font-bold text-[#173B28]">
+                <ShieldCheck size={18} className="text-[#5CE1E6]" />
+                <h2 className="text-base font-bold text-[#1E262C]">
                   {t("report.reviewer.updateStatusTitle")}
                 </h2>
               </div>
@@ -480,7 +483,7 @@ export default function ReviewerReportDetailPage() {
                       e.target.value as Exclude<ReportStatus, "Submitted">,
                     )
                   }
-                  className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2.5 text-sm text-[#173B28]"
+                  className="glass-input w-full px-3.5 py-2.5 text-sm text-[#1E262C]"
                 >
                   {STATUS_OPTIONS.map((st) => (
                     <option key={st} value={st}>
@@ -490,21 +493,21 @@ export default function ReviewerReportDetailPage() {
                 </select>
 
                 {nextStatus === "Referred" && (
-                  <div className="space-y-2.5 rounded-2xl border border-sky-200 bg-sky-50/60 p-3.5">
+                  <div className="glass-subcard space-y-2.5 border-sky-300/60 p-3.5">
                     <input
                       type="text"
                       required
                       value={referralService}
                       onChange={(e) => setReferralService(e.target.value)}
                       placeholder={t("report.reviewer.referralServicePlaceholder")}
-                      className="w-full rounded-xl border border-sky-200 bg-white px-3 py-2 text-sm"
+                      className="glass-input w-full px-3 py-2 text-sm text-[#1E262C]"
                     />
                     <textarea
                       rows={2}
                       value={referralNotes}
                       onChange={(e) => setReferralNotes(e.target.value)}
                       placeholder={t("report.reviewer.referralNotesPlaceholder")}
-                      className="w-full rounded-xl border border-sky-200 bg-white px-3 py-2 text-sm"
+                      className="glass-input w-full px-3 py-2 text-sm text-[#1E262C]"
                     />
                   </div>
                 )}
@@ -514,13 +517,13 @@ export default function ReviewerReportDetailPage() {
                   value={statusNote}
                   onChange={(e) => setStatusNote(e.target.value)}
                   placeholder={t("report.reviewer.statusNotePlaceholder")}
-                  className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2.5 text-sm"
+                  className="glass-input w-full px-3.5 py-2.5 text-sm text-[#1E262C]"
                 />
 
                 <button
                   type="submit"
                   disabled={updatingStatus}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#176B3A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2F8F4E] disabled:opacity-60"
+                  className="glass-pill-glow inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
                 >
                   {updatingStatus && (
                     <Loader2 size={14} className="animate-spin" />
@@ -531,14 +534,14 @@ export default function ReviewerReportDetailPage() {
             </section>
 
             {/* Internal Reviewer Actions (hidden from survivor) */}
-            <section className="rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm">
+            <section className="glass-card p-6">
               <div className="flex items-center gap-2">
-                <Lock size={16} className="text-[#176B3A]" />
-                <h2 className="text-base font-bold text-[#173B28]">
+                <Lock size={16} className="text-[#1E262C]" />
+                <h2 className="text-base font-bold text-[#1E262C]">
                   {t("report.reviewer.internalActionsTitle")}
                 </h2>
               </div>
-              <p className="mt-1 text-xs text-[#607568]">
+              <p className="mt-1 text-xs text-[#455A64]">
                 {t("report.reviewer.internalActionsNotice")}
               </p>
 
@@ -548,12 +551,12 @@ export default function ReviewerReportDetailPage() {
                   value={actionNote}
                   onChange={(e) => setActionNote(e.target.value)}
                   placeholder={t("report.reviewer.internalActionPlaceholder")}
-                  className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2.5 text-sm"
+                  className="glass-input w-full px-3.5 py-2.5 text-sm text-[#1E262C]"
                 />
                 <button
                   type="submit"
                   disabled={!actionNote.trim() || savingAction}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-2.5 text-sm font-semibold text-[#176B3A] hover:bg-[#E7F1E3] disabled:opacity-50"
+                  className="glass-pill-secondary inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#1E262C] disabled:opacity-50"
                 >
                   {savingAction && <Loader2 size={14} className="animate-spin" />}
                   <span>{t("report.reviewer.recordActionButton")}</span>
@@ -564,10 +567,10 @@ export default function ReviewerReportDetailPage() {
                 {(report.internal_actions ?? []).map((act) => (
                   <div
                     key={act.action_id}
-                    className="rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] p-3 text-xs"
+                    className="glass-subcard p-3 text-xs"
                   >
-                    <p className="text-[#173B28]">{act.note}</p>
-                    <p className="mt-1 text-[11px] text-[#607568]">
+                    <p className="text-[#1E262C]">{act.note}</p>
+                    <p className="mt-1 text-[11px] text-[#455A64]">
                       {act.reviewer_id} ·{" "}
                       {new Date(act.created_at).toLocaleString()}
                     </p>
@@ -577,10 +580,10 @@ export default function ReviewerReportDetailPage() {
             </section>
 
             {/* Audit Trail */}
-            <section className="rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm">
+            <section className="glass-card p-6">
               <div className="flex items-center gap-2">
-                <ClipboardList size={16} className="text-[#2F8F4E]" />
-                <h2 className="text-base font-bold text-[#173B28]">
+                <ClipboardList size={16} className="text-[#5CE1E6]" />
+                <h2 className="text-base font-bold text-[#1E262C]">
                   {t("report.reviewer.auditTitle")}
                 </h2>
               </div>
@@ -589,12 +592,12 @@ export default function ReviewerReportDetailPage() {
                 {auditLogs.map((entry) => (
                   <div
                     key={entry.audit_id}
-                    className="rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3 py-2 text-xs"
+                    className="glass-subcard px-3 py-2 text-xs"
                   >
-                    <p className="font-semibold text-[#173B28]">
+                    <p className="font-semibold text-[#1E262C]">
                       {entry.action}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#607568]">
+                    <p className="mt-0.5 text-[11px] text-[#455A64]">
                       {entry.actor_role} ({entry.actor_id}) ·{" "}
                       {new Date(entry.created_at).toLocaleString()}
                     </p>

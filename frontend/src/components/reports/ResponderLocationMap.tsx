@@ -85,14 +85,14 @@ export default function ResponderLocationMap({
   return (
     <section
       aria-labelledby="responder-gps-map-title"
-      className="rounded-3xl border border-[#BBD8C0] bg-white p-6 shadow-sm"
+      className="glass-card p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <MapPin size={18} className="text-[#176B3A]" aria-hidden="true" />
+          <MapPin size={18} className="text-[#1E262C]" aria-hidden="true" />
           <h2
             id="responder-gps-map-title"
-            className="text-base font-bold text-[#173B28]"
+            className="text-base font-bold text-[#1E262C]"
           >
             {t("report.reviewer.gpsMapTitle", {
               defaultValue: "One-Time Urgent GPS Location",
@@ -100,44 +100,44 @@ export default function ResponderLocationMap({
           </h2>
         </div>
 
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#E7F1E3] px-3 py-1 text-[11px] font-semibold text-[#176B3A]">
-          <ShieldCheck size={13} aria-hidden="true" />
+        <span className="inline-flex items-center gap-1 rounded-full border border-[#7FFFD4]/60 bg-white/45 px-3 py-1 text-[11px] font-semibold text-[#1E262C]">
+          <ShieldCheck size={13} aria-hidden="true" className="text-[#5CE1E6]" />
           {t("report.reviewer.responderOnlyBadge", {
             defaultValue: "Authorized Responder Only",
           })}
         </span>
       </div>
 
-      <div className="mt-4 grid gap-3 rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4 text-xs sm:grid-cols-3">
+      <div className="glass-subcard mt-4 grid gap-3 p-4 text-xs sm:grid-cols-3">
         <div>
-          <p className="font-semibold uppercase text-[#607568]">
+          <p className="font-semibold uppercase text-[#495863]">
             {t("report.reviewer.gpsCoordinates", { defaultValue: "Coordinates" })}
           </p>
-          <p className="mt-1 font-mono text-sm font-semibold text-[#173B28]">
+          <p className="mt-1 font-mono text-sm font-semibold text-[#1E262C]">
             {latStr}, {lonStr}
           </p>
         </div>
         <div>
-          <p className="font-semibold uppercase text-[#607568]">
+          <p className="font-semibold uppercase text-[#495863]">
             {t("report.reviewer.gpsAccuracy", { defaultValue: "Accuracy" })}
           </p>
-          <p className="mt-1 font-mono text-sm font-semibold text-[#173B28]">
+          <p className="mt-1 font-mono text-sm font-semibold text-[#1E262C]">
             {formattedAccuracy}
           </p>
         </div>
         <div>
-          <p className="font-semibold uppercase text-[#607568]">
+          <p className="font-semibold uppercase text-[#495863]">
             {t("report.reviewer.gpsCapturedAt", { defaultValue: "Captured at" })}
           </p>
-          <p className="mt-1 text-sm font-medium text-[#173B28]">
+          <p className="mt-1 text-sm font-medium text-[#1E262C]">
             {formattedTime}
           </p>
         </div>
       </div>
 
       {locationText && (
-        <p className="mt-3 text-xs text-[#607568]">
-          <span className="font-semibold text-[#173B28]">
+        <p className="mt-3 text-xs text-[#3D4B56]">
+          <span className="font-semibold text-[#1E262C]">
             {t("report.reviewer.manualLocationNote", {
               defaultValue: "Reporter location note:",
             })}{" "}
@@ -146,8 +146,8 @@ export default function ResponderLocationMap({
         </p>
       )}
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-[#DCE8D9] bg-[#F4F7F2]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE8D9] bg-white px-3 py-2">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-white/45 bg-white/30 backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/40 bg-white/35 px-3 py-2">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -156,7 +156,7 @@ export default function ResponderLocationMap({
               }
               disabled={delta <= MIN_DELTA}
               aria-label="Zoom in map"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DCE8D9] bg-[#FAFBF7] text-[#173B28] transition hover:bg-[#E7F1E3] disabled:opacity-40"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/50 bg-white/45 text-[#1E262C] transition hover:bg-white/70 disabled:opacity-40"
             >
               <Plus size={15} />
             </button>
@@ -167,7 +167,7 @@ export default function ResponderLocationMap({
               }
               disabled={delta >= MAX_DELTA}
               aria-label="Zoom out map"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DCE8D9] bg-[#FAFBF7] text-[#173B28] transition hover:bg-[#E7F1E3] disabled:opacity-40"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/50 bg-white/45 text-[#1E262C] transition hover:bg-white/70 disabled:opacity-40"
             >
               <Minus size={15} />
             </button>
@@ -175,7 +175,7 @@ export default function ResponderLocationMap({
               type="button"
               onClick={() => setDelta(DEFAULT_DELTA)}
               aria-label="Recenter map"
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#DCE8D9] bg-[#FAFBF7] px-2.5 text-xs font-semibold text-[#173B28] transition hover:bg-[#E7F1E3]"
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-white/50 bg-white/45 px-3 text-xs font-semibold text-[#1E262C] transition hover:bg-white/70"
             >
               <Crosshair size={13} />
               <span>Recenter</span>
@@ -186,7 +186,7 @@ export default function ResponderLocationMap({
             href={externalMapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#176B3A] hover:bg-[#E7F1E3]"
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[#1E262C] hover:bg-white/55"
           >
             <span>Open in OpenStreetMap</span>
             <ExternalLink size={13} aria-hidden="true" />

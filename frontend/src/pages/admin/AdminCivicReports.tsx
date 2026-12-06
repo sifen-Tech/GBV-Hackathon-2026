@@ -134,18 +134,18 @@ export default function AdminCivicReports() {
   }
 
   return (
-    <main className="civic-scope min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <main className="civic-scope min-h-screen bg-transparent text-[#1E262C]">
       <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-10">
-        <header className="flex flex-col gap-4 rounded-2xl border-2 border-[#DCE9D8] bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+        <header className="glass-card-elevated flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C8DDC2] bg-[#E7F1E3] text-[#176B3A]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
               <Shield className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold text-[#173B28]">
+              <h1 className="text-2xl font-semibold text-[#1E262C]">
                 {t("member4.adminCivic.title")}
               </h1>
-              <p className="mt-1 text-sm text-[#55705D]">
+              <p className="mt-1 text-sm text-[#455A64]">
                 {t("member4.adminCivic.subtitle")}
               </p>
             </div>
@@ -156,7 +156,7 @@ export default function AdminCivicReports() {
               aria-label={t("member4.common.allStatuses")}
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="min-h-[44px] rounded-xl border-2 border-[#C8DDC2] bg-[#FAFBF7] px-3 py-2 text-sm text-[#173B28] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+              className="glass-input min-h-[44px] px-3 py-2 text-sm text-[#1E262C]"
             >
               <option value="all">{t("member4.common.allStatuses")}</option>
               {CIVIC_REPORT_STATUSES.map((s) => (
@@ -168,7 +168,7 @@ export default function AdminCivicReports() {
             <button
               type="button"
               onClick={() => void loadReports()}
-              className="civic-btn civic-btn-secondary px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] focus:ring-offset-2"
+              className="civic-btn civic-btn-secondary px-4 py-2 text-sm"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
               {t("member4.common.refresh")}
@@ -179,7 +179,7 @@ export default function AdminCivicReports() {
         {error && (
           <div
             role="alert"
-            className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#E8CFC5] bg-[#FFF7F3] px-4 py-3 text-sm text-[#844431]"
+            className="glass-subcard mt-5 flex flex-wrap items-center justify-between gap-2 border-red-300/60 bg-red-50/75 px-4 py-3 text-sm text-red-800"
           >
             <span>{error}</span>
             <button
@@ -195,15 +195,15 @@ export default function AdminCivicReports() {
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <section className="space-y-3 lg:col-span-5">
             {loading ? (
-              <div className="rounded-2xl border-2 border-[#DCE9D8] bg-white p-6 text-sm text-[#55705D]">
+              <div className="glass-card p-6 text-sm text-[#455A64]">
                 {t("member4.adminCivic.loading")}
               </div>
             ) : reports.length === 0 ? (
-              <div className="rounded-2xl border-2 border-[#DCE9D8] bg-white p-6 text-center">
-                <h2 className="text-sm font-semibold text-[#173B28]">
+              <div className="glass-card p-6 text-center">
+                <h2 className="text-sm font-semibold text-[#1E262C]">
                   {t("member4.adminCivic.emptyTitle")}
                 </h2>
-                <p className="mt-1 text-xs text-[#55705D]">
+                <p className="mt-1 text-xs text-[#455A64]">
                   {t("member4.adminCivic.emptyHint")}
                 </p>
                 {statusFilter !== "all" && (
@@ -222,27 +222,27 @@ export default function AdminCivicReports() {
                   key={item._id}
                   type="button"
                   onClick={() => selectReport(item)}
-                  className={`min-h-[44px] w-full rounded-2xl border-2 p-4 text-left focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] ${
+                  className={`min-h-[44px] w-full rounded-2xl border p-4 text-left backdrop-blur-md transition focus:outline-none focus:ring-2 focus:ring-[#5CE1E6] ${
                     selected?._id === item._id
-                      ? "border-[#2F8F4E] bg-[#E7F1E3]"
-                      : "border-[#DCE9D8] bg-white hover:border-[#B7D7AC]"
+                      ? "border-[#5CE1E6] bg-white/45 shadow-[0_0_20px_rgba(92,225,230,0.22)]"
+                      : "border-white/40 bg-white/22 hover:bg-white/35"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-[#176B3A]">
+                    <span className="font-mono text-xs font-semibold text-[#1E262C]">
                       {item.refCode}
                     </span>
-                    <span className="rounded-full border border-[#C8DDC2] bg-[#F2F7EF] px-2.5 py-0.5 text-xs font-semibold text-[#173B28]">
+                    <span className="rounded-full border border-[#7FFFD4]/60 bg-white/45 px-2.5 py-0.5 text-xs font-semibold text-[#1E262C]">
                       {t(`member4.statuses.${item.status}`)}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm font-semibold text-[#173B28]">
+                  <p className="mt-2 text-sm font-semibold text-[#1E262C]">
                     {t(`member4.categories.${item.category}`, {
                       defaultValue: item.category,
                     })}{" "}
                     — {item.region}
                   </p>
-                  <p className="mt-1 line-clamp-2 text-xs text-[#55705D]">
+                  <p className="mt-1 line-clamp-2 text-xs text-[#455A64]">
                     {item.description}
                   </p>
                 </button>
@@ -252,47 +252,47 @@ export default function AdminCivicReports() {
 
           <section className="lg:col-span-7">
             {!selected ? (
-              <div className="rounded-2xl border-2 border-[#DCE9D8] bg-white p-8 text-center text-sm text-[#55705D]">
+              <div className="glass-card p-8 text-center text-sm text-[#455A64]">
                 {t("member4.adminCivic.selectPrompt")}
               </div>
             ) : (
-              <article className="rounded-2xl border-2 border-[#DCE9D8] bg-white p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEF4EB] pb-4">
+              <article className="glass-card p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/35 pb-4">
                   <div>
-                    <p className="font-mono text-sm font-bold text-[#176B3A]">
+                    <p className="font-mono text-sm font-bold text-[#1E262C]">
                       {selected.refCode}
                     </p>
-                    <h2 className="mt-1 text-lg font-semibold text-[#173B28]">
+                    <h2 className="mt-1 text-lg font-semibold text-[#1E262C]">
                       {t(`member4.categories.${selected.category}`, {
                         defaultValue: selected.category,
                       })}
                     </h2>
                   </div>
-                  <span className="rounded-full border border-[#C8DDC2] bg-[#E7F1E3] px-3 py-1 text-xs font-semibold uppercase text-[#176B3A]">
+                  <span className="rounded-full border border-[#7FFFD4]/70 bg-white/50 px-3 py-1 text-xs font-semibold uppercase text-[#1E262C]">
                     {t(`member4.statuses.${selected.status}`)}
                   </span>
                 </div>
 
                 <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                   <div>
-                    <dt className="text-xs text-[#55705D]">
+                    <dt className="text-xs text-[#455A64]">
                       {t("member4.adminCivic.regionLabel")}
                     </dt>
-                    <dd className="font-medium text-[#173B28]">{selected.region}</dd>
+                    <dd className="font-medium text-[#1E262C]">{selected.region}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#55705D]">
+                    <dt className="text-xs text-[#455A64]">
                       {t("member4.adminCivic.dateLabel")}
                     </dt>
-                    <dd className="font-medium text-[#173B28]">
+                    <dd className="font-medium text-[#1E262C]">
                       {new Date(selected.incidentDate).toLocaleDateString()}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#55705D]">
+                    <dt className="text-xs text-[#455A64]">
                       {t("member4.adminCivic.submissionLabel")}
                     </dt>
-                    <dd className="font-medium text-[#173B28]">
+                    <dd className="font-medium text-[#1E262C]">
                       {selected.anonymous
                         ? t("member4.adminCivic.anonymousValue")
                         : t("member4.adminCivic.namedValue", {
@@ -303,10 +303,10 @@ export default function AdminCivicReports() {
                 </dl>
 
                 <div className="mt-4">
-                  <p className="text-xs text-[#55705D]">
+                  <p className="text-xs text-[#455A64]">
                     {t("member4.adminCivic.descriptionLabel")}
                   </p>
-                  <div className="mt-1 whitespace-pre-wrap rounded-xl border border-[#DCE9D8] bg-[#FAFBF7] p-4 text-sm text-[#244C33]">
+                  <div className="glass-subcard mt-1 whitespace-pre-wrap p-4 text-sm text-[#1E262C]">
                     <TranslatedText
                       text={selected.description}
                       contentType="civic"
@@ -318,9 +318,9 @@ export default function AdminCivicReports() {
                 </div>
 
                 {selected.evidence && (
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] p-3">
-                    <div className="flex items-center gap-2 text-sm text-[#173B28]">
-                      <FileText className="h-4 w-4 text-[#176B3A]" aria-hidden="true" />
+                  <div className="glass-subcard mt-4 flex flex-wrap items-center justify-between gap-2 p-3">
+                    <div className="flex items-center gap-2 text-sm text-[#1E262C]">
+                      <FileText className="h-4 w-4 text-[#5CE1E6]" aria-hidden="true" />
                       <span>{selected.evidence.originalName}</span>
                     </div>
                     <button
@@ -338,8 +338,8 @@ export default function AdminCivicReports() {
                   </div>
                 )}
 
-                <div className="mt-6 space-y-3 border-t border-[#EEF4EB] pt-5">
-                  <h3 className="text-sm font-semibold text-[#173B28]">
+                <div className="mt-6 space-y-3 border-t border-white/35 pt-5">
+                  <h3 className="text-sm font-semibold text-[#1E262C]">
                     {t("member4.adminCivic.updateHeading")}
                   </h3>
                   <select
@@ -348,7 +348,7 @@ export default function AdminCivicReports() {
                     onChange={(e) =>
                       setNextStatus(e.target.value as CivicReportStatus)
                     }
-                    className="min-h-[44px] w-full rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3 py-2 text-sm text-[#173B28] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+                    className="glass-input min-h-[44px] w-full px-3 py-2 text-sm text-[#1E262C]"
                   >
                     {CIVIC_REPORT_STATUSES.map((s) => (
                       <option key={s} value={s}>
@@ -361,7 +361,7 @@ export default function AdminCivicReports() {
                     placeholder={t("member4.adminCivic.notePlaceholder")}
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
-                    className="w-full rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3 py-2 text-sm text-[#173B28] focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+                    className="glass-input w-full px-3 py-2 text-sm text-[#1E262C]"
                   />
                   <DictationButton
                     value={note}
@@ -373,12 +373,12 @@ export default function AdminCivicReports() {
                     <div
                       role="dialog"
                       aria-modal="false"
-                      className="rounded-xl border-2 border-[#9A4733] bg-[#FFF7F3] p-4"
+                      className="glass-subcard border-red-300/70 bg-red-50/75 p-4"
                     >
-                      <p className="text-sm font-semibold text-[#844431]">
+                      <p className="text-sm font-semibold text-red-800">
                         {t("member4.adminCivic.confirmCloseTitle")}
                       </p>
-                      <p className="mt-1 text-xs text-[#55705D]">
+                      <p className="mt-1 text-xs text-[#455A64]">
                         {t("member4.adminCivic.confirmCloseBody")}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2">
@@ -404,7 +404,7 @@ export default function AdminCivicReports() {
                       type="button"
                       disabled={saving}
                       onClick={requestStatusSave}
-                      className="civic-btn civic-btn-primary px-5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] focus:ring-offset-2"
+                      className="civic-btn civic-btn-primary px-5 py-2.5 text-sm"
                     >
                       {saving
                         ? t("member4.adminCivic.savingBtn")

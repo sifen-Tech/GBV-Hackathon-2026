@@ -71,25 +71,25 @@ export default function InformationPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
-      <div className="mx-auto max-w-4xl px-4 py-7 sm:px-7 sm:py-9 lg:px-9">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-7 sm:py-10 lg:px-9">
         <button
           type="button"
           onClick={handleBack}
-          className="mb-6 inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-white px-3.5 py-2 text-sm font-semibold text-[#176B3A] shadow-xs transition hover:bg-[#E7F1E3]"
+          className="glass-pill-secondary mb-6 gap-2 px-4 py-2 text-xs"
         >
           <ArrowLeft size={16} />
           <span>{t("back")}</span>
         </button>
 
-        <header className="rounded-3xl border border-[#D5E5D1] bg-white p-6 shadow-xs sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2F8F4E]">
+        <header className="glass-card p-6 sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#3D4B56]">
             {t("dashboard.infoLabel", { defaultValue: "INFORMATION & SAFETY" })}
           </p>
-          <h1 className="mt-2 text-2xl font-bold text-[#173B28] sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-bold text-[#1E262C] sm:text-3xl">
             {t("dashboard.info", { defaultValue: "How SafeLink protects your privacy" })}
           </h1>
-          <p className="mt-2.5 max-w-2xl text-sm leading-6 text-[#607568]">
+          <p className="mt-2.5 max-w-2xl text-sm leading-6 text-[#3D4B56]">
             {t("dashboard.infoDescription", {
               defaultValue:
                 "Understand anonymous accounts, encryption, notifications, and how confidential reports work.",
@@ -97,21 +97,21 @@ export default function InformationPage() {
           </p>
         </header>
 
-        <section className="mt-7 grid gap-4 sm:grid-cols-2">
+        <section className="mt-7 grid gap-5 sm:grid-cols-2">
           {pillars.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-[#DCE8D9] bg-white p-5 shadow-xs"
+                className="glass-card p-6"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
                   <Icon size={20} />
                 </div>
-                <h2 className="mt-4 text-base font-bold text-[#173B28]">
+                <h2 className="mt-4 text-base font-bold text-[#1E262C]">
                   {item.title}
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-[#607568]">
+                <p className="mt-2 text-sm leading-6 text-[#3D4B56]">
                   {item.body}
                 </p>
               </div>
@@ -119,13 +119,13 @@ export default function InformationPage() {
           })}
         </section>
 
-        <section className="mt-8 flex flex-wrap gap-3 rounded-2xl border border-[#DCE8D9] bg-[#E7F1E3]/60 p-5">
+        <section className="glass-card mt-8 flex flex-wrap gap-3 p-5">
           <button
             type="button"
             onClick={() => navigate("/awareness")}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#176B3A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2F8F4E]"
+            className="glass-pill-glow gap-2 px-5 py-2.5 text-sm"
           >
-            <BookOpen size={16} />
+            <BookOpen size={16} className="text-[#7FFFD4]" />
             <span>{t("dashboard.awareness", { defaultValue: "Awareness Resources" })}</span>
           </button>
 
@@ -136,7 +136,7 @@ export default function InformationPage() {
                 state: { from: "/information" },
               })
             }
-            className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-800 transition hover:bg-red-100"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-red-300/70 bg-red-50/80 px-5 py-2.5 text-sm font-semibold text-red-900 transition hover:bg-red-100"
           >
             <span>{t("report.dashboard.urgentButton", { defaultValue: "Urgent Help" })}</span>
           </button>

@@ -186,7 +186,7 @@ export default function ReviewerDashboard() {
   const renderAssignedList = (items: ReportSummary[]) => {
     if (items.length === 0) {
       return (
-        <div className="rounded-2xl border border-[#DCE8D9] bg-white p-8 text-center text-sm text-[#607568]">
+        <div className="glass-card p-8 text-center text-sm text-[#455A64]">
           {t("report.reviewer.emptyGroup")}
         </div>
       );
@@ -199,18 +199,18 @@ export default function ReviewerDashboard() {
             key={report.report_id}
             type="button"
             onClick={() => navigate(`/reviewer/reports/${report.report_id}`)}
-            className="group flex w-full flex-col gap-3 rounded-2xl border border-[#DCE8D9] bg-white p-5 text-left transition hover:border-[#2F8F4E] hover:bg-[#FAFBF7] sm:flex-row sm:items-center sm:justify-between"
+            className="glass-card group flex w-full flex-col gap-3 p-5 text-left transition hover:border-[#5CE1E6] hover:bg-white/35 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-sm font-bold text-[#176B3A]">
+                <span className="font-mono text-sm font-bold text-[#1E262C]">
                   {report.reference_number}
                 </span>
                 <ReportStatusBadge status={report.status} />
                 {report.urgent && <UrgentBadge />}
                 {report.needs_human_review && <NeedsReviewBadge />}
               </div>
-              <div className="flex flex-wrap gap-3 text-xs text-[#607568]">
+              <div className="flex flex-wrap gap-3 text-xs text-[#455A64]">
                 <span>
                   {t("report.reviewer.roleLabel")}:{" "}
                   {roleLabel(report.reporter_role, report.reporter_role_other)}
@@ -224,7 +224,7 @@ export default function ReviewerDashboard() {
 
             <ArrowRight
               size={17}
-              className="shrink-0 text-[#2F8F4E] transition-transform group-hover:translate-x-1"
+              className="shrink-0 text-[#1E262C] transition-transform group-hover:translate-x-1"
             />
           </button>
         ))}
@@ -233,11 +233,9 @@ export default function ReviewerDashboard() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] px-4 py-8 text-[#173B28] sm:px-7">
-      <QuickExit />
-
-      <div className="mx-auto max-w-6xl space-y-6 pt-8 sm:pt-4">
-        <header className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm">
+    <main className="min-h-screen bg-transparent px-4 py-8 text-[#1E262C] sm:px-7">
+      <div className="mx-auto max-w-6xl space-y-6">
+        <header className="glass-nav flex flex-wrap items-center justify-between gap-4 rounded-3xl px-6 py-4">
           <div className="flex items-center gap-3">
             <img
               src="/safelink-logo.png"
@@ -245,14 +243,14 @@ export default function ReviewerDashboard() {
               className="h-10 w-10 object-contain"
             />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F8F4E]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#455A64]">
                 SafeLink · {reviewerId || t("auth.reviewer.roleName")}
               </p>
-              <h1 className="text-2xl font-bold text-[#173B28]">
+              <h1 className="text-xl font-bold text-[#1E262C] sm:text-2xl">
                 {t("auth.reviewer.heading")}
               </h1>
               {reviewerName && (
-                <p className="text-xs text-[#607568]">
+                <p className="text-xs text-[#455A64]">
                   {t("auth.reviewer.welcome", { name: reviewerName })}
                 </p>
               )}
@@ -263,7 +261,7 @@ export default function ReviewerDashboard() {
             <button
               type="button"
               onClick={() => void loadWorkspace()}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-2.5 text-sm font-semibold text-[#176B3A] transition hover:bg-[#E7F1E3]"
+              className="glass-pill-secondary inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#1E262C]"
             >
               <RefreshCw size={15} />
               <span>{t("report.reviewer.refresh")}</span>
@@ -272,18 +270,20 @@ export default function ReviewerDashboard() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-white px-4 py-2.5 text-sm font-semibold text-[#173B28] transition hover:border-[#AFCDAF] hover:bg-[#F4F7F2]"
+              className="glass-pill-secondary inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#1E262C]"
             >
               <LogOut size={16} />
               <span>{t("common.logOut")}</span>
             </button>
+
+            <QuickExit inline />
           </div>
         </header>
 
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="rounded-2xl border border-red-300/60 bg-red-50/75 px-4 py-3 text-sm text-red-700 backdrop-blur-sm"
           >
             {error}
           </div>
@@ -299,27 +299,27 @@ export default function ReviewerDashboard() {
                 key={grp.id}
                 type="button"
                 onClick={() => setActiveGroup(grp.id)}
-                className={`flex items-center justify-between rounded-2xl border p-4 text-left transition ${
+                className={`flex items-center justify-between rounded-2xl border p-4 text-left backdrop-blur-md transition ${
                   active
-                    ? "border-[#176B3A] bg-[#E7F1E3] shadow-sm"
-                    : "border-[#DCE8D9] bg-white hover:bg-[#F5F8F3]"
+                    ? "border-[#5CE1E6] bg-white/45 shadow-[0_0_20px_rgba(92,225,230,0.22)]"
+                    : "border-white/40 bg-white/22 hover:bg-white/35"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
                       active
-                        ? "bg-[#176B3A] text-white"
-                        : "bg-[#E7F1E3] text-[#176B3A]"
+                        ? "border-[#7FFFD4]/70 bg-[#1E262C] text-[#7FFFD4]"
+                        : "border-white/50 bg-white/40 text-[#1E262C]"
                     }`}
                   >
                     <Icon size={18} />
                   </div>
-                  <span className="text-sm font-semibold text-[#173B28]">
+                  <span className="text-sm font-semibold text-[#1E262C]">
                     {t(grp.labelKey)}
                   </span>
                 </div>
-                <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-[#176B3A]">
+                <span className="rounded-full border border-white/50 bg-white/50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#1E262C]">
                   {grp.count}
                 </span>
               </button>
@@ -328,8 +328,8 @@ export default function ReviewerDashboard() {
         </div>
 
         {loading ? (
-          <div className="flex items-center gap-3 rounded-2xl border border-[#DCE8D9] bg-white p-8 text-sm text-[#607568]">
-            <Loader2 size={18} className="animate-spin text-[#2F8F4E]" />
+          <div className="glass-card flex items-center gap-3 p-8 text-sm text-[#455A64]">
+            <Loader2 size={18} className="animate-spin text-[#5CE1E6]" />
             <span>{t("common.loading")}</span>
           </div>
         ) : activeGroup === "new" ? (
@@ -337,17 +337,17 @@ export default function ReviewerDashboard() {
             {/* Incoming Unclaimed Queue (no content until claimed) */}
             <section className="space-y-3">
               <div className="flex items-center gap-2">
-                <ShieldCheck size={17} className="text-[#2F8F4E]" />
-                <h2 className="text-base font-bold text-[#173B28]">
+                <ShieldCheck size={17} className="text-[#5CE1E6]" />
+                <h2 className="text-base font-bold text-[#1E262C]">
                   {t("report.reviewer.incomingQueueTitle")}
                 </h2>
               </div>
-              <p className="text-xs text-[#607568]">
+              <p className="text-xs text-[#455A64]">
                 {t("report.reviewer.incomingQueueNotice")}
               </p>
 
               {queue.length === 0 ? (
-                <div className="rounded-2xl border border-[#DCE8D9] bg-white p-6 text-sm text-[#607568]">
+                <div className="glass-card p-6 text-sm text-[#455A64]">
                   {t("report.reviewer.noUnclaimed")}
                 </div>
               ) : (
@@ -355,18 +355,18 @@ export default function ReviewerDashboard() {
                   {queue.map((item) => (
                     <div
                       key={item.report_id}
-                      className="flex flex-col gap-4 rounded-2xl border border-[#DCE8D9] bg-white p-5 sm:flex-row sm:items-center sm:justify-between"
+                      className="glass-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-sm font-bold text-[#176B3A]">
+                          <span className="font-mono text-sm font-bold text-[#1E262C]">
                             {item.reference_number}
                           </span>
                           <ReportStatusBadge status={item.status} />
                           {item.urgent && <UrgentBadge />}
                           {item.needs_human_review && <NeedsReviewBadge />}
                         </div>
-                        <div className="flex flex-wrap gap-3 text-xs text-[#607568]">
+                        <div className="flex flex-wrap gap-3 text-xs text-[#455A64]">
                           <span>
                             {t("report.reviewer.roleLabel")}:{" "}
                             {roleLabel(
@@ -385,7 +385,7 @@ export default function ReviewerDashboard() {
                         type="button"
                         onClick={() => void handleClaim(item.report_id)}
                         disabled={claimingId === item.report_id}
-                        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#176B3A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2F8F4E] disabled:opacity-60"
+                        className="glass-pill-glow inline-flex shrink-0 items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
                       >
                         {claimingId === item.report_id && (
                           <Loader2 size={14} className="animate-spin" />
@@ -401,7 +401,7 @@ export default function ReviewerDashboard() {
             {/* Claimed New/Received Reports */}
             {newAssigned.length > 0 && (
               <section className="space-y-3">
-                <h2 className="text-base font-bold text-[#173B28]">
+                <h2 className="text-base font-bold text-[#1E262C]">
                   {t("report.reviewer.claimedNewTitle")}
                 </h2>
                 {renderAssignedList(newAssigned)}

@@ -122,15 +122,15 @@ export default function ReportChatModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/45 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="chat-report-modal-title"
     >
-      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#DCE8DD] bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#E7EFE5] bg-[#FAFBF7] px-5 py-4">
+      <div className="glass-card-elevated w-full max-w-lg overflow-hidden">
+        <div className="flex items-center justify-between border-b border-white/35 bg-white/25 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-50 text-red-600">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-50/85 text-red-600">
               {blockUser && reporterRole === "advisor" ? (
                 <Ban size={18} />
               ) : (
@@ -140,11 +140,11 @@ export default function ReportChatModal({
             <div>
               <h2
                 id="chat-report-modal-title"
-                className="text-base font-semibold text-[#173B28]"
+                className="text-base font-semibold text-[#1E262C]"
               >
                 {counterpartTitle}
               </h2>
-              <p className="text-xs text-[#6B7C70]">
+              <p className="text-xs text-[#495863]">
                 {counterpartRoleLabel}: {reportedLabel}
               </p>
             </div>
@@ -154,7 +154,7 @@ export default function ReportChatModal({
             type="button"
             onClick={onClose}
             aria-label="Close report dialog"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7C70] transition hover:bg-[#E7F1E3] hover:text-[#173B28]"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[#3D4B56] transition hover:bg-white/45 hover:text-[#1E262C]"
           >
             <X size={18} />
           </button>
@@ -162,24 +162,24 @@ export default function ReportChatModal({
 
         {submittedResult ? (
           <div className="space-y-4 p-6">
-            <div className="flex items-start gap-3 rounded-xl border border-[#C8DDC2] bg-[#E7F1E3] p-4 text-[#173B28]">
+            <div className="glass-subcard flex items-start gap-3 p-4 text-[#1E262C]">
               <CheckCircle2
                 size={20}
-                className="mt-0.5 shrink-0 text-[#176B3A]"
+                className="mt-0.5 shrink-0 text-[#5CE1E6]"
               />
               <div className="text-sm">
-                <p className="font-semibold text-[#176B3A]">
+                <p className="font-semibold text-[#1E262C]">
                   {submittedResult.blocked
                     ? "User blocked & report sent to administrator"
                     : "Report submitted for administrator review"}
                 </p>
-                <p className="mt-1 text-xs text-[#43614E]">
+                <p className="mt-1 text-xs text-[#3D4B56]">
                   Reference ID:{" "}
                   <span className="font-mono font-semibold">
                     {submittedResult.reportId}
                   </span>
                 </p>
-                <p className="mt-1.5 text-xs text-[#43614E]">
+                <p className="mt-1.5 text-xs text-[#3D4B56]">
                   {submittedResult.blocked
                     ? "This user can no longer send messages in this conversation, and the incident now appears in the Admin Chat Reports dashboard."
                     : "Your conversation remains intact. An administrator will review this report safely and confidentially."}
@@ -191,7 +191,7 @@ export default function ReportChatModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl bg-[#176B3A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#12552E]"
+                className="glass-pill-glow px-5 py-2.5 text-sm"
               >
                 Done
               </button>
@@ -200,11 +200,11 @@ export default function ReportChatModal({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4 p-5 sm:p-6">
             {targetMessage && (
-              <div className="rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] p-3 text-xs">
-                <p className="font-semibold uppercase tracking-wide text-[#55705D]">
+              <div className="glass-subcard p-3 text-xs">
+                <p className="font-semibold uppercase tracking-wide text-[#495863]">
                   Reported message
                 </p>
-                <p className="mt-1 line-clamp-3 text-[#173B28]">
+                <p className="mt-1 line-clamp-3 text-[#1E262C]">
                   {targetMessage.type === "audio"
                     ? "[Voice note]"
                     : targetMessage.text}
@@ -215,7 +215,7 @@ export default function ReportChatModal({
             <div>
               <label
                 htmlFor="chat-report-category"
-                className="block text-xs font-semibold uppercase tracking-wide text-[#55705D]"
+                className="block text-xs font-semibold uppercase tracking-wide text-[#3D4B56]"
               >
                 Report category
               </label>
@@ -225,7 +225,7 @@ export default function ReportChatModal({
                 onChange={(e) =>
                   setCategory(e.target.value as ChatReportCategory)
                 }
-                className="mt-1.5 w-full rounded-xl border border-[#C8DDC2] bg-white px-3.5 py-2.5 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E] focus:ring-2 focus:ring-[#2F8F4E]/20"
+                className="glass-input mt-1.5 w-full px-3.5 py-2.5 text-sm"
               >
                 {CHAT_REPORT_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -238,7 +238,7 @@ export default function ReportChatModal({
             <div>
               <label
                 htmlFor="chat-report-description"
-                className="block text-xs font-semibold uppercase tracking-wide text-[#55705D]"
+                className="block text-xs font-semibold uppercase tracking-wide text-[#3D4B56]"
               >
                 {isOther ? "Please explain the issue *" : "Explanation / Details *"}
               </label>
@@ -255,9 +255,9 @@ export default function ReportChatModal({
                     ? "Please describe the issue clearly so administrators can review it..."
                     : "Describe what happened and how this behavior violated safety or platform guidelines..."
                 }
-                className="mt-1.5 w-full rounded-xl border border-[#C8DDC2] bg-white px-3.5 py-2.5 text-sm text-[#173B28] outline-none placeholder:text-[#8A968D] focus:border-[#2F8F4E] focus:ring-2 focus:ring-[#2F8F4E]/20"
+                className="glass-input mt-1.5 w-full px-3.5 py-2.5 text-sm"
               />
-              <p className="mt-1 text-right text-[11px] text-[#6B7C70]">
+              <p className="mt-1 text-right text-[11px] text-[#495863]">
                 {description.trim().length}/2000
               </p>
             </div>
@@ -265,7 +265,7 @@ export default function ReportChatModal({
             <div>
               <label
                 htmlFor="chat-report-evidence"
-                className="block text-xs font-semibold uppercase tracking-wide text-[#55705D]"
+                className="block text-xs font-semibold uppercase tracking-wide text-[#3D4B56]"
               >
                 Additional context / evidence (optional)
               </label>
@@ -276,12 +276,12 @@ export default function ReportChatModal({
                 value={evidenceNote}
                 onChange={(e) => setEvidenceNote(e.target.value)}
                 placeholder="Timestamps, sequence of events, or additional notes..."
-                className="mt-1.5 w-full rounded-xl border border-[#C8DDC2] bg-white px-3.5 py-2 text-sm text-[#173B28] outline-none placeholder:text-[#8A968D] focus:border-[#2F8F4E] focus:ring-2 focus:ring-[#2F8F4E]/20"
+                className="glass-input mt-1.5 w-full px-3.5 py-2 text-sm"
               />
             </div>
 
             {reporterRole === "advisor" && (
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-red-200 bg-red-50/70 p-3 text-xs text-[#173B28]">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-red-200/70 bg-red-50/70 p-3 text-xs text-[#1E262C]">
                 <input
                   type="checkbox"
                   checked={blockUser}
@@ -292,7 +292,7 @@ export default function ReportChatModal({
                   <span className="font-semibold text-red-700">
                     Block this user from messaging me
                   </span>
-                  <span className="mt-0.5 block text-[#55705D]">
+                  <span className="mt-0.5 block text-[#3D4B56]">
                     Stops further messages in this conversation and flags this
                     user in the Admin Chat Reports dashboard.
                   </span>
@@ -301,7 +301,7 @@ export default function ReportChatModal({
             )}
 
             {error && (
-              <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+              <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50/85 px-3.5 py-2.5 text-xs text-red-700">
                 <AlertTriangle size={15} className="mt-0.5 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -312,14 +312,14 @@ export default function ReportChatModal({
                 type="button"
                 onClick={onClose}
                 disabled={submitting}
-                className="rounded-xl border border-[#DCE8DD] bg-white px-4 py-2 text-sm font-medium text-[#173B28] transition hover:bg-[#F3F7F1] disabled:opacity-50"
+                className="glass-pill-secondary px-4 py-2 text-sm disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-red-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-50"
               >
                 {blockUser && reporterRole === "advisor" ? (
                   <Ban size={14} />

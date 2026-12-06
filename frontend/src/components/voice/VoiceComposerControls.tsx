@@ -137,7 +137,7 @@ export function VoiceMicButton({
       }
       className={
         className ||
-        "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D5E2D7] bg-white text-[#176B3A] transition hover:bg-[#E7F1E3] disabled:cursor-not-allowed disabled:opacity-40"
+        "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/50 bg-white/35 text-[#1E262C] transition hover:bg-white/55 disabled:cursor-not-allowed disabled:opacity-40"
       }
     >
       <Mic size={18} aria-hidden="true" />
@@ -180,7 +180,7 @@ export function VoiceStatusBanner({
       {limitReached && (
         <div
           role="status"
-          className="rounded-xl border border-[#DCE8DD] bg-[#E7F1E3] px-3 py-1.5 text-xs text-[#176B3A]"
+          className="rounded-xl border border-[#5CE1E6]/50 bg-white/40 px-3 py-1.5 text-xs text-[#1E262C]"
         >
           {t("voice.errors.limitReached")}
         </div>
@@ -202,7 +202,7 @@ export function VoiceRecorderActiveBar({
 
   return (
     <div
-      className="flex flex-1 items-center justify-between gap-3 rounded-2xl border border-[#BBD8C0] bg-[#E7F1E3] px-3.5 py-2"
+      className="glass-subcard flex flex-1 items-center justify-between gap-3 px-3.5 py-2"
       role="region"
       aria-label={t("voice.recordingInProgress")}
     >
@@ -211,10 +211,10 @@ export function VoiceRecorderActiveBar({
           className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-red-600"
           aria-hidden="true"
         />
-        <span className="text-xs font-semibold text-[#173B28] sm:text-sm">
+        <span className="text-xs font-semibold text-[#1E262C] sm:text-sm">
           {t("voice.recording")}
         </span>
-        <span className="font-mono text-xs font-medium tabular-nums text-[#176B3A]">
+        <span className="font-mono text-xs font-medium tabular-nums text-[#3D4B56]">
           {formatAudioDuration(elapsedMs)} / {formatAudioDuration(MAX_RECORDING_MS)}
         </span>
       </div>
@@ -223,7 +223,7 @@ export function VoiceRecorderActiveBar({
         <button
           type="button"
           onClick={onCancel}
-          className="inline-flex items-center gap-1 rounded-xl border border-[#DCE8DD] bg-white px-3 py-1.5 text-xs font-medium text-[#173B28] transition hover:bg-red-50 hover:text-red-700"
+          className="glass-pill-secondary px-3.5 py-1.5 text-xs hover:text-red-700"
           aria-label={t("voice.cancelRecording")}
         >
           <Trash2 size={14} aria-hidden="true" />
@@ -233,7 +233,7 @@ export function VoiceRecorderActiveBar({
         <button
           type="button"
           onClick={onStop}
-          className="inline-flex items-center gap-1 rounded-xl bg-[#2F8F4E] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#176B3A]"
+          className="glass-pill-glow px-3.5 py-1.5 text-xs"
           aria-label={t("voice.stopRecording")}
         >
           <Square size={13} aria-hidden="true" />
@@ -290,7 +290,7 @@ export function VoicePreviewBar({
 
   return (
     <div
-      className="flex flex-1 flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#BBD8C0] bg-[#FAFBF7] px-3 py-2"
+      className="glass-subcard flex flex-1 flex-wrap items-center justify-between gap-2 px-3 py-2"
       role="region"
       aria-label={t("voice.previewLabel")}
     >
@@ -302,7 +302,7 @@ export function VoicePreviewBar({
           aria-label={
             playing ? t("voice.pausePreview") : t("voice.playPreview")
           }
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2F8F4E] text-white transition hover:bg-[#176B3A] disabled:opacity-50"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#7FFFD4] bg-[#1E262C] text-white shadow-[0_0_12px_rgba(92,225,230,0.35)] transition hover:bg-[#141A1E] disabled:opacity-50"
         >
           {playing ? (
             <Pause size={15} aria-hidden="true" />
@@ -312,10 +312,10 @@ export function VoicePreviewBar({
         </button>
 
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-[#173B28]">
+          <p className="text-xs font-semibold text-[#1E262C]">
             {t("voice.previewLabel")}
           </p>
-          <p className="font-mono text-[11px] tabular-nums text-[#5D7464]">
+          <p className="font-mono text-[11px] tabular-nums text-[#495863]">
             {formatAudioDuration(currentSec * 1000)} /{" "}
             {formatAudioDuration(durationMs)}
           </p>
@@ -344,7 +344,7 @@ export function VoicePreviewBar({
           type="button"
           onClick={onDiscard}
           disabled={uploading}
-          className="inline-flex items-center gap-1 rounded-xl border border-[#DCE8DD] bg-white px-3 py-1.5 text-xs font-medium text-[#173B28] transition hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
+          className="glass-pill-secondary px-3.5 py-1.5 text-xs hover:text-red-700 disabled:opacity-50"
           aria-label={t("voice.discard")}
         >
           <Trash2 size={14} aria-hidden="true" />
@@ -355,7 +355,7 @@ export function VoicePreviewBar({
           type="button"
           onClick={onSend}
           disabled={uploading}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#2F8F4E] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#176B3A] disabled:opacity-60"
+          className="glass-pill-glow px-4 py-1.5 text-xs disabled:opacity-60"
           aria-label={uploadFailed ? t("voice.retry") : t("voice.sendVoiceNote")}
         >
           {uploading ? (

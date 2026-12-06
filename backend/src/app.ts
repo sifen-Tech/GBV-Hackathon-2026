@@ -62,19 +62,26 @@ app.use((req, res, next) => {
   next();
 });
 
+// app.use(
+//   cors({
+//     origin: (origin, callback) => {
+//       if (!origin) {
+//         callback(null, true);
+//         return;
+//       }
+//       if (isAllowedFrontendOrigin(origin)) {
+//         callback(null, true);
+//         return;
+//       }
+//       callback(null, false);
+//     },
+//     credentials: true,
+//   }),
+// );
+
 app.use(
   cors({
-    origin: (origin, callback) => {
-      if (!origin) {
-        callback(null, true);
-        return;
-      }
-      if (isAllowedFrontendOrigin(origin)) {
-        callback(null, true);
-        return;
-      }
-      callback(null, false);
-    },
+    origin: true,
     credentials: true,
   }),
 );

@@ -94,22 +94,22 @@ export default function ReportScreeningPage() {
   if (result) {
     if (result.outcome === "not_within_scope") {
       return (
-        <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
-          <div className="mx-auto max-w-2xl px-4 py-8 sm:px-7">
-            <div className="rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm sm:p-8">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F1E3] text-[#176B3A]">
+        <main className="min-h-screen bg-transparent text-[#1E262C]">
+          <div className="mx-auto max-w-2xl px-4 py-9 sm:px-7">
+            <div className="glass-card-elevated p-7 sm:p-9">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
                 <HelpCircle size={24} />
               </div>
 
-              <h1 className="mt-4 text-2xl font-bold text-[#173B28]">
+              <h1 className="mt-4 text-2xl font-bold text-[#1E262C]">
                 {t("report.screening.outOfScopeTitle")}
               </h1>
 
-              <p className="mt-3 text-sm leading-6 text-[#607568]">
+              <p className="mt-3 text-sm leading-6 text-[#3D4B56]">
                 {t("report.screening.outOfScopeBody")}
               </p>
 
-              <p className="mt-3 rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4 text-xs leading-5 text-[#607568]">
+              <p className="glass-subcard mt-4 p-4 text-xs leading-5 text-[#3D4B56]">
                 {t("report.screening.gentleDisclaimer")}
               </p>
 
@@ -117,7 +117,7 @@ export default function ReportScreeningPage() {
                 <button
                   type="button"
                   onClick={() => setResult(null)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCE8D9] bg-white px-5 py-3 text-sm font-semibold text-[#173B28] hover:bg-[#E7F1E3]"
+                  className="glass-pill-secondary gap-2 px-5 py-3 text-sm"
                 >
                   <ArrowLeft size={16} />
                   <span>{t("report.screening.editAnswers")}</span>
@@ -126,7 +126,7 @@ export default function ReportScreeningPage() {
                 <button
                   type="button"
                   onClick={() => navigate("/user/dashboard/chat")}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#176B3A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2F8F4E]"
+                  className="glass-pill-glow gap-2 px-5 py-3 text-sm"
                 >
                   <MessageCircle size={16} />
                   <span>{t("report.screening.talkToAdvisor")}</span>
@@ -139,7 +139,7 @@ export default function ReportScreeningPage() {
                       state: { from: "/user/report/screen" },
                     })
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-5 py-3 text-sm font-semibold text-red-800 hover:bg-red-100"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-red-300/70 bg-red-50/80 px-5 py-3 text-sm font-semibold text-red-900 hover:bg-red-100"
                 >
                   <ShieldAlert size={16} />
                   <span>{t("report.screening.goToUrgent")}</span>
@@ -154,32 +154,32 @@ export default function ReportScreeningPage() {
     const isUnclear = result.outcome === "unclear";
 
     return (
-      <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
-        <div className="mx-auto max-w-2xl px-4 py-8 sm:px-7">
-          <div className="rounded-3xl border border-[#D5E5D1] bg-white p-6 shadow-sm sm:p-8">
+      <main className="min-h-screen bg-transparent text-[#1E262C]">
+        <div className="mx-auto max-w-2xl px-4 py-9 sm:px-7">
+          <div className="glass-card-elevated p-7 sm:p-9">
             <div
               className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
                 isUnclear
-                  ? "bg-amber-50 text-amber-700"
-                  : "bg-[#E7F1E3] text-[#176B3A]"
+                  ? "bg-amber-50/85 text-amber-800"
+                  : "border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]"
               }`}
             >
               {isUnclear ? <HelpCircle size={24} /> : <CheckCircle2 size={24} />}
             </div>
 
-            <h1 className="mt-4 text-2xl font-bold text-[#173B28]">
+            <h1 className="mt-4 text-2xl font-bold text-[#1E262C]">
               {isUnclear
                 ? t("report.screening.unclearTitle")
                 : t("report.screening.potentialTitle")}
             </h1>
 
-            <p className="mt-3 text-sm leading-6 text-[#607568]">
+            <p className="mt-3 text-sm leading-6 text-[#3D4B56]">
               {isUnclear
                 ? t("report.screening.unclearBody")
                 : t("report.screening.potentialBody")}
             </p>
 
-            <p className="mt-3 rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4 text-xs leading-5 text-[#607568]">
+            <p className="glass-subcard mt-4 p-4 text-xs leading-5 text-[#3D4B56]">
               {t("report.screening.gentleDisclaimer")}
             </p>
 
@@ -187,7 +187,7 @@ export default function ReportScreeningPage() {
               <button
                 type="button"
                 onClick={() => setResult(null)}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-white px-5 py-3 text-sm font-semibold text-[#173B28] hover:bg-[#E7F1E3]"
+                className="glass-pill-secondary gap-2 px-5 py-3 text-sm"
               >
                 <ArrowLeft size={16} />
                 <span>{t("report.screening.editAnswers")}</span>
@@ -196,10 +196,10 @@ export default function ReportScreeningPage() {
               <button
                 type="button"
                 onClick={handleContinue}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#176B3A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2F8F4E]"
+                className="glass-pill-glow gap-2 px-6 py-3 text-sm"
               >
                 <span>{t("report.screening.continueToReport")}</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={16} className="text-[#7FFFD4]" />
               </button>
             </div>
           </div>
@@ -209,43 +209,43 @@ export default function ReportScreeningPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
-      <div className="mx-auto max-w-3xl px-4 py-7 sm:px-7 sm:py-9">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-7 sm:py-10">
         <button
           type="button"
           onClick={() => navigate("/user/report")}
-          className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#176B3A] hover:underline"
+          className="glass-pill-secondary mb-6 gap-2 px-4 py-2 text-xs"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={15} />
           <span>{t("back")}</span>
         </button>
 
-        <header className="mb-6">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2F8F4E]">
+        <header className="mb-7">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#3D4B56]">
             {t("report.screening.eyebrow")}
           </p>
-          <h1 className="mt-2 text-2xl font-bold text-[#173B28] sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-bold text-[#1E262C] sm:text-3xl">
             {t("report.screening.title")}
           </h1>
-          <p className="mt-2 text-sm leading-6 text-[#607568]">
+          <p className="mt-2 text-sm leading-6 text-[#3D4B56]">
             {t("report.screening.subtitle")}
           </p>
         </header>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Q1 */}
-          <fieldset className="rounded-2xl border border-[#DCE8D9] bg-white p-5 sm:p-6">
-            <legend className="text-base font-semibold text-[#173B28]">
+          <fieldset className="glass-card p-6 sm:p-7">
+            <legend className="text-base font-semibold text-[#1E262C]">
               1. {t("report.screening.q1")}
             </legend>
             <div className="mt-4 space-y-2.5">
               {Q1_OPTIONS.map((opt) => (
                 <label
                   key={opt.value}
-                  className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition ${
+                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-sm transition ${
                     q1 === opt.value
-                      ? "border-[#2F8F4E] bg-[#E7F1E3]/70 font-semibold text-[#173B28]"
-                      : "border-[#DCE8D9] bg-[#FAFBF7] text-[#173B28] hover:bg-[#F4F7F2]"
+                      ? "border-[#5CE1E6] bg-white/55 font-semibold text-[#1E262C] shadow-[0_0_12px_rgba(92,225,230,0.2)]"
+                      : "border-white/45 bg-white/25 text-[#1E262C] hover:bg-white/40"
                   }`}
                 >
                   <input
@@ -254,7 +254,7 @@ export default function ReportScreeningPage() {
                     value={opt.value}
                     checked={q1 === opt.value}
                     onChange={() => setQ1(opt.value)}
-                    className="accent-[#176B3A]"
+                    className="accent-[#1E262C]"
                   />
                   <span>{t(opt.labelKey)}</span>
                 </label>
@@ -273,19 +273,19 @@ export default function ReportScreeningPage() {
           ).map((item, idx) => (
             <fieldset
               key={item.key}
-              className="rounded-2xl border border-[#DCE8D9] bg-white p-5 sm:p-6"
+              className="glass-card p-6 sm:p-7"
             >
-              <legend className="text-base font-semibold text-[#173B28]">
+              <legend className="text-base font-semibold text-[#1E262C]">
                 {idx + 2}. {item.label}
               </legend>
-              <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 {YES_NO_OPTIONS.map((opt) => (
                   <label
                     key={opt.value}
-                    className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3 text-sm transition ${
+                    className={`flex cursor-pointer items-center gap-2.5 rounded-2xl border px-4 py-3 text-sm transition ${
                       item.val === opt.value
-                        ? "border-[#2F8F4E] bg-[#E7F1E3]/70 font-semibold text-[#173B28]"
-                        : "border-[#DCE8D9] bg-[#FAFBF7] text-[#173B28] hover:bg-[#F4F7F2]"
+                        ? "border-[#5CE1E6] bg-white/55 font-semibold text-[#1E262C] shadow-[0_0_12px_rgba(92,225,230,0.2)]"
+                        : "border-white/45 bg-white/25 text-[#1E262C] hover:bg-white/40"
                     }`}
                   >
                     <input
@@ -294,7 +294,7 @@ export default function ReportScreeningPage() {
                       value={opt.value}
                       checked={item.val === opt.value}
                       onChange={() => item.set(opt.value)}
-                      className="accent-[#176B3A]"
+                      className="accent-[#1E262C]"
                     />
                     <span>{t(opt.labelKey)}</span>
                   </label>
@@ -304,10 +304,10 @@ export default function ReportScreeningPage() {
           ))}
 
           {/* Q6 */}
-          <div className="rounded-2xl border border-[#DCE8D9] bg-white p-5 sm:p-6">
+          <div className="glass-card p-6 sm:p-7">
             <label
               htmlFor="q6-brief"
-              className="block text-base font-semibold text-[#173B28]"
+              className="block text-base font-semibold text-[#1E262C]"
             >
               6. {t("report.screening.q6")}
             </label>
@@ -317,14 +317,14 @@ export default function ReportScreeningPage() {
               value={q6}
               onChange={(e) => setQ6(e.target.value)}
               placeholder={t("report.screening.q6Placeholder")}
-              className="mt-3 w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-3 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
+              className="glass-input mt-3 w-full px-4 py-3 text-sm"
             />
           </div>
 
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="rounded-xl border border-red-200 bg-red-50/85 px-4 py-3 text-sm text-red-700"
             >
               {error}
             </div>
@@ -338,7 +338,7 @@ export default function ReportScreeningPage() {
                   state: { from: "/user/report/screen" },
                 })
               }
-              className="text-xs font-semibold text-red-700 hover:underline"
+              className="text-xs font-semibold text-red-800 hover:underline"
             >
               {t("report.screening.needUrgentInstead")}
             </button>
@@ -346,7 +346,7 @@ export default function ReportScreeningPage() {
             <button
               type="submit"
               disabled={evaluating}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#176B3A] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#2F8F4E] disabled:opacity-60"
+              className="glass-pill-glow gap-2 px-6 py-3.5 text-sm disabled:opacity-60"
             >
               {evaluating && <Loader2 size={16} className="animate-spin" />}
               <span>

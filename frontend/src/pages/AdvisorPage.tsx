@@ -1053,7 +1053,7 @@ export default function AdvisorPage() {
   /* ================================================================ */
 
   return (
-    <div className="h-[100dvh] w-full overflow-hidden bg-[#FAFBF7] text-[#173B28]">
+    <div className="h-[100dvh] w-full overflow-hidden bg-transparent text-[#1E262C]">
       <div className="flex h-full w-full overflow-hidden">
         {/* ==========================================================
             CONVERSATION LIST
@@ -1062,16 +1062,16 @@ export default function AdvisorPage() {
         <aside
           className={`${
             showMobileChat ? "hidden" : "flex"
-          } h-full w-full flex-col border-r border-[#DCE8DD] bg-[#FAFBF7] md:flex md:w-[350px] lg:w-[390px]`}
+          } h-full w-full flex-col border-r border-white/40 bg-white/25 backdrop-blur-xl md:flex md:w-[350px] lg:w-[390px]`}
         >
           <div className="shrink-0 px-6 pb-4 pt-7">
             <div className="flex items-start justify-between">
               <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-[#176B3A]">
+                <h1 className="text-2xl font-semibold tracking-tight text-[#1E262C]">
                   {t("advisorWorkspace.messages")}
                 </h1>
 
-                <p className="mt-1 text-sm text-[#2F8F4E]">
+                <p className="mt-1 text-sm text-[#455A64]">
                   {t("advisorWorkspace.chatWithSafeLinkUsers")}
                 </p>
               </div>
@@ -1080,7 +1080,7 @@ export default function AdvisorPage() {
                 <button
                   type="button"
                   onClick={() => setShowListMenu((current) => !current)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-[#173B28] transition hover:bg-[#E7F1E3]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-[#1E262C] transition hover:bg-white/40"
                   aria-label={t("advisorWorkspace.conversationListMenu")}
                 >
                   <MoreVertical size={19} />
@@ -1093,7 +1093,7 @@ export default function AdvisorPage() {
                       onClick={() => setShowListMenu(false)}
                     />
 
-                    <div className="absolute right-0 top-11 z-30 w-52 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
+                    <div className="glass-card-elevated absolute right-0 top-11 z-30 w-52 overflow-hidden">
                       {!chatDeleteMode ? (
                         <>
                           <button
@@ -1109,7 +1109,7 @@ export default function AdvisorPage() {
 
                               setSelectedMessageIds([]);
                             }}
-                            className="w-full px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                            className="w-full px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/40"
                           >
                             {t("advisorWorkspace.deleteChats")}
                           </button>
@@ -1127,7 +1127,7 @@ export default function AdvisorPage() {
 
                               setSelectedConversationIds([]);
                             }}
-                            className="w-full px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                            className="w-full px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/40"
                           >
                             {t("advisorWorkspace.deleteMessages")}
                           </button>
@@ -1136,7 +1136,7 @@ export default function AdvisorPage() {
                         <button
                           type="button"
                           onClick={cancelChatDeleteMode}
-                          className="w-full px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                          className="w-full px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/40"
                         >
                           {t("advisorWorkspace.cancelSelection")}
                         </button>
@@ -1152,14 +1152,14 @@ export default function AdvisorPage() {
             <div className="relative mt-5">
               <Search
                 size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#2F8F4E]"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#455A64]"
               />
 
               <input
                 value={conversationSearch}
                 onChange={(event) => setConversationSearch(event.target.value)}
                 placeholder={t("advisorWorkspace.searchUsers")}
-                className="h-12 w-full rounded-2xl border border-[#DCE8DD] bg-white pl-11 pr-4 text-sm text-[#173B28] outline-none placeholder:text-[#8A968D] focus:border-[#2F8F4E]"
+                className="glass-input h-12 w-full rounded-2xl pl-11 pr-4 text-sm text-[#1E262C] placeholder:text-[#60727D]"
               />
             </div>
           </div>
@@ -1167,8 +1167,8 @@ export default function AdvisorPage() {
           {/* Chat deletion bar */}
 
           {chatDeleteMode && (
-            <div className="flex shrink-0 items-center justify-between border-y border-[#DCE8DD] bg-[#E7F1E3] px-5 py-3">
-              <span className="text-sm font-medium text-[#173B28]">
+            <div className="flex shrink-0 items-center justify-between border-y border-white/35 bg-white/35 px-5 py-3">
+              <span className="text-sm font-medium text-[#1E262C]">
                 {t("advisorWorkspace.selectedCount", {
                   count: selectedConversationIds.length,
                 })}
@@ -1178,7 +1178,7 @@ export default function AdvisorPage() {
                 <button
                   type="button"
                   onClick={cancelChatDeleteMode}
-                  className="rounded-full px-3 py-1.5 text-xs font-medium text-[#173B28] hover:bg-white"
+                  className="rounded-full px-3 py-1.5 text-xs font-medium text-[#1E262C] hover:bg-white/50"
                 >
                   {t("advisorWorkspace.cancel")}
                 </button>
@@ -1198,8 +1198,8 @@ export default function AdvisorPage() {
           {/* Message deletion bar */}
 
           {deleteMode && (
-            <div className="flex shrink-0 items-center justify-between border-y border-[#DCE8DD] bg-[#E7F1E3] px-5 py-3">
-              <span className="text-sm font-medium text-[#173B28]">
+            <div className="flex shrink-0 items-center justify-between border-y border-white/35 bg-white/35 px-5 py-3">
+              <span className="text-sm font-medium text-[#1E262C]">
                 {t(
                   selectedMessageIds.length === 1
                     ? "advisorWorkspace.selectedMessageCount"
@@ -1212,7 +1212,7 @@ export default function AdvisorPage() {
                 <button
                   type="button"
                   onClick={cancelDeleteMode}
-                  className="rounded-full px-3 py-1.5 text-xs font-medium text-[#173B28] hover:bg-white"
+                  className="rounded-full px-3 py-1.5 text-xs font-medium text-[#1E262C] hover:bg-white/50"
                 >
                   {t("advisorWorkspace.cancel")}
                 </button>
@@ -1234,17 +1234,17 @@ export default function AdvisorPage() {
           <div className="flex-1 overflow-y-auto">
             {filteredConversations.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center px-8 text-center">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#E7F1E3] text-[#176B3A]">
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
                   <Send size={22} />
                 </div>
 
-                <p className="font-semibold text-[#173B28]">
+                <p className="font-semibold text-[#1E262C]">
                   {conversationSearch
                     ? t("advisorWorkspace.noUsersFound")
                     : t("advisorWorkspace.noConversationsYet")}
                 </p>
 
-                <p className="mt-1 text-sm leading-6 text-[#6B7D70]">
+                <p className="mt-1 text-sm leading-6 text-[#455A64]">
                   {conversationSearch
                     ? t("advisorWorkspace.tryAnotherSearch")
                     : t("advisorWorkspace.newSupportRequestsAppear")}
@@ -1275,18 +1275,18 @@ export default function AdvisorPage() {
 
                       handleSelectConversation(conversation);
                     }}
-                    className={`flex w-full items-center gap-3 border-b border-[#DCE8DD] px-5 py-4 text-left transition ${
+                    className={`flex w-full items-center gap-3 border-b border-white/30 px-5 py-4 text-left transition ${
                       isChatSelected || isSelected
-                        ? "bg-[#E7F1E3]"
-                        : "bg-[#FAFBF7] hover:bg-[#F3F7F1]"
+                        ? "bg-white/45 border-l-4 border-l-[#5CE1E6]"
+                        : "bg-transparent hover:bg-white/30"
                     }`}
                   >
                     {chatDeleteMode && (
                       <div
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                           isChatSelected
-                            ? "border-[#2F8F4E] bg-[#2F8F4E] text-white"
-                            : "border-[#DCE8DD] bg-white text-transparent"
+                            ? "border-[#5CE1E6] bg-[#1E262C] text-[#7FFFD4]"
+                            : "border-white/50 bg-white/40 text-transparent"
                         }`}
                       >
                         <Check size={13} strokeWidth={3} />
@@ -1294,31 +1294,31 @@ export default function AdvisorPage() {
                     )}
 
                     <div className="relative shrink-0">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E7F1E3] text-sm font-semibold text-[#176B3A]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-sm font-semibold text-[#7FFFD4]">
                         {getInitials(conversation.session_id)}
                       </div>
 
-                      <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#2F8F4E]" />
+                      <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#5CE1E6]" />
                     </div>
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-3">
-                        <p className="truncate font-semibold text-[#173B28]">
+                        <p className="truncate font-semibold text-[#1E262C]">
                           {conversation.session_id}
                         </p>
 
-                        <span className="shrink-0 text-[11px] text-[#6B7D70]">
+                        <span className="shrink-0 text-[11px] text-[#455A64]">
                           {latestMessageTime(conversation)}
                         </span>
                       </div>
 
                       <div className="mt-1 flex items-center gap-2">
-                        <p className="min-w-0 flex-1 truncate text-sm text-[#6B7D70]">
+                        <p className="min-w-0 flex-1 truncate text-sm text-[#455A64]">
                           {latestMessage(conversation)}
                         </p>
 
                         {conversation.urgent && (
-                          <span className="shrink-0 rounded-full bg-red-100 px-2 py-0.5 text-[9px] font-bold text-red-600">
+                          <span className="shrink-0 rounded-full border border-red-300/60 bg-red-100/80 px-2 py-0.5 text-[9px] font-bold text-red-700">
                             {t("advisorWorkspace.urgent")}
                           </span>
                         )}
@@ -1338,20 +1338,20 @@ export default function AdvisorPage() {
         <main
           className={`${
             showMobileChat ? "flex" : "hidden"
-          } relative h-full min-w-0 flex-1 flex-col bg-[#FAFBF7] md:flex`}
+          } relative h-full min-w-0 flex-1 flex-col bg-transparent md:flex`}
         >
           {!selectedConversation ? (
             <div className="hidden h-full flex-col items-center justify-center md:flex">
-              <div className="max-w-sm px-8 text-center">
-                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#E7F1E3] text-[#176B3A]">
+              <div className="glass-card max-w-sm px-8 py-8 text-center">
+                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
                   <Send size={26} />
                 </div>
 
-                <h2 className="text-xl font-semibold text-[#173B28]">
+                <h2 className="text-xl font-semibold text-[#1E262C]">
                   {t("advisorWorkspace.safeLinkAdvisor")}
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-[#6B7D70]">
+                <p className="mt-2 text-sm leading-6 text-[#455A64]">
                   {t("advisorWorkspace.selectConversationToConnect")}
                 </p>
               </div>
@@ -1362,26 +1362,26 @@ export default function AdvisorPage() {
                   HEADER
               ======================================================= */}
 
-              <header className="relative z-20 flex h-[76px] shrink-0 items-center gap-3 border-b border-[#DCE8DD] bg-white px-4 shadow-sm sm:px-6">
+              <header className="relative z-20 flex h-[76px] shrink-0 items-center gap-3 border-b border-white/40 bg-white/30 px-4 backdrop-blur-xl sm:px-6">
                 <button
                   type="button"
                   onClick={() => setShowMobileChat(false)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-[#173B28] transition hover:bg-[#F3F7F1] md:hidden"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-[#1E262C] transition hover:bg-white/40 md:hidden"
                   aria-label={t("advisorWorkspace.backToConversations")}
                 >
                   <ArrowLeft size={19} />
                 </button>
 
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E7F1E3] text-sm font-semibold text-[#176B3A]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-sm font-semibold text-[#7FFFD4]">
                   {getInitials(sessionDisplay)}
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold text-[#173B28]">
+                  <p className="truncate font-semibold text-[#1E262C]">
                     {sessionDisplay}
                   </p>
 
-                  <p className="truncate text-sm text-[#6B7D70]">
+                  <p className="truncate text-sm text-[#455A64]">
                     {selectedConversation.conversation_id}
                   </p>
                 </div>
@@ -1393,7 +1393,7 @@ export default function AdvisorPage() {
                       setReportTargetMessage(null);
                       setReportModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-red-300/60 bg-red-50/75 px-3 py-2 text-xs font-semibold text-red-700 backdrop-blur-sm transition hover:bg-red-100/80"
                     aria-label="Report user"
                   >
                     <Flag size={14} />
@@ -1404,7 +1404,7 @@ export default function AdvisorPage() {
                     <button
                       type="button"
                       onClick={() => setShowHeaderMenu((current) => !current)}
-                      className="flex h-10 w-10 items-center justify-center rounded-full text-[#173B28] transition hover:bg-[#F3F7F1]"
+                      className="flex h-10 w-10 items-center justify-center rounded-full text-[#1E262C] transition hover:bg-white/40"
                       aria-label={t("advisorWorkspace.conversationMenu")}
                     >
                       <MoreVertical size={19} />
@@ -1417,7 +1417,7 @@ export default function AdvisorPage() {
                           onClick={() => setShowHeaderMenu(false)}
                         />
 
-                        <div className="absolute right-0 top-12 z-40 w-52 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
+                        <div className="glass-card-elevated absolute right-0 top-12 z-40 w-52 overflow-hidden">
                           <button
                             type="button"
                             onClick={() => {
@@ -1425,7 +1425,7 @@ export default function AdvisorPage() {
                               setReportTargetMessage(null);
                               setReportModalOpen(true);
                             }}
-                            className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium text-red-600 transition hover:bg-red-50"
+                            className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium text-red-700 transition hover:bg-red-50/75"
                           >
                             <Flag size={15} />
                             <span>Report user</span>
@@ -1440,7 +1440,7 @@ export default function AdvisorPage() {
 
                               setSelectedMessageIds([]);
                             }}
-                            className="w-full border-t border-[#EEF4EB] px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                            className="w-full border-t border-white/35 px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/40"
                           >
                             {t("advisorWorkspace.deleteMessages")}
                           </button>
@@ -1452,7 +1452,7 @@ export default function AdvisorPage() {
 
                             setShowFacilities(true);
                           }}
-                          className="w-full px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#F3F7F1]"
+                          className="w-full px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/40"
                         >
                           {t("advisorWorkspace.recommendFacility")}
                         </button>
@@ -1463,12 +1463,12 @@ export default function AdvisorPage() {
                             setShowHeaderMenu(false);
                             setClearModalOpen(true);
                           }}
-                          className="w-full px-4 py-3 text-left text-sm text-red-600 transition hover:bg-red-50"
+                          className="w-full px-4 py-3 text-left text-sm text-red-700 transition hover:bg-red-50/75"
                         >
                           {t("voice.clearChat")}
                         </button>
 
-                        <div className="border-t border-[#DCE8DD]" />
+                        <div className="border-t border-white/35" />
 
                         <button
                           type="button"
@@ -1485,7 +1485,7 @@ export default function AdvisorPage() {
 
                             setReplyingTo(null);
                           }}
-                          className="w-full px-4 py-3 text-left text-sm font-medium text-red-600 transition hover:bg-red-50"
+                          className="w-full px-4 py-3 text-left text-sm font-medium text-red-700 transition hover:bg-red-50/75"
                         >
                           {t("advisorWorkspace.closeChat")}
                         </button>
@@ -1500,25 +1500,21 @@ export default function AdvisorPage() {
                   MESSAGES
               ======================================================= */}
 
-              <div className="relative min-h-0 flex-1 bg-[#F3F7F1]/60">
-                <div className="pointer-events-none absolute inset-0 opacity-[0.05]">
-                  <div className="h-full w-full bg-[radial-gradient(circle_at_20%_20%,#2F8F4E_1px,transparent_1px)] [background-size:24px_24px]" />
-                </div>
-
+              <div className="relative min-h-0 flex-1 bg-transparent">
                 <div className="relative h-full overflow-y-auto px-3 py-5 sm:px-8">
                   <div className="mx-auto flex max-w-4xl flex-col">
                     {selectedConversation.messages.length === 0 && (
                       <div className="flex min-h-[45vh] items-center justify-center">
                         <div className="text-center">
-                          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#E7F1E3] text-[#176B3A]">
+                          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
                             <Send size={23} />
                           </div>
 
-                          <h2 className="text-sm font-semibold text-[#173B28]">
+                          <h2 className="text-sm font-semibold text-[#1E262C]">
                             {t("advisorWorkspace.noMessagesYet")}
                           </h2>
 
-                          <p className="mt-1 text-sm text-[#6B7D70]">
+                          <p className="mt-1 text-sm text-[#455A64]">
                             {t("advisorWorkspace.sayHelloToStart")}
                           </p>
                         </div>
@@ -1545,7 +1541,7 @@ export default function AdvisorPage() {
                           <div key={currentMessage.message_id}>
                             {showDate && (
                               <div className="my-4 flex justify-center">
-                                <span className="rounded-full border border-[#DCE8DD] bg-white px-3 py-1 text-[10px] text-[#6B7D70] shadow-sm sm:text-xs">
+                                <span className="glass-subcard rounded-full px-3.5 py-1 text-[10px] font-medium text-[#455A64] sm:text-xs">
                                   {formatDate(
                                     currentMessage.timestamp,
                                     t("advisorWorkspace.today"),
@@ -1577,8 +1573,8 @@ export default function AdvisorPage() {
                                       }
                                       className={`mb-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition ${
                                         isSelectedForDelete
-                                          ? "border-[#2F8F4E] bg-[#2F8F4E] text-white"
-                                          : "border-[#DCE8DD] bg-white text-transparent"
+                                          ? "border-[#5CE1E6] bg-[#1E262C] text-[#7FFFD4]"
+                                          : "border-white/50 bg-white/40 text-transparent"
                                       }`}
                                       aria-label={t("advisorWorkspace.selectMessage")}
                                     >
@@ -1592,18 +1588,18 @@ export default function AdvisorPage() {
                                   <div
                                     className={`rounded-2xl px-4 py-2.5 shadow-sm ${
                                       isAdvisor
-                                        ? "rounded-br-md bg-[#E7F1E3] text-[#173B28]"
-                                        : "rounded-bl-md border border-[#DCE8DD] bg-white text-[#173B28]"
+                                        ? "rounded-br-md border border-[#7FFFD4]/50 bg-[#1E262C] text-white shadow-[0_8px_22px_rgba(30,38,44,0.18)]"
+                                        : "glass-card rounded-bl-md text-[#1E262C]"
                                     } ${
                                       currentMessage.deleted ? "opacity-75" : ""
                                     } ${
                                       isSelectedForDelete
-                                        ? "ring-2 ring-[#2F8F4E]/40"
+                                        ? "ring-2 ring-[#5CE1E6]"
                                         : ""
                                     }`}
                                   >
                                     {currentMessage.deleted ? (
-                                      <p className="text-sm italic text-[#6B7D70]">
+                                      <p className={`text-sm italic ${isAdvisor ? "text-white/75" : "text-[#455A64]"}`}>
                                         {t("advisorWorkspace.messageWasDeleted")}
                                       </p>
                                     ) : (
@@ -1615,7 +1611,7 @@ export default function AdvisorPage() {
                                             messageId={currentMessage.message_id}
                                             durationMs={currentMessage.audio?.duration_ms}
                                             auth={{ token: advisorToken }}
-                                            tone="light"
+                                            tone={isAdvisor ? "dark" : "light"}
                                           />
                                         ) : (
                                           <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed">
@@ -1624,14 +1620,14 @@ export default function AdvisorPage() {
                                         )}
 
                                         <div className="mt-1 flex items-center justify-end gap-1.5">
-                                          <span className="whitespace-nowrap text-[11px] leading-none text-[#6B7D70]">
+                                          <span className={`whitespace-nowrap text-[11px] leading-none ${isAdvisor ? "text-white/75" : "text-[#455A64]"}`}>
                                             {formatTime(
                                               currentMessage.timestamp,
                                             )}
                                           </span>
 
                                           {currentMessage.edited && (
-                                            <span className="text-[10px] leading-none text-slate-400">
+                                            <span className={`text-[10px] leading-none ${isAdvisor ? "text-white/60" : "text-[#455A64]"}`}>
                                               {t("advisorWorkspace.edited")}
                                             </span>
                                           )}
@@ -1641,13 +1637,13 @@ export default function AdvisorPage() {
                                               <CheckCheck
                                                 size={15}
                                                 strokeWidth={2.8}
-                                                className="text-sky-500"
+                                                className="text-[#7FFFD4]"
                                               />
                                             ) : (
                                               <Check
                                                 size={15}
                                                 strokeWidth={2.8}
-                                                className="text-slate-400"
+                                                className="text-white/60"
                                               />
                                             ))}
                                         </div>
@@ -1666,7 +1662,7 @@ export default function AdvisorPage() {
                                         onClick={() => setOpenMessageMenu(null)}
                                       />
 
-                                      <div className="absolute right-0 top-full z-30 mt-1 w-36 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
+                                      <div className="glass-card-elevated absolute right-0 top-full z-30 mt-1 w-36 overflow-hidden">
                                         {/* Reply */}
 
                                         {!currentMessage.deleted && (
@@ -1675,7 +1671,7 @@ export default function AdvisorPage() {
                                             onClick={() =>
                                               handleReplyMessage(currentMessage)
                                             }
-                                            className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-[#173B28] hover:bg-[#F3F7F1]"
+                                            className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-[#1E262C] hover:bg-white/40"
                                           >
                                             <span className="text-base">↩</span>
 
@@ -1691,7 +1687,7 @@ export default function AdvisorPage() {
                                             onClick={() =>
                                               handleCopyMessage(currentMessage)
                                             }
-                                            className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-[#173B28] hover:bg-[#F3F7F1]"
+                                            className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-[#1E262C] hover:bg-white/40"
                                           >
                                             <Copy size={15} />
 
@@ -1709,7 +1705,7 @@ export default function AdvisorPage() {
                                               onClick={() =>
                                                 startEditing(currentMessage)
                                               }
-                                              className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-[#173B28] hover:bg-[#F3F7F1]"
+                                              className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-[#1E262C] hover:bg-white/40"
                                             >
                                               <span>✏️</span>
 
@@ -1726,7 +1722,7 @@ export default function AdvisorPage() {
                                               setOpenMessageMenu(null);
                                               setDeleteMessageTarget(currentMessage);
                                             }}
-                                            className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-red-600 hover:bg-red-50"
+                                            className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-red-700 hover:bg-red-50/75"
                                           >
                                             <Trash2 size={15} />
 
@@ -1750,7 +1746,7 @@ export default function AdvisorPage() {
                                               });
                                               setReportModalOpen(true);
                                             }}
-                                            className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3 py-2.5 text-left text-sm text-red-600 hover:bg-red-50"
+                                            className="flex w-full items-center gap-2 border-t border-white/35 px-3 py-2.5 text-left text-sm text-red-700 hover:bg-red-50/75"
                                           >
                                             <Flag size={15} />
                                             <span>Report</span>
@@ -1773,7 +1769,7 @@ export default function AdvisorPage() {
                                           : currentMessage.message_id,
                                       )
                                     }
-                                    className="mb-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#6B7D70] opacity-0 transition hover:bg-white group-hover:opacity-100"
+                                    className="mb-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#455A64] opacity-0 transition hover:bg-white/50 group-hover:opacity-100"
                                     aria-label={t("advisorWorkspace.messageActions")}
                                   >
                                     <MoreVertical size={15} />
@@ -1790,12 +1786,12 @@ export default function AdvisorPage() {
 
                     {selectedConversation.recommendation && (
                       <div className="mt-2 flex justify-end">
-                        <div className="max-w-[88%] rounded-2xl border border-[#DCE8DD] bg-white p-4 shadow-sm sm:max-w-[70%]">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-[#176B3A]">
+                        <div className="glass-subcard max-w-[88%] p-4 sm:max-w-[70%]">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-[#1E262C]">
                             ✓ {t("advisorWorkspace.facilityRecommended")}
                           </p>
 
-                          <div className="mt-2 space-y-1 text-[13px] text-[#173B28]">
+                          <div className="mt-2 space-y-1 text-[13px] text-[#1E262C]">
                             <p className="font-semibold">
                               {
                                 selectedConversation.recommendation
@@ -1803,15 +1799,15 @@ export default function AdvisorPage() {
                               }
                             </p>
 
-                            <p className="text-[#6B7D70]">
+                            <p className="text-[#455A64]">
                               {selectedConversation.recommendation.location}
                             </p>
 
-                            <p className="text-[#6B7D70]">
+                            <p className="text-[#455A64]">
                               {selectedConversation.recommendation.contact}
                             </p>
 
-                            <p className="text-xs italic text-[#6B7D70]">
+                            <p className="text-xs italic text-[#455A64]">
                               {selectedConversation.recommendation.notes}
                             </p>
                           </div>
@@ -1829,12 +1825,12 @@ export default function AdvisorPage() {
               ======================================================= */}
 
               {replyingTo && (
-                <div className="flex shrink-0 items-center gap-3 border-t border-[#DCE8DD] bg-white px-4 py-2.5 sm:px-6">
-                  <div className="h-10 w-1 shrink-0 rounded-full bg-[#2F8F4E]" />
+                <div className="flex shrink-0 items-center gap-3 border-t border-white/40 bg-white/35 px-4 py-2.5 backdrop-blur-xl sm:px-6">
+                  <div className="h-10 w-1 shrink-0 rounded-full bg-[#5CE1E6]" />
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-[#2F8F4E]">
+                      <span className="text-xs font-semibold text-[#1E262C]">
                         {t("advisorWorkspace.replyingTo")}{" "}
                         {replyingTo.sender === "advisor"
                           ? t("advisorWorkspace.yourself")
@@ -1842,7 +1838,7 @@ export default function AdvisorPage() {
                       </span>
                     </div>
 
-                    <p className="mt-0.5 truncate text-sm text-[#6B7D70]">
+                    <p className="mt-0.5 truncate text-sm text-[#455A64]">
                       {replyingTo.type === "audio"
                         ? t("voice.lastMessageWithDuration", {
                             duration: formatAudioDuration(
@@ -1856,7 +1852,7 @@ export default function AdvisorPage() {
                   <button
                     type="button"
                     onClick={cancelReply}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#6B7D70] hover:bg-[#F3F7F1]"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#455A64] hover:bg-white/40"
                     aria-label={t("advisorWorkspace.cancelReply")}
                   >
                     <X size={17} />
@@ -1869,15 +1865,15 @@ export default function AdvisorPage() {
               ======================================================= */}
 
               {editingMessageId && (
-                <div className="flex shrink-0 items-center gap-3 border-t border-[#DCE8DD] bg-white px-4 py-2.5 sm:px-6">
-                  <div className="h-9 w-1 shrink-0 rounded-full bg-[#2F8F4E]" />
+                <div className="flex shrink-0 items-center gap-3 border-t border-white/40 bg-white/35 px-4 py-2.5 backdrop-blur-xl sm:px-6">
+                  <div className="h-9 w-1 shrink-0 rounded-full bg-[#5CE1E6]" />
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold text-[#2F8F4E]">
+                    <p className="text-xs font-semibold text-[#1E262C]">
                       {t("advisorWorkspace.editingMessage")}
                     </p>
 
-                    <p className="truncate text-sm text-[#6B7D70]">
+                    <p className="truncate text-sm text-[#455A64]">
                       {editingText}
                     </p>
                   </div>
@@ -1885,7 +1881,7 @@ export default function AdvisorPage() {
                   <button
                     type="button"
                     onClick={cancelEditing}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-[#F3F7F1]"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-white/40"
                     aria-label={t("advisorWorkspace.cancelEditing")}
                   >
                     <X size={17} />
@@ -1897,7 +1893,7 @@ export default function AdvisorPage() {
                   COMPOSER
               ======================================================= */}
 
-              <footer className="shrink-0 border-t border-[#DCE8DD] bg-white px-4 py-4 sm:px-6">
+              <footer className="shrink-0 border-t border-white/40 bg-white/30 px-4 py-4 backdrop-blur-xl sm:px-6">
                 <div className="mx-auto max-w-4xl">
                   <VoiceStatusBanner
                     errorKey={voice.errorKey}
@@ -1952,7 +1948,7 @@ export default function AdvisorPage() {
                                   session: sessionDisplay,
                                 })
                         }
-                        className="max-h-32 min-h-[48px] flex-1 resize-none rounded-3xl border border-[#DCE8DD] bg-[#FAFBF7] px-5 py-3 text-sm text-[#173B28] outline-none placeholder:text-[#8A968D] focus:border-[#2F8F4E]"
+                        className="glass-input max-h-32 min-h-[48px] flex-1 resize-none rounded-3xl px-5 py-3 text-sm text-[#1E262C] placeholder:text-[#60727D]"
                       />
 
                       {!editingMessageId && (
@@ -1961,7 +1957,7 @@ export default function AdvisorPage() {
                           permissionDenied={voice.permissionDenied}
                           disabled={loading}
                           onClick={() => void voice.handleMicClick()}
-                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#DCE8DD] bg-[#FAFBF7] text-[#176B3A] transition hover:bg-[#E7F1E3] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="glass-pill-secondary flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[#1E262C] disabled:cursor-not-allowed disabled:opacity-40"
                         />
                       )}
 
@@ -1974,7 +1970,7 @@ export default function AdvisorPage() {
                           loading ||
                           !(editingMessageId ? editingText.trim() : message.trim())
                         }
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#2F8F4E] text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-40"
+                        className="glass-pill-glow flex h-12 w-12 shrink-0 items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-40"
                         aria-label={
                           editingMessageId
                             ? t("advisorWorkspace.saveEdit")
@@ -1990,7 +1986,7 @@ export default function AdvisorPage() {
                     </div>
                   )}
 
-                  <p className="mt-2 text-[11px] text-[#6B7D70]">
+                  <p className="mt-2 text-[11px] text-[#455A64]">
                     {t("advisorWorkspace.keyboardHint", {
                       action: editingMessageId
                         ? t("advisorWorkspace.save")
@@ -2009,7 +2005,7 @@ export default function AdvisorPage() {
 
         {showFacilities && (
           <div
-            className="fixed inset-0 z-[100] flex items-end justify-center bg-black/30 p-0 backdrop-blur-[1px] sm:items-center sm:p-4"
+            className="fixed inset-0 z-[100] flex items-end justify-center bg-[#1E262C]/45 p-0 backdrop-blur-sm sm:items-center sm:p-4"
             onClick={() => {
               setShowFacilities(false);
               setShowCustomFacility(false);
@@ -2017,16 +2013,16 @@ export default function AdvisorPage() {
             }}
           >
             <div
-              className="max-h-[85vh] w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-xl sm:rounded-2xl"
+              className="glass-card-elevated max-h-[85vh] w-full overflow-hidden rounded-t-3xl sm:max-w-xl sm:rounded-3xl"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="flex items-center justify-between border-b border-[#DCE8DD] px-5 py-4">
+              <div className="flex items-center justify-between border-b border-white/35 px-5 py-4">
                 <div>
-                  <h3 className="font-semibold text-[#173B28]">
+                  <h3 className="font-semibold text-[#1E262C]">
                     {t("advisorWorkspace.recommendFacilityTitle")}
                   </h3>
 
-                  <p className="text-xs text-[#6B7D70]">
+                  <p className="text-xs text-[#455A64]">
                     {t("advisorWorkspace.chooseSupportFacility")}
                   </p>
                 </div>
@@ -2040,7 +2036,7 @@ export default function AdvisorPage() {
 
                     setFacilitySearch("");
                   }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-[#173B28] hover:bg-[#F3F7F1]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-[#1E262C] hover:bg-white/40"
                   aria-label={t("advisorWorkspace.closeFacilityPanel")}
                 >
                   <X size={18} />
@@ -2051,20 +2047,20 @@ export default function AdvisorPage() {
                 <div className="relative mb-4">
                   <Search
                     size={16}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7D70]"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[#455A64]"
                   />
 
                   <input
                     value={facilitySearch}
                     onChange={(event) => setFacilitySearch(event.target.value)}
                     placeholder={t("advisorWorkspace.searchFacility")}
-                    className="h-11 w-full rounded-xl border border-transparent bg-[#F3F7F1] pl-9 pr-4 text-sm text-[#173B28] outline-none placeholder:text-[#8A968D] focus:border-[#DCE8DD]"
+                    className="glass-input h-11 w-full pl-9 pr-4 text-sm text-[#1E262C] placeholder:text-[#60727D]"
                   />
                 </div>
 
                 <div className="space-y-3">
                   {filteredFacilities.length === 0 ? (
-                    <div className="rounded-xl bg-[#F3F7F1] p-5 text-center text-sm text-[#6B7D70]">
+                    <div className="glass-subcard p-5 text-center text-sm text-[#455A64]">
                       {t("advisorWorkspace.noFacilitiesFound")}
                     </div>
                   ) : (
@@ -2086,25 +2082,25 @@ export default function AdvisorPage() {
                             notes: facility.notes || "",
                           })
                         }
-                        className="w-full rounded-xl border border-[#DCE8DD] bg-white p-4 text-left transition hover:border-[#2F8F4E] hover:bg-[#F3F7F1] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="glass-subcard w-full p-4 text-left transition hover:border-[#5CE1E6] hover:bg-white/40 disabled:cursor-not-allowed disabled:opacity-50"
                       >
-                        <p className="font-mono text-xs font-semibold text-[#176B3A]">
+                        <p className="font-mono text-xs font-semibold text-[#1E262C]">
                           {facility.facility_id}
                         </p>
 
-                        <p className="mt-1 font-semibold text-[#173B28]">
+                        <p className="mt-1 font-semibold text-[#1E262C]">
                           {facility.facility_name}
                         </p>
 
-                        <p className="mt-1 text-sm text-[#6B7D70]">
+                        <p className="mt-1 text-sm text-[#455A64]">
                           {facility.location}
                         </p>
 
-                        <p className="mt-1 text-xs text-[#6B7D70]">
+                        <p className="mt-1 text-xs text-[#455A64]">
                           {facility.contact}
                         </p>
 
-                        <p className="mt-2 text-xs text-[#6B7D70]">
+                        <p className="mt-2 text-xs text-[#455A64]">
                           {facility.notes}
                         </p>
                       </button>
@@ -2115,7 +2111,7 @@ export default function AdvisorPage() {
                 <button
                   type="button"
                   onClick={() => setShowCustomFacility((current) => !current)}
-                  className="mt-4 w-full rounded-xl border border-dashed border-[#2F8F4E] bg-[#E7F1E3] px-4 py-3 text-sm font-semibold text-[#176B3A] hover:bg-[#DCE8DD]"
+                  className="glass-pill-secondary mt-4 w-full border-dashed border-[#5CE1E6] px-4 py-3 text-sm font-semibold text-[#1E262C]"
                 >
                   {showCustomFacility
                     ? `− ${t("advisorWorkspace.hideManualFacility")}`
@@ -2123,8 +2119,8 @@ export default function AdvisorPage() {
                 </button>
 
                 {showCustomFacility && (
-                  <div className="mt-4 rounded-xl border border-[#DCE8DD] bg-white p-4">
-                    <p className="mb-3 font-semibold text-[#173B28]">
+                  <div className="glass-subcard mt-4 p-4">
+                    <p className="mb-3 font-semibold text-[#1E262C]">
                       {t("advisorWorkspace.newFacility")}
                     </p>
 
@@ -2148,7 +2144,7 @@ export default function AdvisorPage() {
                             }))
                           }
                           placeholder={placeholder}
-                          className="w-full rounded-xl border border-transparent bg-[#F3F7F1] px-3 py-2.5 text-sm text-[#173B28] outline-none placeholder:text-[#8A968D] focus:border-[#DCE8DD]"
+                          className="glass-input w-full px-3 py-2.5 text-sm text-[#1E262C] placeholder:text-[#60727D]"
                         />
                       ))}
                     </div>
@@ -2164,7 +2160,7 @@ export default function AdvisorPage() {
                         !customFacility.contact.trim() ||
                         !customFacility.notes.trim()
                       }
-                      className="mt-3 w-full rounded-xl bg-[#2F8F4E] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="glass-pill-glow mt-3 w-full px-4 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       {loading
                         ? t("advisorWorkspace.recommending")
@@ -2185,15 +2181,15 @@ export default function AdvisorPage() {
 
         {deleteMessageTarget && (
           <div
-            className="fixed inset-0 z-[300] flex items-end justify-center bg-black/30 backdrop-blur-[1px] sm:items-center sm:p-4"
+            className="fixed inset-0 z-[300] flex items-end justify-center bg-[#1E262C]/45 backdrop-blur-sm sm:items-center sm:p-4"
             onClick={() => !loading && setDeleteMessageTarget(null)}
           >
             <div
               onClick={(event) => event.stopPropagation()}
-              className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-sm sm:rounded-2xl"
+              className="glass-card-elevated w-full overflow-hidden rounded-t-3xl sm:max-w-sm sm:rounded-3xl"
             >
-              <div className="border-b border-[#DCE8DD] p-4 sm:p-5">
-                <h3 className="text-base font-semibold text-[#173B28]">
+              <div className="border-b border-white/35 p-4 sm:p-5">
+                <h3 className="text-base font-semibold text-[#1E262C]">
                   {t("advisorWorkspace.deleteMessageConfirm")}
                 </h3>
               </div>
@@ -2203,14 +2199,14 @@ export default function AdvisorPage() {
                   type="button"
                   disabled={loading}
                   onClick={() => void confirmDeleteMessage("me")}
-                  className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-[#F3F7F1] disabled:opacity-50"
+                  className="flex w-full items-center gap-3 rounded-2xl p-3 text-left transition hover:bg-white/40 disabled:opacity-50"
                 >
-                  <Trash2 size={17} className="shrink-0 text-[#6B7D70]" />
+                  <Trash2 size={17} className="shrink-0 text-[#455A64]" />
                   <div>
-                    <p className="text-sm font-medium text-[#173B28]">
+                    <p className="text-sm font-medium text-[#1E262C]">
                       {t("voice.deleteForMe")}
                     </p>
-                    <p className="text-xs text-[#6B7D70]">
+                    <p className="text-xs text-[#455A64]">
                       {t("voice.deleteForMeHint")}
                     </p>
                   </div>
@@ -2221,14 +2217,14 @@ export default function AdvisorPage() {
                     type="button"
                     disabled={loading}
                     onClick={() => void confirmDeleteMessage("everyone")}
-                    className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-red-50 disabled:opacity-50"
+                    className="flex w-full items-center gap-3 rounded-2xl p-3 text-left transition hover:bg-red-50/75 disabled:opacity-50"
                   >
-                    <Trash2 size={17} className="shrink-0 text-red-500" />
+                    <Trash2 size={17} className="shrink-0 text-red-600" />
                     <div>
-                      <p className="text-sm font-medium text-red-600">
+                      <p className="text-sm font-medium text-red-700">
                         {t("voice.deleteForEveryone")}
                       </p>
-                      <p className="text-xs text-[#6B7D70]">
+                      <p className="text-xs text-[#455A64]">
                         {t("voice.deleteForEveryoneHint")}
                       </p>
                     </div>
@@ -2236,12 +2232,12 @@ export default function AdvisorPage() {
                 )}
               </div>
 
-              <div className="flex justify-end border-t border-[#DCE8DD] p-3">
+              <div className="flex justify-end border-t border-white/35 p-3">
                 <button
                   type="button"
                   disabled={loading}
                   onClick={() => setDeleteMessageTarget(null)}
-                  className="rounded-lg px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
+                  className="glass-pill-secondary px-4 py-2 text-sm font-medium text-[#1E262C]"
                 >
                   {t("advisorWorkspace.cancel")}
                 </button>
@@ -2252,15 +2248,15 @@ export default function AdvisorPage() {
 
         {clearModalOpen && (
           <div
-            className="fixed inset-0 z-[300] flex items-end justify-center bg-black/30 backdrop-blur-[1px] sm:items-center sm:p-4"
+            className="fixed inset-0 z-[300] flex items-end justify-center bg-[#1E262C]/45 backdrop-blur-sm sm:items-center sm:p-4"
             onClick={() => !loading && setClearModalOpen(false)}
           >
             <div
               onClick={(event) => event.stopPropagation()}
-              className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-sm sm:rounded-2xl"
+              className="glass-card-elevated w-full overflow-hidden rounded-t-3xl sm:max-w-sm sm:rounded-3xl"
             >
-              <div className="border-b border-[#DCE8DD] p-4 sm:p-5">
-                <h3 className="text-base font-semibold text-[#173B28]">
+              <div className="border-b border-white/35 p-4 sm:p-5">
+                <h3 className="text-base font-semibold text-[#1E262C]">
                   {t("voice.clearChatTitle")}
                 </h3>
               </div>
@@ -2270,14 +2266,14 @@ export default function AdvisorPage() {
                   type="button"
                   disabled={loading}
                   onClick={() => void confirmClearChat("me")}
-                  className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-[#F3F7F1] disabled:opacity-50"
+                  className="flex w-full items-center gap-3 rounded-2xl p-3 text-left transition hover:bg-white/40 disabled:opacity-50"
                 >
-                  <Trash2 size={17} className="shrink-0 text-[#6B7D70]" />
+                  <Trash2 size={17} className="shrink-0 text-[#455A64]" />
                   <div>
-                    <p className="text-sm font-medium text-[#173B28]">
+                    <p className="text-sm font-medium text-[#1E262C]">
                       {t("voice.clearForMe")}
                     </p>
-                    <p className="text-xs text-[#6B7D70]">
+                    <p className="text-xs text-[#455A64]">
                       {t("voice.clearForMeHint")}
                     </p>
                   </div>
@@ -2287,26 +2283,26 @@ export default function AdvisorPage() {
                   type="button"
                   disabled={loading}
                   onClick={() => void confirmClearChat("everyone")}
-                  className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-red-50 disabled:opacity-50"
+                  className="flex w-full items-center gap-3 rounded-2xl p-3 text-left transition hover:bg-red-50/75 disabled:opacity-50"
                 >
-                  <Trash2 size={17} className="shrink-0 text-red-500" />
+                  <Trash2 size={17} className="shrink-0 text-red-600" />
                   <div>
-                    <p className="text-sm font-medium text-red-600">
+                    <p className="text-sm font-medium text-red-700">
                       {t("voice.clearForEveryone")}
                     </p>
-                    <p className="text-xs text-[#6B7D70]">
+                    <p className="text-xs text-[#455A64]">
                       {t("voice.clearForEveryoneHint")}
                     </p>
                   </div>
                 </button>
               </div>
 
-              <div className="flex justify-end border-t border-[#DCE8DD] p-3">
+              <div className="flex justify-end border-t border-white/35 p-3">
                 <button
                   type="button"
                   disabled={loading}
                   onClick={() => setClearModalOpen(false)}
-                  className="rounded-lg px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
+                  className="glass-pill-secondary px-4 py-2 text-sm font-medium text-[#1E262C]"
                 >
                   {t("advisorWorkspace.cancel")}
                 </button>

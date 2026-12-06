@@ -89,7 +89,7 @@ export default function DictationButton({
 
   if (unsupported) {
     return (
-      <p className="text-xs text-[#55705D]">
+      <p className="text-xs text-[#495863]">
         {t("dictation.unsupported", "Voice typing is not available in this browser for the selected language. Please type your text.")}
       </p>
     );
@@ -155,7 +155,7 @@ export default function DictationButton({
         disabled={disabled}
         onClick={toggleListening}
         aria-pressed={listening}
-        className="civic-btn civic-btn-secondary px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] focus:ring-offset-2"
+        className="civic-btn civic-btn-secondary px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#5CE1E6] focus:ring-offset-2"
       >
         {listening ? (
           <>
@@ -169,7 +169,7 @@ export default function DictationButton({
           </>
         )}
       </button>
-      <span className="text-xs text-[#55705D]">
+      <span className="text-xs text-[#495863]">
         {listening
           ? t("dictation.listening", "Listening... speak clearly. Nothing is recorded as audio.")
           : t("dictation.hint", "Text only. No audio is saved or uploaded.")}

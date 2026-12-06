@@ -200,89 +200,89 @@ export default function AdminKoraVideos() {
   };
 
   return (
-    <section className="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_rgba(231,241,227,0.72),_transparent_38%),linear-gradient(180deg,_#F7FAF5_0%,_#F2F6F0_100%)] px-4 py-7 text-[#173B28] sm:px-6 sm:py-10 lg:px-10">
+    <section className="min-h-screen bg-transparent px-4 py-7 text-[#1E262C] sm:px-6 sm:py-10 lg:px-10">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex items-center gap-4 sm:mb-10">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E7F1E3] to-[#D6E8D0] text-[#176B3A] shadow-sm ring-1 ring-inset ring-[#CFE0C9]">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4] shadow-[0_0_20px_rgba(92,225,230,0.22)]">
             <Film size={23} />
           </span>
           <div>
-            <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#73907B]">Video management</p>
-            <h1 className="text-2xl font-bold tracking-tight sm:text-[28px]">Kora videos</h1>
-            <p className="mt-1 text-sm text-[#718575] sm:text-[15px]">
+            <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#455A64]">Video management</p>
+            <h1 className="text-2xl font-bold tracking-tight text-[#1E262C] sm:text-[28px]">Kora videos</h1>
+            <p className="mt-1 text-sm text-[#455A64] sm:text-[15px]">
               Upload, review, and publish videos for the public Kora feed.
             </p>
           </div>
         </div>
 
         {error && (
-          <div role="alert" aria-live="assertive" className="mb-5 flex items-start gap-3 rounded-2xl border border-red-200 bg-white px-4 py-3.5 text-sm text-red-800 shadow-sm">
+          <div role="alert" aria-live="assertive" className="glass-subcard mb-5 flex items-start gap-3 border-red-300/60 bg-red-50/75 px-4 py-3.5 text-sm text-red-800">
             <CircleAlert size={18} className="mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
         {notice && (
-          <div role="status" aria-live="polite" className="mb-5 flex items-start gap-3 rounded-2xl border border-green-200 bg-white px-4 py-3.5 text-sm text-green-800 shadow-sm">
-            <CircleCheck size={18} className="mt-0.5 shrink-0" />
+          <div role="status" aria-live="polite" className="glass-subcard mb-5 flex items-start gap-3 border-[#7FFFD4]/60 px-4 py-3.5 text-sm text-[#1E262C]">
+            <CircleCheck size={18} className="mt-0.5 shrink-0 text-[#5CE1E6]" />
             <span>{notice}</span>
           </div>
         )}
 
         <form
           onSubmit={handleUpload}
-          className="mb-10 grid gap-5 rounded-3xl border border-[#DCE9D8] bg-white/90 p-5 shadow-[0_12px_36px_rgba(23,59,40,0.06)] sm:grid-cols-2 sm:p-7"
+          className="glass-card-elevated mb-10 grid gap-5 p-5 sm:grid-cols-2 sm:p-7"
         >
           <div className="sm:col-span-2">
-            <h2 className="text-lg font-bold tracking-tight">Upload a draft</h2>
-            <p className="mt-1 text-sm text-[#718575]">Add a clip to the library, then review it before publishing.</p>
+            <h2 className="text-lg font-bold tracking-tight text-[#1E262C]">Upload a draft</h2>
+            <p className="mt-1 text-sm text-[#455A64]">Add a clip to the library, then review it before publishing.</p>
           </div>
-          <label className="text-sm font-semibold text-[#365541]">
+          <label className="text-sm font-semibold text-[#1E262C]">
             Video file (MP4 or WebM, max 100 MB)
             <input
               required
               type="file"
               accept="video/mp4,video/webm,.mp4,.webm"
               onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-              className="mt-2 block min-h-11 w-full rounded-xl border border-[#DCE9D8] bg-[#FBFCFA] p-2.5 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#E7F1E3] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#176B3A] focus:border-[#75A27A] focus:outline-none focus:ring-2 focus:ring-[#176B3A]/10"
+              className="glass-input mt-2 block min-h-11 w-full p-2.5 text-sm text-[#1E262C] file:mr-3 file:rounded-full file:border-0 file:bg-[#1E262C] file:px-3.5 file:py-1.5 file:text-xs file:font-semibold file:text-[#7FFFD4]"
             />
           </label>
-          <label className="text-sm font-semibold text-[#365541]">
+          <label className="text-sm font-semibold text-[#1E262C]">
             Category
             <select
               value={category}
               onChange={(event) => setCategory(event.target.value)}
-              className="mt-2 block min-h-11 w-full rounded-xl border border-[#DCE9D8] bg-[#FBFCFA] px-3 py-2.5 text-sm focus:border-[#75A27A] focus:outline-none focus:ring-2 focus:ring-[#176B3A]/10"
+              className="glass-input mt-2 block min-h-11 w-full px-3 py-2.5 text-sm text-[#1E262C]"
             >
               {categories.map((item) => (
                 <option key={item.id} value={item.id}>{item.label}</option>
               ))}
             </select>
           </label>
-          <label className="text-sm font-semibold text-[#365541]">
+          <label className="text-sm font-semibold text-[#1E262C]">
             Title
             <input
               required
               maxLength={80}
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              className="mt-2 block min-h-11 w-full rounded-xl border border-[#DCE9D8] bg-[#FBFCFA] px-3 py-2.5 text-sm focus:border-[#75A27A] focus:outline-none focus:ring-2 focus:ring-[#176B3A]/10"
+              className="glass-input mt-2 block min-h-11 w-full px-3 py-2.5 text-sm text-[#1E262C]"
             />
           </label>
-          <label className="text-sm font-semibold text-[#365541]">
+          <label className="text-sm font-semibold text-[#1E262C]">
             Caption (optional)
             <textarea
               maxLength={500}
               rows={2}
               value={caption}
               onChange={(event) => setCaption(event.target.value)}
-              className="mt-2 block w-full resize-y rounded-xl border border-[#DCE9D8] bg-[#FBFCFA] px-3 py-2.5 text-sm focus:border-[#75A27A] focus:outline-none focus:ring-2 focus:ring-[#176B3A]/10"
+              className="glass-input mt-2 block w-full resize-y px-3 py-2.5 text-sm text-[#1E262C]"
             />
           </label>
           <div className="sm:col-span-2">
             <button
               type="submit"
               disabled={busy || !file || !title.trim()}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#176B3A] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#176B3A]/15 transition hover:bg-[#12572F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176B3A] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              className="glass-pill-glow inline-flex min-h-11 items-center gap-2 px-6 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
             >
               {busy ? <LoaderCircle size={17} className="animate-spin" /> : <Upload size={17} />}
               Upload for review
@@ -292,23 +292,23 @@ export default function AdminKoraVideos() {
 
         <div className="mb-5 flex items-end justify-between">
           <div>
-            <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#73907B]">Manage content</p>
-            <h2 ref={videoLibraryHeadingRef} tabIndex={-1} className="text-xl font-bold tracking-tight focus:outline-none">Video library</h2>
+            <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#455A64]">Manage content</p>
+            <h2 ref={videoLibraryHeadingRef} tabIndex={-1} className="text-xl font-bold tracking-tight text-[#1E262C] focus:outline-none">Video library</h2>
           </div>
-          <span className="rounded-full border border-[#DCE9D8] bg-white px-3 py-1.5 text-xs font-semibold text-[#55705D]">{videos.length} videos</span>
+          <span className="glass-subcard rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#1E262C]">{videos.length} videos</span>
         </div>
 
         {loading ? (
-          <p className="py-10 text-center text-sm text-[#718575]">Loading videos…</p>
+          <p className="py-10 text-center text-sm text-[#455A64]">Loading videos…</p>
         ) : videos.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-[#C7D8C3] bg-white/75 p-12 text-center text-sm text-[#718575]">
-            <Film size={24} className="mx-auto mb-3 text-[#8CA392]" />
+          <div className="glass-card border-dashed p-12 text-center text-sm text-[#455A64]">
+            <Film size={24} className="mx-auto mb-3 text-[#455A64]" />
             No videos uploaded yet.
           </div>
         ) : (
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {videos.map((video) => (
-              <article key={video.id} className="group overflow-hidden rounded-3xl border border-[#DCE9D8] bg-white shadow-[0_8px_24px_rgba(23,59,40,0.05)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_rgba(23,59,40,0.1)]">
+              <article key={video.id} className="glass-card group overflow-hidden transition duration-200 hover:-translate-y-0.5">
                 {previews[video.id] ? (
                   <video
                     controls
@@ -317,24 +317,24 @@ export default function AdminKoraVideos() {
                     className="aspect-video w-full bg-black object-contain"
                   />
                 ) : (
-                  <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-[#173B28] to-[#28563B] text-white/70">
+                  <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-[#1E262C] to-[#34444E] text-[#7FFFD4]/80">
                     <Film size={32} strokeWidth={1.6} />
                   </div>
                 )}
                 <div className="space-y-3.5 p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="font-bold leading-snug text-[#213C2A]">{video.title}</h3>
-                      <p className="mt-1.5 text-xs capitalize text-[#718575]">
+                      <h3 className="font-bold leading-snug text-[#1E262C]">{video.title}</h3>
+                      <p className="mt-1.5 text-xs capitalize text-[#455A64]">
                         {video.category} · {video.mime_type}
                       </p>
                     </div>
                     <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
                       video.deletion_pending
-                        ? "bg-red-50 text-red-800 ring-1 ring-inset ring-red-100"
+                        ? "bg-red-50/80 text-red-800 ring-1 ring-inset ring-red-200"
                         : video.published
-                            ? "bg-green-50 text-green-800 ring-1 ring-inset ring-green-100"
-                            : "bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-100"
+                            ? "border border-[#7FFFD4]/70 bg-white/50 text-[#1E262C]"
+                            : "bg-amber-50/80 text-amber-800 ring-1 ring-inset ring-amber-200"
                     }`}>
                       {video.deletion_pending
                         ? "Deletion pending"
@@ -343,13 +343,13 @@ export default function AdminKoraVideos() {
                           : "Draft"}
                     </span>
                   </div>
-                  {video.caption && <p className="text-sm text-[#55705D]">{video.caption}</p>}
+                  {video.caption && <p className="text-sm text-[#455A64]">{video.caption}</p>}
                   <div className="flex flex-wrap gap-2 pt-1">
                     <button
                       type="button"
                       disabled={busy || video.deletion_pending}
                       onClick={() => void updatePublished(video)}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#E7F1E3] px-3.5 py-2 text-xs font-semibold text-[#176B3A] transition hover:bg-[#D9EAD4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176B3A] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="glass-pill-secondary inline-flex min-h-10 items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1E262C] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {video.published ? <X size={14} /> : <Check size={14} />}
                       {video.published ? "Unpublish" : "Publish"}
@@ -361,7 +361,7 @@ export default function AdminKoraVideos() {
                         deleteTriggerRef.current = event.currentTarget;
                         setPendingDeletion(video);
                       }}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-red-300/60 bg-red-50/75 px-3.5 py-2 text-xs font-semibold text-red-700 backdrop-blur-sm transition hover:bg-red-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Trash2 size={14} /> {video.deletion_pending ? "Retry deletion" : "Delete"}
                     </button>

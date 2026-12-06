@@ -212,8 +212,8 @@ export default function AdvisorUserChat({
    */
   if (loading) {
     return (
-      <div className="flex h-full items-center justify-center bg-[#f7f5f6]">
-        <p className="text-sm text-[#a79093]">
+      <div className="flex h-full items-center justify-center bg-transparent">
+        <p className="text-sm text-[#455A64]">
           {t("conversation.loading")}
         </p>
       </div>
@@ -227,17 +227,17 @@ export default function AdvisorUserChat({
    */
   if (error && !conversation) {
     return (
-      <div className="flex h-full flex-col bg-[#f7f5f6]">
-        <div className="border-b border-[#f0e2d6] p-4">
+      <div className="flex h-full flex-col bg-transparent">
+        <div className="border-b border-white/40 p-4">
           {onBack && (
             <button
               onClick={onBack}
               className="
-                rounded-lg
+                rounded-xl
                 p-2
-                text-[#3e1919]
+                text-[#1E262C]
                 transition
-                hover:bg-[#f0e2d6]
+                hover:bg-white/45
               "
             >
               <ArrowLeft className="h-5 w-5" />
@@ -246,7 +246,7 @@ export default function AdvisorUserChat({
         </div>
 
         <div className="flex flex-1 items-center justify-center p-6">
-          <div className="rounded-lg border border-[#a79093]/30 bg-[#f0e2d6] p-4 text-sm text-[#3e1919]">
+          <div className="glass-subcard rounded-2xl border-red-200/70 bg-red-50/75 p-4 text-sm text-red-700">
             {error}
           </div>
         </div>
@@ -264,42 +264,42 @@ export default function AdvisorUserChat({
    * -----------------------------------------------
    */
   return (
-    <div className="flex h-full flex-col bg-[#f7f5f6]">
+    <div className="flex h-full flex-col bg-transparent">
 
       {/* Header */}
-      <div className="flex items-center gap-3 border-b border-[#f0e2d6] bg-white px-4 py-3">
+      <div className="flex items-center gap-3 border-b border-white/40 bg-white/30 px-4 py-3 backdrop-blur-xl">
 
         {onBack && (
           <button
             onClick={onBack}
             className="
-              rounded-lg
+              rounded-xl
               p-2
-              text-[#3e1919]
+              text-[#1E262C]
               transition
-              hover:bg-[#f0e2d6]
+              hover:bg-white/45
             "
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
         )}
 
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f0e2d6]">
-          <User className="h-5 w-5 text-[#3e1919]" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/50">
+          <User className="h-5 w-5 text-[#1E262C]" />
         </div>
 
         <div className="min-w-0 flex-1">
-          <h2 className="font-semibold text-[#3e1919]">
+          <h2 className="font-semibold text-[#1E262C]">
             {t("conversation.user")}
           </h2>
 
-          <p className="text-xs text-[#a79093]">
+          <p className="text-xs text-[#455A64]">
             {t("conversation.sessionLabel", {
               session: conversation.session_id,
             })}
           </p>
 
-          <p className="text-xs capitalize text-[#a79093]">
+          <p className="text-xs capitalize text-[#455A64]">
             {t(`conversation.advisor.${conversation.advisor_type}`, {
               defaultValue: conversation.advisor_type,
             })}
@@ -313,7 +313,7 @@ export default function AdvisorUserChat({
               setDefaultBlock(false);
               setReportOpen(true);
             }}
-            className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
+            className="inline-flex items-center gap-1 rounded-full border border-amber-200/80 bg-amber-50/80 px-2.5 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100/90"
             aria-label="Report user"
           >
             <Flag className="h-3.5 w-3.5" />
@@ -325,7 +325,7 @@ export default function AdvisorUserChat({
               setDefaultBlock(true);
               setReportOpen(true);
             }}
-            className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+            className="inline-flex items-center gap-1 rounded-full border border-red-200/80 bg-red-50/80 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100/90"
             aria-label="Block and report user"
           >
             <Ban className="h-3.5 w-3.5" />
@@ -336,7 +336,7 @@ export default function AdvisorUserChat({
 
       {/* Error */}
       {error && (
-        <div className="mx-4 mt-3 rounded-lg border border-[#a79093]/30 bg-[#f0e2d6] p-3 text-sm text-[#3e1919]">
+        <div className="mx-4 mt-3 rounded-xl border border-red-200/80 bg-red-50/80 p-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -347,9 +347,9 @@ export default function AdvisorUserChat({
         {messages.length === 0 && (
           <div className="flex h-full items-center justify-center text-center">
             <div>
-              <MessageCircle className="mx-auto mb-2 h-8 w-8 text-[#a79093]" />
+              <MessageCircle className="mx-auto mb-2 h-8 w-8 text-[#455A64]" />
 
-              <p className="text-sm text-[#a79093]">
+              <p className="text-sm text-[#455A64]">
                 {t("conversation.noMessages")}
               </p>
             </div>
@@ -379,17 +379,17 @@ export default function AdvisorUserChat({
                   message.text.startsWith(
                     "Shared Information from Previous Advisor",
                   )
-                    ? "border border-[#C8DDC2] bg-[#E7F1E3] text-[#173B28]"
+                    ? "border border-[#7FFFD4]/60 bg-white/55 text-[#1E262C]"
                     : isAdvisor
-                      ? "rounded-br-md bg-[#3e1919] text-[#f7f5f6]"
-                      : "rounded-bl-md bg-[#f0e2d6] text-[#3e1919]"
+                      ? "rounded-br-md border border-[#7FFFD4]/45 bg-[#1E262C] text-white"
+                      : "rounded-bl-md border border-white/50 bg-white/50 text-[#1E262C]"
                 }`}
               >
                 {!isDeleted &&
                   message.text.startsWith(
                     "Shared Information from Previous Advisor",
                   ) && (
-                    <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#176B3A]">
+                    <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#1E262C]">
                       Shared Information from Previous Advisor
                     </p>
                   )}
@@ -415,8 +415,8 @@ export default function AdvisorUserChat({
                 <div
                   className={`mt-1 text-[10px] ${
                     isAdvisor
-                      ? "text-[#f0e2d6]"
-                      : "text-[#a79093]"
+                      ? "text-white/75"
+                      : "text-[#495863]"
                   }`}
                 >
                   {formatTime(message.timestamp)}
@@ -429,7 +429,7 @@ export default function AdvisorUserChat({
 
       {/* Input */}
       {conversation.status === "active" ? (
-        <div className="border-t border-[#f0e2d6] bg-white p-3">
+        <div className="border-t border-white/35 bg-white/30 p-3 backdrop-blur-md">
 
           <div className="flex items-end gap-2">
 
@@ -449,26 +449,7 @@ export default function AdvisorUserChat({
               }}
               placeholder={t("conversation.writeMessage")}
               rows={1}
-              className="
-                max-h-32
-                min-h-[42px]
-                flex-1
-                resize-none
-                rounded-xl
-                border
-                border-[#f0e2d6]
-                bg-[#f7f5f6]
-                px-4
-                py-2
-                text-sm
-                text-[#3e1919]
-                outline-none
-                transition
-                placeholder:text-[#a79093]
-                focus:border-[#a79093]
-                focus:ring-2
-                focus:ring-[#a79093]/20
-              "
+              className="glass-input max-h-32 min-h-[44px] flex-1 resize-none px-4 py-2 text-sm"
             />
 
             <button
@@ -476,32 +457,19 @@ export default function AdvisorUserChat({
               disabled={
                 !messageText.trim() || sending
               }
-              className="
-                flex
-                h-[42px]
-                w-[42px]
-                items-center
-                justify-center
-                rounded-xl
-                bg-[#3e1919]
-                text-[#f7f5f6]
-                transition
-                hover:bg-[#a79093]
-                disabled:cursor-not-allowed
-                disabled:opacity-50
-              "
+              className="glass-pill-glow h-[44px] w-[44px] p-0 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Send className="h-5 w-5" />
             </button>
 
           </div>
 
-          <p className="mt-1 text-[11px] text-[#a79093]">
+          <p className="mt-1 text-[11px] text-[#495863]">
             {t("conversation.sendKeyboardHint")}
           </p>
         </div>
       ) : (
-        <div className="border-t border-[#f0e2d6] bg-[#f0e2d6] p-4 text-center text-sm text-[#a79093]">
+        <div className="border-t border-white/35 bg-white/25 p-4 text-center text-sm text-[#495863]">
           {t("conversation.status.closed")}
         </div>
       )}

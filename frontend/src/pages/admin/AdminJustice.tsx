@@ -68,7 +68,7 @@ function AdminPhotoPreview({
 
   if (!src) {
     return (
-      <div className="flex h-36 w-28 items-center justify-center rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] text-xs text-[#55705D]">
+      <div className="glass-subcard flex h-36 w-28 items-center justify-center text-xs text-[#455A64]">
         ...
       </div>
     );
@@ -78,7 +78,7 @@ function AdminPhotoPreview({
     <img
       src={src}
       alt={alt}
-      className="h-36 w-28 rounded-xl border-2 border-[#C8DDC2] bg-[#FAFBF7] object-cover"
+      className="h-36 w-28 rounded-xl border border-white/50 bg-white/30 object-cover"
     />
   );
 }
@@ -239,18 +239,18 @@ export default function AdminJustice() {
   }
 
   return (
-    <main className="civic-scope min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <main className="civic-scope min-h-screen bg-transparent text-[#1E262C]">
       <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-10">
-        <header className="rounded-2xl border-2 border-[#DCE9D8] bg-white p-6">
+        <header className="glass-card-elevated p-6">
           <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C8DDC2] bg-[#E7F1E3] text-[#176B3A]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
               <Scale className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold text-[#173B28]">
+              <h1 className="text-2xl font-semibold text-[#1E262C]">
                 {t("member4.adminJustice.title")}
               </h1>
-              <p className="mt-1 text-sm text-[#55705D]">
+              <p className="mt-1 text-sm text-[#455A64]">
                 {t("member4.adminJustice.subtitle")}
               </p>
             </div>
@@ -260,15 +260,15 @@ export default function AdminJustice() {
         {error && (
           <div
             role="alert"
-            className="mt-5 rounded-xl border-2 border-[#E8CFC5] bg-[#FFF7F3] px-4 py-3 text-sm text-[#844431]"
+            className="glass-subcard mt-5 border-red-300/60 bg-red-50/75 px-4 py-3 text-sm text-red-800"
           >
             {error}
           </div>
         )}
 
-        <section className="mt-6 rounded-2xl border-2 border-[#DCE9D8] bg-white p-6">
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-[#173B28]">
-            <Plus className="h-5 w-5 text-[#176B3A]" aria-hidden="true" />
+        <section className="glass-card mt-6 p-6">
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-[#1E262C]">
+            <Plus className="h-5 w-5 text-[#5CE1E6]" aria-hidden="true" />
             {t("member4.adminJustice.createHeading")}
           </h2>
           <form
@@ -281,7 +281,7 @@ export default function AdminJustice() {
               placeholder={t("member4.adminJustice.titlePlaceholder")}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="min-h-[44px] rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+              className="glass-input min-h-[44px] px-3.5 py-2.5 text-sm text-[#1E262C]"
             />
             <input
               type="url"
@@ -289,13 +289,13 @@ export default function AdminJustice() {
               placeholder={t("member4.adminJustice.urlPlaceholder")}
               value={officialSourceUrl}
               onChange={(e) => setOfficialSourceUrl(e.target.value)}
-              className="min-h-[44px] rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+              className="glass-input min-h-[44px] px-3.5 py-2.5 text-sm text-[#1E262C]"
             />
             <select
               aria-label={t("member4.common.allCategories")}
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="min-h-[44px] rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+              className="glass-input min-h-[44px] px-3.5 py-2.5 text-sm text-[#1E262C]"
             >
               <option value="procurement">
                 {t("member4.justiceCategories.procurement")}
@@ -315,7 +315,7 @@ export default function AdminJustice() {
               required
               value={decisionDate}
               onChange={(e) => setDecisionDate(e.target.value)}
-              className="min-h-[44px] rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+              className="glass-input min-h-[44px] px-3.5 py-2.5 text-sm text-[#1E262C]"
             />
 
             <div className="space-y-2 sm:col-span-2">
@@ -325,7 +325,7 @@ export default function AdminJustice() {
                 placeholder={t("member4.adminJustice.summaryPlaceholder")}
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
-                className="w-full rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+                className="glass-input w-full px-3.5 py-2.5 text-sm text-[#1E262C]"
               />
               <DictationButton
                 value={summary}
@@ -340,7 +340,7 @@ export default function AdminJustice() {
               placeholder={t("member4.adminJustice.decisionPlaceholder")}
               value={decision}
               onChange={(e) => setDecision(e.target.value)}
-              className="min-h-[44px] rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+              className="glass-input min-h-[44px] px-3.5 py-2.5 text-sm text-[#1E262C]"
             />
             <input
               type="text"
@@ -348,11 +348,11 @@ export default function AdminJustice() {
               placeholder={t("member4.adminJustice.sanctionPlaceholder")}
               value={sanction}
               onChange={(e) => setSanction(e.target.value)}
-              className="min-h-[44px] rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+              className="glass-input min-h-[44px] px-3.5 py-2.5 text-sm text-[#1E262C]"
             />
 
-            <div className="space-y-3 rounded-xl border-2 border-[#DCE9D8] bg-[#FAFBF7] p-4 sm:col-span-2">
-              <p className="text-sm font-medium text-[#173B28]">
+            <div className="glass-subcard space-y-3 p-4 sm:col-span-2">
+              <p className="text-sm font-medium text-[#1E262C]">
                 {t("member4.adminJustice.photoLabel")}
               </p>
               <div className="flex flex-wrap items-center gap-3">
@@ -389,7 +389,7 @@ export default function AdminJustice() {
                   <img
                     src={photoPreviewUrl}
                     alt={photoAlt || t("member4.adminJustice.photoAltPlaceholder")}
-                    className="max-h-48 rounded-xl border border-[#DCE9D8] object-cover"
+                    className="max-h-48 rounded-xl border border-white/40 object-cover"
                   />
                   <input
                     type="text"
@@ -397,14 +397,14 @@ export default function AdminJustice() {
                     placeholder={t("member4.adminJustice.photoAltPlaceholder")}
                     value={photoAlt}
                     onChange={(e) => setPhotoAlt(e.target.value)}
-                    className="min-h-[44px] w-full rounded-xl border-2 border-[#DCE9D8] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E]"
+                    className="glass-input min-h-[44px] w-full px-3 py-2 text-sm text-[#1E262C]"
                   />
-                  <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-sm text-[#173B28]">
+                  <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-sm text-[#1E262C]">
                     <input
                       type="checkbox"
                       checked={photoPermission}
                       onChange={(e) => setPhotoPermission(e.target.checked)}
-                      className="h-5 w-5 rounded border-[#C8DDC2] text-[#2F8F4E] focus:ring-[#2F8F4E]"
+                      className="h-5 w-5 accent-[#1E262C]"
                     />
                     <span>{t("member4.adminJustice.photoPermissionLabel")}</span>
                   </label>
@@ -416,7 +416,7 @@ export default function AdminJustice() {
               <button
                 type="submit"
                 disabled={saving}
-                className="civic-btn civic-btn-primary px-5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F4E] focus:ring-offset-2"
+                className="civic-btn civic-btn-primary px-5 py-2.5 text-sm"
               >
                 {saving
                   ? t("member4.adminJustice.creatingBtn")
@@ -428,15 +428,15 @@ export default function AdminJustice() {
 
         <section className="mt-6 space-y-4">
           {loading ? (
-            <div className="rounded-2xl border-2 border-[#DCE9D8] bg-white p-8 text-center text-sm text-[#55705D]">
+            <div className="glass-card p-8 text-center text-sm text-[#455A64]">
               {t("member4.adminJustice.loading")}
             </div>
           ) : entries.length === 0 ? (
-            <div className="rounded-2xl border-2 border-[#DCE9D8] bg-white p-8 text-center">
-              <h2 className="text-base font-semibold text-[#173B28]">
+            <div className="glass-card p-8 text-center">
+              <h2 className="text-base font-semibold text-[#1E262C]">
                 {t("member4.adminJustice.emptyTitle")}
               </h2>
-              <p className="mt-1 text-sm text-[#55705D]">
+              <p className="mt-1 text-sm text-[#455A64]">
                 {t("member4.adminJustice.emptyHint")}
               </p>
             </div>
@@ -444,7 +444,7 @@ export default function AdminJustice() {
             entries.map((entry) => (
               <article
                 key={entry._id}
-                className="rounded-2xl border-2 border-[#DCE9D8] bg-white p-5 sm:p-6"
+                className="glass-card p-5 sm:p-6"
               >
                 <div className="flex flex-col gap-5 sm:flex-row">
                   {entry.photo?.filename && (
@@ -490,8 +490,8 @@ export default function AdminJustice() {
                         <span
                           className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                             entry.verified
-                              ? "border-[#C8DDC2] bg-[#E7F1E3] text-[#176B3A]"
-                              : "border-[#F2D9A2] bg-[#FFF6E5] text-[#946200]"
+                              ? "border-[#7FFFD4]/70 bg-white/50 text-[#1E262C]"
+                              : "border-amber-300/70 bg-amber-50/75 text-amber-800"
                           }`}
                         >
                           {entry.verified
@@ -501,8 +501,8 @@ export default function AdminJustice() {
                         <span
                           className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                             entry.published
-                              ? "border-[#176B3A] bg-[#176B3A] text-white"
-                              : "border-[#D5DDD5] bg-[#EEF1EE] text-[#4C5E50]"
+                              ? "border-[#7FFFD4] bg-[#1E262C] text-[#7FFFD4]"
+                              : "border-white/50 bg-white/35 text-[#455A64]"
                           }`}
                         >
                           {entry.published
@@ -510,43 +510,43 @@ export default function AdminJustice() {
                             : t("member4.adminJustice.draftBadge")}
                         </span>
                         {entry.isDemo && (
-                          <span className="rounded-full border border-[#F2D9A2] bg-[#FFF6E5] px-2.5 py-0.5 text-xs font-semibold text-[#946200]">
+                          <span className="rounded-full border border-amber-300/70 bg-amber-50/75 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
                             {t("member4.common.demoBadge")}
                           </span>
                         )}
                       </div>
-                      <span className="text-xs text-[#55705D]">
+                      <span className="text-xs text-[#455A64]">
                         {new Date(entry.decisionDate).toLocaleDateString()}
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-xl font-semibold text-[#173B28]">
+                    <h3 className="mt-3 text-xl font-semibold text-[#1E262C]">
                       {entry.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-[#55705D]">
+                    <p className="mt-2 text-sm leading-6 text-[#455A64]">
                       {entry.summary}
                     </p>
 
-                    <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl border border-[#DCE9D8] bg-[#FAFBF7] p-4 sm:grid-cols-2">
+                    <div className="glass-subcard mt-4 grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-[#55705D]">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-[#455A64]">
                           {t("member4.justice.decisionLabel")}
                         </p>
-                        <p className="mt-1 text-sm text-[#173B28]">
+                        <p className="mt-1 text-sm text-[#1E262C]">
                           {entry.decision}
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-[#55705D]">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-[#455A64]">
                           {t("member4.justice.sanctionLabel")}
                         </p>
-                        <p className="mt-1 text-sm font-medium text-[#173B28]">
+                        <p className="mt-1 text-sm font-medium text-[#1E262C]">
                           {entry.sanction}
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap gap-2 border-t border-[#EEF4EB] pt-3">
+                    <div className="mt-4 flex flex-wrap gap-2 border-t border-white/35 pt-3">
                       {!entry.verified && (
                         <button
                           type="button"
@@ -571,9 +571,9 @@ export default function AdminJustice() {
                         <div
                           role="dialog"
                           aria-modal="false"
-                          className="flex flex-wrap items-center gap-2 rounded-xl border-2 border-[#9A4733] bg-[#FFF7F3] px-3 py-2"
+                          className="glass-subcard flex flex-wrap items-center gap-2 border-red-300/70 bg-red-50/75 px-3 py-2"
                         >
-                          <span className="text-xs font-semibold text-[#844431]">
+                          <span className="text-xs font-semibold text-red-800">
                             {t("member4.adminJustice.confirmUnpublishTitle")}
                           </span>
                           <button

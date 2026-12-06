@@ -147,13 +147,8 @@ function SessionCreatedPage({
   };
 
   return (
-    <main
-      className="fixed inset-0 flex items-center justify-center overflow-y-auto bg-[#FAFBF7] bg-cover bg-center bg-no-repeat px-4 py-8"
-      style={{
-        backgroundImage: "url('/safelink-login-bg.png')",
-      }}
-    >
-      <div className="my-auto w-full max-w-[470px] rounded-3xl border border-white/70 bg-white/95 px-6 py-6 shadow-xl backdrop-blur-sm sm:px-7">
+    <main className="fixed inset-0 flex items-center justify-center overflow-y-auto bg-transparent px-4 py-8">
+      <div className="glass-card-elevated my-auto w-full max-w-[480px] px-6 py-7 sm:px-8">
         <div className="flex h-[54px] items-center justify-center">
           <img
             src="/safelink-logo.png"
@@ -163,31 +158,31 @@ function SessionCreatedPage({
         </div>
 
         <div className="mt-2 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#E7F1E3]">
-            <Check size={21} strokeWidth={2.5} className="text-[#2F8F4E]" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#7FFFD4] bg-white/45 shadow-[0_0_16px_rgba(92,225,230,0.35)]">
+            <Check size={22} strokeWidth={2.5} className="text-[#1E262C]" />
           </div>
 
-          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#2F8F4E]">
+          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#3D4B56]">
             {t("sessionCreatedPage.created")}
           </p>
 
-          <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[#173B28]">
+          <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[#1E262C]">
             {t("yourSafeLinkId")}
           </h1>
 
-          <p className="mx-auto mt-2 max-w-[360px] text-sm leading-5 text-[#5B6F62]">
+          <p className="mx-auto mt-2 max-w-[360px] text-sm leading-5 text-[#495863]">
             {t("sessionCreatedPage.description")}
           </p>
         </div>
 
         {/* SafeLink ID box */}
         <div className="mt-5">
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#5B6F62]">
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#495863]">
             {t("sessionCreatedPage.privateId")}
           </p>
 
-          <div className="flex items-center gap-3 rounded-xl border border-[#2F8F4E]/20 bg-[#E7F1E3] px-4 py-3.5">
-            <p className="min-w-0 flex-1 break-all text-center font-mono text-xl font-bold tracking-wider text-[#173B28]">
+          <div className="glass-subcard flex items-center gap-3 px-4 py-3.5">
+            <p className="min-w-0 flex-1 break-all text-center font-mono text-xl font-bold tracking-wider text-[#1E262C]">
               {safelinkId}
             </p>
 
@@ -196,13 +191,13 @@ function SessionCreatedPage({
               onClick={handleCopyId}
               title={t(copiedId ? "copied" : "copySafeLinkId")}
               aria-label={t(copiedId ? "copied" : "copySafeLinkId")}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-[#176B3A] shadow-sm transition hover:bg-[#FAFBF7]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/60 text-[#1E262C] shadow-sm transition hover:bg-white"
             >
               {copiedId ? <Check size={18} /> : <Copy size={18} />}
             </button>
           </div>
           {copiedId && (
-            <p className="mt-1 text-center text-xs font-medium text-[#2F8F4E]">
+            <p className="mt-1 text-center text-xs font-medium text-[#1E262C]">
               {t("sessionCreatedPage.copiedMessage")}
             </p>
           )}
@@ -210,15 +205,15 @@ function SessionCreatedPage({
 
         {/* One-time recovery code for Anonymous users */}
         {isAnonymous && recoveryCode && (
-          <div className="mt-5 rounded-2xl border border-[#2F8F4E]/25 bg-[#FAFBF7] p-4">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#176B3A]">
+          <div className="glass-subcard mt-5 p-4">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#1E262C]">
               {t("auth.recovery.oneTimeTitle")}
             </p>
-            <p className="mt-1 text-xs leading-5 text-[#5B6F62]">
+            <p className="mt-1 text-xs leading-5 text-[#495863]">
               {t("auth.recovery.oneTimeDescription")}
             </p>
 
-            <div className="mt-3 rounded-xl border border-[#2F8F4E]/20 bg-white px-3 py-3 text-center font-mono text-base font-bold tracking-wider text-[#173B28]">
+            <div className="mt-3 rounded-xl border border-white/50 bg-white/50 px-3 py-3 text-center font-mono text-base font-bold tracking-wider text-[#1E262C]">
               {recoveryCode}
             </div>
 
@@ -226,7 +221,7 @@ function SessionCreatedPage({
               <button
                 type="button"
                 onClick={handleCopyRecovery}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-[#BFD5C2] bg-white px-3 py-2 text-xs font-semibold text-[#176B3A] transition hover:bg-[#E7F1E3]"
+                className="glass-pill-secondary min-h-[38px] gap-1.5 px-3 py-2 text-xs"
               >
                 {copiedRecovery ? <Check size={15} /> : <Copy size={15} />}
                 {copiedRecovery ? t("copied") : t("auth.recovery.copyCode")}
@@ -234,23 +229,23 @@ function SessionCreatedPage({
               <button
                 type="button"
                 onClick={handleDownloadRecovery}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-[#BFD5C2] bg-white px-3 py-2 text-xs font-semibold text-[#176B3A] transition hover:bg-[#E7F1E3]"
+                className="glass-pill-secondary min-h-[38px] gap-1.5 px-3 py-2 text-xs"
               >
                 <Download size={15} />
                 {t("auth.recovery.downloadCode")}
               </button>
             </div>
 
-            <p className="mt-3 text-xs leading-5 text-[#5B6F62]">
+            <p className="mt-3 text-xs leading-5 text-[#495863]">
               {t("auth.register.anonymousHonestWarning")}
             </p>
 
-            <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl bg-[#E7F1E3]/70 p-3 text-xs font-medium text-[#173B28]">
+            <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl border border-white/45 bg-white/40 p-3 text-xs font-medium text-[#1E262C]">
               <input
                 type="checkbox"
                 checked={savedRecoveryConfirmed}
                 onChange={(e) => setSavedRecoveryConfirmed(e.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0 accent-[#2F8F4E]"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-[#1E262C]"
               />
               <span>{t("auth.recovery.savedCheckbox")}</span>
             </label>
@@ -259,25 +254,25 @@ function SessionCreatedPage({
 
         {/* Optional contact verification for Confidential users */}
         {!isAnonymous && profile && (profile.email || profile.phone) && (
-          <div className="mt-5 rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#176B3A]">
+          <div className="glass-subcard mt-5 p-4">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#1E262C]">
               {t("auth.verify.title")}
             </p>
-            <p className="mt-1 text-xs leading-5 text-[#5B6F62]">
+            <p className="mt-1 text-xs leading-5 text-[#495863]">
               {t("auth.verify.subtitle")}
             </p>
 
             <div className="mt-3 space-y-2">
               {profile.email && (
-                <div className="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2.5 text-xs">
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-white/45 bg-white/45 px-3 py-2.5 text-xs">
                   <div className="flex min-w-0 items-center gap-2">
-                    <MailCheck size={15} className="shrink-0 text-[#2F8F4E]" />
-                    <span className="truncate font-medium text-[#173B28]">
+                    <MailCheck size={15} className="shrink-0 text-[#1E262C]" />
+                    <span className="truncate font-medium text-[#1E262C]">
                       {profile.email}
                     </span>
                   </div>
                   {profile.email_verified ? (
-                    <span className="shrink-0 rounded-full bg-[#E7F1E3] px-2.5 py-0.5 font-semibold text-[#176B3A]">
+                    <span className="shrink-0 rounded-full border border-[#7FFFD4]/60 bg-white/55 px-2.5 py-0.5 font-semibold text-[#1E262C]">
                       {t("auth.verify.verifiedBadge")}
                     </span>
                   ) : (
@@ -285,7 +280,7 @@ function SessionCreatedPage({
                       type="button"
                       disabled={verifyLoading}
                       onClick={() => handleSendCode("email")}
-                      className="shrink-0 font-semibold text-[#176B3A] hover:underline disabled:opacity-50"
+                      className="shrink-0 font-semibold text-[#1E262C] hover:underline disabled:opacity-50"
                     >
                       {t("auth.verify.sendCode")}
                     </button>
@@ -294,15 +289,15 @@ function SessionCreatedPage({
               )}
 
               {profile.phone && (
-                <div className="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2.5 text-xs">
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-white/45 bg-white/45 px-3 py-2.5 text-xs">
                   <div className="flex min-w-0 items-center gap-2">
-                    <PhoneCall size={15} className="shrink-0 text-[#2F8F4E]" />
-                    <span className="truncate font-medium text-[#173B28]">
+                    <PhoneCall size={15} className="shrink-0 text-[#1E262C]" />
+                    <span className="truncate font-medium text-[#1E262C]">
                       {profile.phone}
                     </span>
                   </div>
                   {profile.phone_verified ? (
-                    <span className="shrink-0 rounded-full bg-[#E7F1E3] px-2.5 py-0.5 font-semibold text-[#176B3A]">
+                    <span className="shrink-0 rounded-full border border-[#7FFFD4]/60 bg-white/55 px-2.5 py-0.5 font-semibold text-[#1E262C]">
                       {t("auth.verify.verifiedBadge")}
                     </span>
                   ) : (
@@ -310,7 +305,7 @@ function SessionCreatedPage({
                       type="button"
                       disabled={verifyLoading}
                       onClick={() => handleSendCode("phone")}
-                      className="shrink-0 font-semibold text-[#176B3A] hover:underline disabled:opacity-50"
+                      className="shrink-0 font-semibold text-[#1E262C] hover:underline disabled:opacity-50"
                     >
                       {t("auth.verify.sendCode")}
                     </button>
@@ -328,12 +323,12 @@ function SessionCreatedPage({
                   value={otpInput}
                   onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, ""))}
                   placeholder={t("auth.verify.codePlaceholder")}
-                  className="flex-1 rounded-xl border border-[#2F8F4E]/25 bg-white px-3 py-2 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                  className="glass-input flex-1 px-3 py-2 text-sm"
                 />
                 <button
                   type="submit"
                   disabled={verifyLoading || otpInput.length !== 6}
-                  className="rounded-xl bg-[#2F8F4E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#176B3A] disabled:opacity-50"
+                  className="glass-pill-glow min-h-[38px] px-4 py-2 text-xs disabled:opacity-50"
                 >
                   {verifyLoading ? t("common.loading") : t("auth.verify.verifyButton")}
                 </button>
@@ -341,12 +336,12 @@ function SessionCreatedPage({
             )}
 
             {verifyMessage && (
-              <p className="mt-2 text-xs font-medium text-[#2F8F4E]">
+              <p className="mt-2 text-xs font-medium text-[#1E262C]">
                 {verifyMessage}
               </p>
             )}
             {verifyError && (
-              <p className="mt-2 text-xs font-medium text-red-600">
+              <p className="mt-2 text-xs font-medium text-red-700">
                 {verifyError}
               </p>
             )}
@@ -357,13 +352,13 @@ function SessionCreatedPage({
           type="button"
           disabled={!canContinue}
           onClick={onContinue}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2F8F4E] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-50"
+          className="glass-pill-glow mt-6 w-full gap-2 px-5 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
         >
           {t("sessionCreatedPage.continue")}
           <span aria-hidden="true">→</span>
         </button>
 
-        <p className="mt-3 text-center text-[11px] leading-4 text-[#718277]">
+        <p className="mt-3 text-center text-[11px] leading-4 text-[#495863]">
           {t("sessionCreatedPage.reminder")}
         </p>
       </div>

@@ -998,11 +998,11 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
 
   if (loading && !conversation && conversations.length === 0) {
     return (
-      <div className="h-[100dvh] min-h-screen bg-[#FAFBF7] flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-10 h-10 rounded-full border-4 border-[#E7F1E3] border-t-[#2F8F4E] animate-spin mx-auto" />
+      <div className="h-[100dvh] min-h-screen bg-transparent flex items-center justify-center">
+        <div className="glass-card px-8 py-7 text-center">
+          <div className="w-10 h-10 rounded-full border-4 border-white/40 border-t-[#5CE1E6] animate-spin mx-auto" />
 
-          <p className="mt-4 text-sm text-[#176B3A]">
+          <p className="mt-4 text-sm font-medium text-[#1E262C]">
             {t("conversation.loadingAdvisors")}
           </p>
         </div>
@@ -1017,7 +1017,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
    */
 
   return (
-    <div className="h-[100dvh] min-h-screen bg-[#FAFBF7] flex overflow-hidden text-[#173B28]">
+    <div className="h-[100dvh] min-h-screen bg-transparent flex overflow-hidden text-[#1E262C]">
       {/* ======================================================
           MOBILE OVERLAY
           ====================================================== */}
@@ -1027,7 +1027,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
           type="button"
           aria-label={t("conversation.closeAdvisorMenu")}
           onClick={() => setMobileSidebarOpen(false)}
-          className="fixed inset-0 z-30 bg-black/20 lg:hidden"
+          className="fixed inset-0 z-30 bg-[#1E262C]/35 backdrop-blur-[2px] lg:hidden"
         />
       )}
 
@@ -1047,9 +1047,10 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
           w-[280px]
           sm:w-[300px]
           shrink-0
-          bg-white
+          bg-white/25
+          backdrop-blur-xl
           border-r
-          border-[#DCE8DD]
+          border-white/40
           flex
           flex-col
           overflow-hidden
@@ -1063,11 +1064,11 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
         `}
       >
         {/* Sidebar top */}
-        <div className="shrink-0 h-[72px] px-5 flex items-center justify-between border-b border-[#DCE8DD]">
+        <div className="shrink-0 h-[72px] px-5 flex items-center justify-between border-b border-white/35">
           <button
             type="button"
             onClick={handleBack}
-            className="flex items-center gap-2 text-[#176B3A] hover:text-[#2F8F4E] transition"
+            className="flex items-center gap-2 text-[#1E262C] hover:text-[#455A64] transition"
           >
             <ArrowLeft size={19} />
 
@@ -1077,7 +1078,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
           <button
             type="button"
             onClick={() => setMobileSidebarOpen(false)}
-            className="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-[#176B3A] hover:bg-[#E7F1E3]"
+            className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center text-[#1E262C] hover:bg-white/40"
           >
             <X size={20} />
           </button>
@@ -1086,16 +1087,16 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
         {/* Advisor list */}
         <div className="flex-1 min-h-0 overflow-y-auto px-3 py-5">
           <div className="px-2 mb-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#2F8F4E]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#455A64]">
               {t("conversation.advisors")}
             </p>
 
-            <p className="mt-1 text-xs text-[#6B7C70]">
+            <p className="mt-1 text-xs text-[#455A64]">
               {t("conversation.chooseAdvisorToTalk")}
             </p>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {advisorTypes.map((advisorType) => {
               const isSelected = selectedAdvisor === advisorType;
 
@@ -1115,15 +1116,15 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                   className={`
                       w-full
                       text-left
-                      rounded-xl
+                      rounded-2xl
                       px-3.5
                       py-3
                       border
                       transition
                       ${
                         isSelected
-                          ? "bg-[#E7F1E3] border-[#BBD8C0]"
-                          : "bg-white border-transparent hover:bg-[#F3F7F1] hover:border-[#DCE8DD]"
+                          ? "bg-white/45 border-[#5CE1E6] shadow-sm"
+                          : "bg-white/20 border-white/35 hover:bg-white/35"
                       }
                     `}
                 >
@@ -1137,10 +1138,11 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                           flex
                           items-center
                           justify-center
+                          border
                           ${
                             isSelected
-                              ? "bg-[#2F8F4E] text-white"
-                              : "bg-[#E7F1E3] text-[#176B3A]"
+                              ? "border-[#7FFFD4]/70 bg-[#1E262C] text-[#7FFFD4]"
+                              : "border-white/50 bg-white/40 text-[#1E262C]"
                           }
                         `}
                     >
@@ -1149,27 +1151,18 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p
-                          className={`
-                              text-sm
-                              font-semibold
-                              truncate
-                              ${
-                                isSelected ? "text-[#176B3A]" : "text-[#173B28]"
-                              }
-                            `}
-                        >
+                        <p className="text-sm font-semibold truncate text-[#1E262C]">
                           {advisorLabels[advisorType]}
                         </p>
 
                         {unreadCount > 0 && (
-                          <span className="min-w-5 h-5 px-1.5 rounded-full bg-[#2F8F4E] text-white text-[10px] font-bold flex items-center justify-center">
+                          <span className="min-w-5 h-5 px-1.5 rounded-full bg-[#1E262C] text-[#7FFFD4] border border-[#7FFFD4]/60 text-[10px] font-bold flex items-center justify-center">
                             {unreadCount > 9 ? "9+" : unreadCount}
                           </span>
                         )}
                       </div>
 
-                      <p className="mt-1 text-xs leading-4 text-[#6B7C70] line-clamp-2">
+                      <p className="mt-1 text-xs leading-4 text-[#455A64] line-clamp-2">
                         {(() => {
                           const msgs = currentConversation?.messages ?? [];
                           const last = msgs[msgs.length - 1];
@@ -1187,9 +1180,9 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                       {currentConversation && (
                         <div className="mt-2 flex items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#2F8F4E]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#5CE1E6]" />
 
-                            <span className="text-[10px] text-[#6B7C70]">
+                            <span className="text-[10px] text-[#455A64]">
                               {t("conversation.active")}
                             </span>
                           </div>
@@ -1212,7 +1205,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                 );
                               }
                             }}
-                            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-medium text-red-600 hover:bg-red-50"
+                            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium text-red-700 hover:bg-red-50/75"
                           >
                             <Trash2 size={10} />
                             <span>{t("conversation.delete")}</span>
@@ -1228,24 +1221,24 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
         </div>
 
         {/* Sidebar bottom */}
-        <div className="shrink-0 space-y-2.5 border-t border-[#DCE8DD] p-4">
+        <div className="shrink-0 space-y-2.5 border-t border-white/35 p-4">
           <button
             type="button"
             onClick={() => openRagAdvisorWidget()}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#2F8F4E]/30 bg-[#E7F1E3] px-3 py-2.5 text-xs font-semibold text-[#176B3A] transition hover:bg-[#d8ead3]"
+            className="glass-pill-glow flex w-full items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold"
           >
             <Bot size={15} />
             <span>{t("rag.returnToRag")}</span>
           </button>
 
-          <div className="rounded-xl bg-[#F3F7F1] border border-[#E7F1E3] p-3">
+          <div className="glass-subcard p-3">
             <div className="flex items-start gap-2">
               <MessageCircle
                 size={16}
-                className="mt-0.5 text-[#2F8F4E] shrink-0"
+                className="mt-0.5 text-[#1E262C] shrink-0"
               />
 
-              <p className="text-[11px] leading-4 text-[#53685A]">
+              <p className="text-[11px] leading-4 text-[#455A64]">
                 {t("conversation.privateChooseAdvisor")}
               </p>
             </div>
@@ -1262,156 +1255,158 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
             CHAT HEADER
             ==================================================== */}
 
-        <header className="shrink-0 h-[64px] sm:h-[72px] bg-white border-b border-[#DCE8DD] px-3 sm:px-5 pr-32 sm:pr-40 flex items-center justify-between gap-2">
+        <header className="shrink-0 h-[64px] sm:h-[72px] bg-white/30 backdrop-blur-xl border-b border-white/40 px-3 sm:px-5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
             {/* Mobile menu */}
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(true)}
-              className="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center bg-[#E7F1E3] text-[#176B3A] hover:bg-[#DCECD9]"
+              className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center border border-white/50 bg-white/40 text-[#1E262C] hover:bg-white/60"
             >
               <MessageCircle size={19} />
             </button>
 
-            <div className="w-10 h-10 rounded-full bg-[#E7F1E3] text-[#176B3A] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4] flex items-center justify-center shrink-0">
               <UserRound size={19} />
             </div>
 
             <div className="min-w-0">
-              <h1 className="font-semibold text-[#173B28] text-sm sm:text-base truncate">
+              <h1 className="font-semibold text-[#1E262C] text-sm sm:text-base truncate">
                 {advisorLabels[selectedAdvisor]}
               </h1>
 
               <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#2F8F4E]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#5CE1E6]" />
 
-                <span className="text-[11px] sm:text-xs text-[#6B7C70]">
+                <span className="text-[11px] sm:text-xs text-[#455A64]">
                   {t("conversation.privateConversation")}
                 </span>
               </div>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => openRagAdvisorWidget()}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] px-3 py-1.5 text-xs font-semibold text-[#176B3A] transition hover:bg-[#E7F1E3]"
-          >
-            <Bot size={14} />
-            <span>{t("rag.returnToRag")}</span>
-          </button>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => openRagAdvisorWidget()}
+              className="glass-pill-secondary hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1E262C]"
+            >
+              <Bot size={14} />
+              <span>{t("rag.returnToRag")}</span>
+            </button>
 
-          {conversation && (
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setShareModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8DDC2] bg-[#E7F1E3] px-2.5 py-1.5 text-xs font-semibold text-[#176B3A] transition hover:bg-[#d8e8d3]"
-                aria-label="Share saved information"
-                title="Share saved information from another advisor"
-              >
-                <Share2 size={14} />
-                <span className="hidden md:inline">Share Saved Info</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setReportTargetMessage(null);
-                  setReportModalOpen(true);
-                }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100"
-                aria-label="Report advisor"
-              >
-                <Flag size={14} />
-                <span className="hidden sm:inline">Report</span>
-              </button>
-
-              <div className="relative">
+            {conversation && (
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setClearMenuOpen((prev) => !prev)}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#173B28] transition hover:bg-[#F3F7F1]"
-                  aria-label={t("conversation.moreOptions")}
+                  onClick={() => setShareModalOpen(true)}
+                  className="glass-pill-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1E262C]"
+                  aria-label="Share saved information"
+                  title="Share saved information from another advisor"
                 >
-                  <MoreVertical size={18} />
+                  <Share2 size={14} />
+                  <span className="hidden md:inline">Share Saved Info</span>
                 </button>
 
-                {clearMenuOpen && (
-                  <>
-                    <div
-                      className="fixed inset-0 z-30"
-                      onClick={() => setClearMenuOpen(false)}
-                    />
-                    <div className="absolute right-0 top-11 z-40 w-52 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setClearMenuOpen(false);
-                          setShareModalOpen(true);
-                        }}
-                        className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-xs font-medium text-[#176B3A] transition hover:bg-[#F3F7F1]"
-                      >
-                        <Share2 size={14} />
-                        <span>Share saved information</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setClearMenuOpen(false);
-                          navigate("/user/saved-info");
-                        }}
-                        className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3.5 py-2.5 text-left text-xs font-medium text-[#173B28] transition hover:bg-[#F3F7F1]"
-                      >
-                        <Bookmark size={14} className="text-[#176B3A]" />
-                        <span>Manage saved information</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setClearMenuOpen(false);
-                          setReportTargetMessage(null);
-                          setReportModalOpen(true);
-                        }}
-                        className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3.5 py-2.5 text-left text-xs font-medium text-red-600 transition hover:bg-red-50"
-                      >
-                        <Flag size={14} />
-                        <span>Report advisor</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setClearMenuOpen(false);
-                          setClearModalOpen(true);
-                        }}
-                        className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3.5 py-2.5 text-left text-xs font-medium text-[#173B28] transition hover:bg-[#F3F7F1]"
-                      >
-                        <Trash2 size={14} className="text-[#6B7C70]" />
-                        <span>{t("voice.clearChat")}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setClearMenuOpen(false);
-                          setDeleteConvoTargetId(conversation.conversation_id);
-                        }}
-                        className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3.5 py-2.5 text-left text-xs font-medium text-red-600 transition hover:bg-red-50"
-                      >
-                        <Trash2 size={14} />
-                        <span>
-                          {t("advisorMessages.deleteConversation", {
-                            defaultValue: "Delete conversation",
-                          })}
-                        </span>
-                      </button>
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
-          )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReportTargetMessage(null);
+                    setReportModalOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-red-300/60 bg-red-50/75 px-3 py-1.5 text-xs font-semibold text-red-700 backdrop-blur-sm transition hover:bg-red-100/80"
+                  aria-label="Report advisor"
+                >
+                  <Flag size={14} />
+                  <span className="hidden sm:inline">Report</span>
+                </button>
 
-          <QuickExit />
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setClearMenuOpen((prev) => !prev)}
+                    className="flex h-9 w-9 items-center justify-center rounded-full text-[#1E262C] transition hover:bg-white/40"
+                    aria-label={t("conversation.moreOptions")}
+                  >
+                    <MoreVertical size={18} />
+                  </button>
+
+                  {clearMenuOpen && (
+                    <>
+                      <div
+                        className="fixed inset-0 z-30"
+                        onClick={() => setClearMenuOpen(false)}
+                      />
+                      <div className="glass-card-elevated absolute right-0 top-11 z-40 w-52 overflow-hidden">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setClearMenuOpen(false);
+                            setShareModalOpen(true);
+                          }}
+                          className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-xs font-medium text-[#1E262C] transition hover:bg-white/40"
+                        >
+                          <Share2 size={14} />
+                          <span>Share saved information</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setClearMenuOpen(false);
+                            navigate("/user/saved-info");
+                          }}
+                          className="flex w-full items-center gap-2 border-t border-white/35 px-3.5 py-2.5 text-left text-xs font-medium text-[#1E262C] transition hover:bg-white/40"
+                        >
+                          <Bookmark size={14} className="text-[#1E262C]" />
+                          <span>Manage saved information</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setClearMenuOpen(false);
+                            setReportTargetMessage(null);
+                            setReportModalOpen(true);
+                          }}
+                          className="flex w-full items-center gap-2 border-t border-white/35 px-3.5 py-2.5 text-left text-xs font-medium text-red-700 transition hover:bg-red-50/75"
+                        >
+                          <Flag size={14} />
+                          <span>Report advisor</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setClearMenuOpen(false);
+                            setClearModalOpen(true);
+                          }}
+                          className="flex w-full items-center gap-2 border-t border-white/35 px-3.5 py-2.5 text-left text-xs font-medium text-[#1E262C] transition hover:bg-white/40"
+                        >
+                          <Trash2 size={14} className="text-[#455A64]" />
+                          <span>{t("voice.clearChat")}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setClearMenuOpen(false);
+                            setDeleteConvoTargetId(conversation.conversation_id);
+                          }}
+                          className="flex w-full items-center gap-2 border-t border-white/35 px-3.5 py-2.5 text-left text-xs font-medium text-red-700 transition hover:bg-red-50/75"
+                        >
+                          <Trash2 size={14} />
+                          <span>
+                            {t("advisorMessages.deleteConversation", {
+                              defaultValue: "Delete conversation",
+                            })}
+                          </span>
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <QuickExit inline />
+          </div>
         </header>
 
         {/* ====================================================
@@ -1419,22 +1414,22 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
             ==================================================== */}
 
         {!conversation ? (
-          <main className="flex-1 min-h-0 overflow-y-auto bg-[#FAFBF7] px-4 py-8 sm:px-6">
+          <main className="flex-1 min-h-0 overflow-y-auto bg-transparent px-4 py-8 sm:px-6">
             <div className="w-full max-w-2xl mx-auto min-h-full flex items-center justify-center">
-              <div className="text-center max-w-md">
-                <div className="w-16 h-16 rounded-2xl bg-[#E7F1E3] text-[#2F8F4E] flex items-center justify-center mx-auto">
+              <div className="glass-card p-7 text-center max-w-lg">
+                <div className="w-16 h-16 rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4] flex items-center justify-center mx-auto">
                   <MessageCircle size={28} />
                 </div>
 
-                <h2 className="mt-5 text-xl font-semibold text-[#173B28]">
+                <h2 className="mt-5 text-xl font-semibold text-[#1E262C]">
                   {t("conversation.chooseAdvisor")}
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-[#66786B]">
+                <p className="mt-2 text-sm leading-6 text-[#455A64]">
                   {t("conversation.selectAdvisorFromSidebar")}
                 </p>
 
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {advisorTypes.map((advisorType) => {
                     const summary = availabilitySummary?.[advisorType];
                     return (
@@ -1442,18 +1437,18 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                         key={advisorType}
                         type="button"
                         onClick={() => handleSelectAdvisor(advisorType)}
-                        className="text-left p-3 rounded-xl bg-white border border-[#DCE8DD] hover:border-[#BBD8C0] hover:bg-[#F3F7F1] transition"
+                        className="glass-subcard text-left p-3.5 transition hover:border-[#5CE1E6] hover:bg-white/40"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm font-semibold text-[#173B28]">
+                          <p className="text-sm font-semibold text-[#1E262C]">
                             {advisorLabels[advisorType]}
                           </p>
                           {summary && (
                             <span
-                              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                              className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
                                 summary.active_count > 0
-                                  ? "bg-[#E7F1E3] text-[#176B3A]"
-                                  : "bg-gray-100 text-gray-600"
+                                  ? "border-[#7FFFD4]/70 bg-white/50 text-[#1E262C]"
+                                  : "border-white/40 bg-white/25 text-[#455A64]"
                               }`}
                             >
                               {summary.active_count > 0
@@ -1468,7 +1463,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                           )}
                         </div>
 
-                        <p className="mt-1 text-xs text-[#6B7C70]">
+                        <p className="mt-1 text-xs text-[#455A64]">
                           {advisorDescriptions[advisorType]}
                           {summary?.sample_advisor_name
                             ? ` • ${summary.sample_advisor_name}`
@@ -1482,7 +1477,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 {actionError && (
                   <div
                     role="alert"
-                    className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-left text-xs font-medium text-amber-900"
+                    className="mt-4 rounded-2xl border border-amber-300/60 bg-amber-50/75 px-4 py-3 text-left text-xs font-medium text-amber-900"
                   >
                     {actionError}
                   </div>
@@ -1504,7 +1499,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 min-h-0
                 overflow-y-auto
                 overscroll-contain
-                bg-[#FAFBF7]
+                bg-transparent
                 px-2.5
                 sm:px-4
                 md:px-6
@@ -1515,27 +1510,27 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
               <div className="w-full max-w-4xl mx-auto">
                 {/* Conversation label */}
                 <div className="flex flex-col items-center gap-2 mb-5">
-                  <div className="rounded-full bg-[#E7F1E3] border border-[#DCE8DD] px-3 py-1.5">
-                    <p className="text-[10px] sm:text-xs text-[#176B3A]">
+                  <div className="glass-subcard rounded-full px-3.5 py-1.5">
+                    <p className="text-[10px] sm:text-xs font-medium text-[#1E262C]">
                       {t("conversation.yourConversationWith", {
                         advisor: advisorLabels[selectedAdvisor],
                       })}
                     </p>
                   </div>
                   {conversation.rag_handoff?.consent_given && (
-                    <div className="rounded-full bg-white border border-[#DCE8DD] px-3 py-1 text-[11px] text-[#53685A]">
+                    <div className="glass-subcard rounded-full px-3 py-1 text-[11px] text-[#455A64]">
                       {t("rag.sharedContextBanner")} ({conversation.rag_handoff.consent_scope})
                     </div>
                   )}
                 </div>
 
                 {saveNotice && (
-                  <div className="mb-3 flex items-center justify-between rounded-xl border border-[#C8DDC2] bg-[#E7F1E3] px-3.5 py-2 text-xs font-medium text-[#176B3A]">
+                  <div className="glass-subcard mb-3 flex items-center justify-between border-[#7FFFD4]/60 px-3.5 py-2 text-xs font-medium text-[#1E262C]">
                     <span>{saveNotice}</span>
                     <button
                       type="button"
                       onClick={() => navigate("/user/saved-info")}
-                      className="underline font-semibold"
+                      className="underline decoration-[#5CE1E6] font-semibold"
                     >
                       View Saved Info
                     </button>
@@ -1556,16 +1551,16 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                         s.source_conversation_id !==
                         conversation.conversation_id,
                     )) && (
-                    <div className="mb-4 rounded-2xl border border-[#C8DDC2] bg-white p-4 shadow-sm">
+                    <div className="glass-card mb-4 p-4">
                       <div className="flex items-start gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4]">
                           <Share2 size={17} />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-semibold text-[#173B28]">
+                          <p className="text-sm font-semibold text-[#1E262C]">
                             Share saved information from another advisor?
                           </p>
-                          <p className="mt-1 text-xs leading-5 text-[#55705D]">
+                          <p className="mt-1 text-xs leading-5 text-[#455A64]">
                             You can select specific details you saved earlier
                             without sharing your full previous conversation, or
                             continue privately without sharing anything.
@@ -1574,7 +1569,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                             <button
                               type="button"
                               onClick={() => setShareModalOpen(true)}
-                              className="inline-flex items-center gap-1.5 rounded-xl bg-[#176B3A] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#12552E]"
+                              className="glass-pill-glow inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold"
                             >
                               <Share2 size={13} />
                               <span>Share saved information</span>
@@ -1587,7 +1582,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                   [conversation.conversation_id]: true,
                                 }))
                               }
-                              className="rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] px-3.5 py-2 text-xs font-medium text-[#173B28] transition hover:bg-[#F3F7F1]"
+                              className="glass-pill-secondary px-3.5 py-2 text-xs font-medium text-[#1E262C]"
                             >
                               Continue without sharing
                             </button>
@@ -1608,20 +1603,20 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                   if (convoSuggestions.length === 0) return null;
                   const topSuggestion = convoSuggestions[0];
                   return (
-                    <div className="mb-4 rounded-2xl border border-[#DCE8DD] bg-white p-3.5 text-xs">
+                    <div className="glass-subcard mb-4 p-3.5 text-xs">
                       <div className="flex items-start gap-2.5">
                         <Sparkles
                           size={15}
-                          className="mt-0.5 shrink-0 text-[#176B3A]"
+                          className="mt-0.5 shrink-0 text-[#5CE1E6]"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="font-semibold text-[#173B28]">
+                          <p className="font-semibold text-[#1E262C]">
                             Suggested detail to save for future support (optional)
                           </p>
-                          <p className="mt-1 line-clamp-2 text-[#43614E]">
+                          <p className="mt-1 line-clamp-2 text-[#455A64]">
                             “{topSuggestion.suggested_text}”
                           </p>
-                          <p className="mt-1 text-[11px] text-[#6B7C70]">
+                          <p className="mt-1 text-[11px] text-[#455A64]">
                             {topSuggestion.reason}
                           </p>
                           <div className="mt-2 flex flex-wrap gap-2">
@@ -1650,7 +1645,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                   );
                                 })
                               }
-                              className="inline-flex items-center gap-1 rounded-lg bg-[#E7F1E3] px-2.5 py-1 font-semibold text-[#176B3A] hover:bg-[#d8e8d3]"
+                              className="glass-pill-secondary inline-flex items-center gap-1 px-3 py-1 font-semibold text-[#1E262C]"
                             >
                               <Bookmark size={12} />
                               <span>Save detail</span>
@@ -1662,7 +1657,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                   new Set(prev).add(topSuggestion.message_id),
                                 )
                               }
-                              className="rounded-lg px-2.5 py-1 text-[#6B7C70] hover:bg-[#F3F7F1]"
+                              className="rounded-full px-2.5 py-1 text-[#455A64] hover:bg-white/40"
                             >
                               Dismiss
                             </button>
@@ -1676,15 +1671,15 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 {/* No messages */}
                 {conversation.messages.length === 0 ? (
                   <div className="py-20 text-center">
-                    <div className="w-14 h-14 rounded-full bg-[#E7F1E3] text-[#2F8F4E] flex items-center justify-center mx-auto">
+                    <div className="w-14 h-14 rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4] flex items-center justify-center mx-auto">
                       <MessageCircle size={24} />
                     </div>
 
-                    <h2 className="mt-4 text-base font-semibold text-[#173B28]">
+                    <h2 className="mt-4 text-base font-semibold text-[#1E262C]">
                       {t("conversation.startConversation")}
                     </h2>
 
-                    <p className="mt-1 text-sm text-[#6B7C70]">
+                    <p className="mt-1 text-sm text-[#455A64]">
                       {t("conversation.sendFirstMessage")}
                     </p>
                   </div>
@@ -1713,8 +1708,8 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                 : "justify-start"
                             }`}
                           >
-                            <div className="max-w-[85%] rounded-2xl px-4 py-2.5 bg-[#F3F7F1] border border-[#DCE8DD]">
-                              <p className="text-xs italic text-[#7A897E]">
+                            <div className="glass-subcard max-w-[85%] rounded-2xl px-4 py-2.5">
+                              <p className="text-xs italic text-[#455A64]">
                                 {t("conversation.messageDeleted")}
                               </p>
                             </div>
@@ -1767,22 +1762,21 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                 className={`
                                     mb-1
                                     w-full
-                                    rounded-xl
+                                    rounded-2xl
                                     overflow-hidden
                                     border
                                     ${
                                       isUser
-                                        ? "bg-[#DCECD9] border-[#C5DCC8]"
-                                        : "bg-white border-[#DCE8DD]"
+                                        ? "bg-white/35 border-[#5CE1E6]/50"
+                                        : "bg-white/30 border-white/40"
                                     }
                                   `}
                               >
                                 <div className="flex">
-                                  {/* Green Telegram-like reply line */}
-                                  <div className="w-1 bg-[#2F8F4E] shrink-0" />
+                                  <div className="w-1 bg-[#5CE1E6] shrink-0" />
 
                                   <div className="px-3 py-2 min-w-0">
-                                    <p className="text-[11px] font-semibold text-[#2F8F4E]">
+                                    <p className="text-[11px] font-semibold text-[#1E262C]">
                                       {repliedMessage?.sender === "user"
                                         ? "You"
                                         : repliedMessage?.sender === "advisor"
@@ -1790,7 +1784,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                           : t("conversation.originalMessage")}
                                     </p>
 
-                                    <p className="mt-0.5 text-[11px] text-[#65766A] truncate">
+                                    <p className="mt-0.5 text-[11px] text-[#455A64] truncate">
                                       {repliedMessage?.deleted
                                         ? t("conversation.messageDeleted")
                                         : repliedMessage?.type === "audio"
@@ -1822,8 +1816,8 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                   shadow-sm
                                   ${
                                     isUser
-                                      ? "bg-[#E7F1E3] text-[#173B28] rounded-br-md"
-                                      : "bg-white text-[#173B28] border border-[#DCE8DD] rounded-bl-md"
+                                      ? "rounded-br-md border border-[#7FFFD4]/50 bg-[#1E262C] text-white shadow-[0_8px_22px_rgba(30,38,44,0.18)]"
+                                      : "glass-card text-[#1E262C] rounded-bl-md"
                                   }
                                 `}
                             >
@@ -1836,21 +1830,14 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                       setEditingText(event.target.value)
                                     }
                                     className="
+                                        glass-input
                                         w-full
                                         min-h-[90px]
                                         resize-none
-                                        rounded-xl
-                                        border
-                                        border-[#C8D9CB]
-                                        bg-white
                                         px-3
                                         py-2.5
                                         text-sm
-                                        text-[#173B28]
-                                        outline-none
-                                        focus:border-[#2F8F4E]
-                                        focus:ring-2
-                                        focus:ring-[#E7F1E3]
+                                        text-[#1E262C]
                                       "
                                   />
 
@@ -1861,11 +1848,11 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                       className="
                                           px-3
                                           py-1.5
-                                          rounded-lg
+                                          rounded-full
                                           text-xs
                                           font-medium
-                                          text-[#607267]
-                                          hover:bg-[#F3F7F1]
+                                          text-white/80
+                                          hover:bg-white/10
                                         "
                                     >
                                       {t("conversation.cancel")}
@@ -1875,14 +1862,11 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                       type="button"
                                       onClick={handleSaveEdit}
                                       className="
-                                          px-3
+                                          glass-pill-glow
+                                          px-4
                                           py-1.5
-                                          rounded-lg
                                           text-xs
                                           font-semibold
-                                          bg-[#2F8F4E]
-                                          text-white
-                                          hover:bg-[#176B3A]
                                         "
                                     >
                                       {t("conversation.save")}
@@ -1898,7 +1882,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                       messageId={item.message_id}
                                       durationMs={item.audio?.duration_ms}
                                       auth={{ sessionId }}
-                                      tone="light"
+                                      tone={isUser ? "dark" : "light"}
                                     />
                                   ) : (
                                     <p className="whitespace-pre-wrap break-words text-sm leading-5">
@@ -1917,8 +1901,8 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                         gap-1
                                         ${
                                           isUser
-                                            ? "text-[#5D8067]"
-                                            : "text-[#87938A]"
+                                            ? "text-white/75"
+                                            : "text-[#455A64]"
                                         }
                                       `}
                                   >
@@ -1942,12 +1926,12 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                       (item.seen_at ? (
                                         <CheckCheck
                                           size={14}
-                                          className="text-[#2F8F4E]"
+                                          className="text-[#7FFFD4]"
                                         />
                                       ) : (
                                         <Check
                                           size={14}
-                                          className="text-[#6B8571]"
+                                          className="text-white/60"
                                         />
                                       ))}
                                   </div>
@@ -1983,11 +1967,11 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                       gap-1
                                       px-2
                                       py-1
-                                      rounded-md
+                                      rounded-full
                                       text-[10px]
                                       font-medium
-                                      text-[#176B3A]
-                                      hover:bg-[#E7F1E3]
+                                      text-[#1E262C]
+                                      hover:bg-white/40
                                     "
                                 >
                                   <Reply size={11} />
@@ -2010,11 +1994,11 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                         gap-1
                                         px-2
                                         py-1
-                                        rounded-md
+                                        rounded-full
                                         text-[10px]
                                         font-medium
-                                        text-[#176B3A]
-                                        hover:bg-[#E7F1E3]
+                                        text-[#1E262C]
+                                        hover:bg-white/40
                                       "
                                   >
                                     <Edit3 size={11} />
@@ -2033,11 +2017,11 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                         gap-1
                                         px-2
                                         py-1
-                                        rounded-md
+                                        rounded-full
                                         text-[10px]
                                         font-medium
-                                        text-red-600
-                                        hover:bg-red-50
+                                        text-red-700
+                                        hover:bg-red-50/75
                                       "
                                   >
                                     <Trash2 size={11} />
@@ -2059,10 +2043,10 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                       onClick={() =>
                                         void handleSaveMessage(item)
                                       }
-                                      className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium transition ${
+                                      className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-medium transition ${
                                         savedMessageIds.has(item.message_id)
-                                          ? "bg-[#E7F1E3] text-[#176B3A]"
-                                          : "text-[#176B3A] hover:bg-[#E7F1E3]"
+                                          ? "border border-[#7FFFD4]/70 bg-white/50 text-[#1E262C]"
+                                          : "text-[#1E262C] hover:bg-white/40"
                                       }`}
                                       title="Save this message to your private Saved Information list"
                                     >
@@ -2103,11 +2087,11 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                         gap-1
                                         px-2
                                         py-1
-                                        rounded-md
+                                        rounded-full
                                         text-[10px]
                                         font-medium
-                                        text-red-600
-                                        hover:bg-red-50
+                                        text-red-700
+                                        hover:bg-red-50/75
                                       "
                                   >
                                     <Flag size={11} />
@@ -2130,14 +2114,14 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 ================================================== */}
 
             {replyingTo && (
-              <div className="shrink-0 bg-white border-t border-[#DCE8DD] px-3 sm:px-5 py-2.5">
+              <div className="shrink-0 bg-white/35 backdrop-blur-xl border-t border-white/40 px-3 sm:px-5 py-2.5">
                 <div className="w-full max-w-4xl mx-auto flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#E7F1E3] text-[#2F8F4E] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-xl border border-[#7FFFD4]/60 bg-[#1E262C] text-[#7FFFD4] flex items-center justify-center shrink-0">
                     <Reply size={15} />
                   </div>
 
-                  <div className="min-w-0 flex-1 border-l-2 border-[#2F8F4E] pl-3">
-                    <p className="text-[10px] font-semibold text-[#176B3A]">
+                  <div className="min-w-0 flex-1 border-l-2 border-[#5CE1E6] pl-3">
+                    <p className="text-[10px] font-semibold text-[#1E262C]">
                       {t("conversation.replyingTo", {
                         sender:
                           replyingTo.sender === "user"
@@ -2146,7 +2130,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                       })}
                     </p>
 
-                    <p className="text-xs text-[#65766A] truncate mt-0.5">
+                    <p className="text-xs text-[#455A64] truncate mt-0.5">
                       {replyingTo.type === "audio"
                         ? t("voice.lastMessageWithDuration", {
                             duration: formatAudioDuration(replyingTo.duration_ms),
@@ -2161,13 +2145,13 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                     className="
                       w-8
                       h-8
-                      rounded-lg
+                      rounded-full
                       flex
                       items-center
                       justify-center
-                      text-[#6B7C70]
-                      hover:bg-[#F3F7F1]
-                      hover:text-[#173B28]
+                      text-[#455A64]
+                      hover:bg-white/40
+                      hover:text-[#1E262C]
                     "
                   >
                     <X size={17} />
@@ -2180,12 +2164,12 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 MESSAGE COMPOSER
                 ================================================== */}
 
-            <footer className="shrink-0 bg-white border-t border-[#DCE8DD] px-2.5 sm:px-4 md:px-6 py-2.5 sm:py-3">
+            <footer className="shrink-0 bg-white/30 backdrop-blur-xl border-t border-white/40 px-2.5 sm:px-4 md:px-6 py-2.5 sm:py-3">
               <div className="w-full max-w-4xl mx-auto">
                 {conversation.blocked_by_advisor && (
                   <div
                     role="alert"
-                    className="mb-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-xs font-medium text-red-700"
+                    className="mb-2 rounded-2xl border border-red-300/60 bg-red-50/75 px-3 py-2.5 text-xs font-medium text-red-700"
                   >
                     This conversation has been restricted by the advisor and is
                     under administrator review.
@@ -2194,7 +2178,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 {actionError && (
                   <div
                     role="alert"
-                    className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+                    className="mb-2 flex items-center justify-between gap-2 rounded-2xl border border-red-300/60 bg-red-50/75 px-3 py-2 text-xs text-red-700"
                   >
                     <span>{actionError}</span>
                     <button
@@ -2232,18 +2216,13 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 ) : (
                   <div
                     className="
+                    glass-input
                     flex
                     items-end
                     gap-2
                     rounded-2xl
-                    border
-                    border-[#D5E2D7]
-                    bg-[#F3F7F1]
                     p-1.5
                     sm:p-2
-                    focus-within:border-[#A9C9AF]
-                    focus-within:ring-2
-                    focus-within:ring-[#E7F1E3]
                   "
                   >
                     <textarea
@@ -2267,8 +2246,8 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                         px-2
                         py-2
                         text-sm
-                        text-[#173B28]
-                        placeholder:text-[#829087]
+                        text-[#1E262C]
+                        placeholder:text-[#60727D]
                         max-h-28
                       "
                     />
@@ -2285,19 +2264,15 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                       onClick={handleSendMessage}
                       disabled={sending || !messageText.trim()}
                       className="
+                        glass-pill-glow
                         w-10
                         h-10
                         shrink-0
-                        rounded-xl
                         flex
                         items-center
                         justify-center
-                        bg-[#2F8F4E]
-                        text-white
-                        hover:bg-[#176B3A]
                         disabled:opacity-40
                         disabled:cursor-not-allowed
-                        transition
                       "
                       aria-label={t("conversation.sendMessage")}
                     >
@@ -2306,7 +2281,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                   </div>
                 )}
 
-                <p className="text-[9px] sm:text-[10px] text-[#8A978E] mt-1.5 px-1">
+                <p className="text-[9px] sm:text-[10px] text-[#455A64] mt-1.5 px-1">
                   {t("conversation.sendKeyboardHint")}
                 </p>
               </div>
@@ -2323,15 +2298,15 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
 
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-[300] flex items-end justify-center bg-black/30 backdrop-blur-[1px] sm:items-center sm:p-4"
+          className="fixed inset-0 z-[300] flex items-end justify-center bg-[#1E262C]/45 backdrop-blur-sm sm:items-center sm:p-4"
           onClick={() => !deletingAction && setDeleteTarget(null)}
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-sm sm:rounded-2xl"
+            className="glass-card-elevated w-full overflow-hidden rounded-t-3xl sm:max-w-sm sm:rounded-3xl"
           >
-            <div className="border-b border-[#DCE8DD] p-4 sm:p-5">
-              <h3 className="text-base font-semibold text-[#173B28]">
+            <div className="border-b border-white/35 p-4 sm:p-5">
+              <h3 className="text-base font-semibold text-[#1E262C]">
                 {t("conversation.deleteConfirm")}
               </h3>
             </div>
@@ -2341,14 +2316,14 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 type="button"
                 disabled={deletingAction}
                 onClick={() => void confirmDeleteMessage("me")}
-                className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-[#F3F7F1] disabled:opacity-50"
+                className="flex w-full items-center gap-3 rounded-2xl p-3 text-left transition hover:bg-white/40 disabled:opacity-50"
               >
-                <Trash2 size={17} className="shrink-0 text-[#6B7C70]" />
+                <Trash2 size={17} className="shrink-0 text-[#455A64]" />
                 <div>
-                  <p className="text-sm font-medium text-[#173B28]">
+                  <p className="text-sm font-medium text-[#1E262C]">
                     {t("voice.deleteForMe")}
                   </p>
-                  <p className="text-xs text-[#6B7C70]">
+                  <p className="text-xs text-[#455A64]">
                     {t("voice.deleteForMeHint")}
                   </p>
                 </div>
@@ -2359,14 +2334,14 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                   type="button"
                   disabled={deletingAction}
                   onClick={() => void confirmDeleteMessage("everyone")}
-                  className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-red-50 disabled:opacity-50"
+                  className="flex w-full items-center gap-3 rounded-2xl p-3 text-left transition hover:bg-red-50/75 disabled:opacity-50"
                 >
-                  <Trash2 size={17} className="shrink-0 text-red-500" />
+                  <Trash2 size={17} className="shrink-0 text-red-600" />
                   <div>
-                    <p className="text-sm font-medium text-red-600">
+                    <p className="text-sm font-medium text-red-700">
                       {t("voice.deleteForEveryone")}
                     </p>
-                    <p className="text-xs text-[#6B7C70]">
+                    <p className="text-xs text-[#455A64]">
                       {t("voice.deleteForEveryoneHint")}
                     </p>
                   </div>
@@ -2374,12 +2349,12 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
               )}
             </div>
 
-            <div className="flex justify-end border-t border-[#DCE8DD] p-3">
+            <div className="flex justify-end border-t border-white/35 p-3">
               <button
                 type="button"
                 disabled={deletingAction}
                 onClick={() => setDeleteTarget(null)}
-                className="rounded-lg px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
+                className="glass-pill-secondary px-4 py-2 text-sm font-medium text-[#1E262C]"
               >
                 {t("conversation.cancel")}
               </button>
@@ -2390,15 +2365,15 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
 
       {clearModalOpen && (
         <div
-          className="fixed inset-0 z-[300] flex items-end justify-center bg-black/30 backdrop-blur-[1px] sm:items-center sm:p-4"
+          className="fixed inset-0 z-[300] flex items-end justify-center bg-[#1E262C]/45 backdrop-blur-sm sm:items-center sm:p-4"
           onClick={() => !deletingAction && setClearModalOpen(false)}
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-sm sm:rounded-2xl"
+            className="glass-card-elevated w-full overflow-hidden rounded-t-3xl sm:max-w-sm sm:rounded-3xl"
           >
-            <div className="border-b border-[#DCE8DD] p-4 sm:p-5">
-              <h3 className="text-base font-semibold text-[#173B28]">
+            <div className="border-b border-white/35 p-4 sm:p-5">
+              <h3 className="text-base font-semibold text-[#1E262C]">
                 {t("voice.clearChatTitle")}
               </h3>
             </div>
@@ -2408,14 +2383,14 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 type="button"
                 disabled={deletingAction}
                 onClick={() => void confirmClearChat("me")}
-                className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-[#F3F7F1] disabled:opacity-50"
+                className="flex w-full items-center gap-3 rounded-2xl p-3 text-left transition hover:bg-white/40 disabled:opacity-50"
               >
-                <Trash2 size={17} className="shrink-0 text-[#6B7C70]" />
+                <Trash2 size={17} className="shrink-0 text-[#455A64]" />
                 <div>
-                  <p className="text-sm font-medium text-[#173B28]">
+                  <p className="text-sm font-medium text-[#1E262C]">
                     {t("voice.clearForMe")}
                   </p>
-                  <p className="text-xs text-[#6B7C70]">
+                  <p className="text-xs text-[#455A64]">
                     {t("voice.clearForMeHint")}
                   </p>
                 </div>
@@ -2425,26 +2400,26 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 type="button"
                 disabled={deletingAction}
                 onClick={() => void confirmClearChat("everyone")}
-                className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-red-50 disabled:opacity-50"
+                className="flex w-full items-center gap-3 rounded-2xl p-3 text-left transition hover:bg-red-50/75 disabled:opacity-50"
               >
-                <Trash2 size={17} className="shrink-0 text-red-500" />
+                <Trash2 size={17} className="shrink-0 text-red-600" />
                 <div>
-                  <p className="text-sm font-medium text-red-600">
+                  <p className="text-sm font-medium text-red-700">
                     {t("voice.clearForEveryone")}
                   </p>
-                  <p className="text-xs text-[#6B7C70]">
+                  <p className="text-xs text-[#455A64]">
                     {t("voice.clearForEveryoneHint")}
                   </p>
                 </div>
               </button>
             </div>
 
-            <div className="flex justify-end border-t border-[#DCE8DD] p-3">
+            <div className="flex justify-end border-t border-white/35 p-3">
               <button
                 type="button"
                 disabled={deletingAction}
                 onClick={() => setClearModalOpen(false)}
-                className="rounded-lg px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
+                className="glass-pill-secondary px-4 py-2 text-sm font-medium text-[#1E262C]"
               >
                 {t("conversation.cancel")}
               </button>
@@ -2454,20 +2429,20 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
       )}
       {deleteConvoTargetId && (
         <div
-          className="fixed inset-0 z-[300] flex items-end justify-center bg-black/30 backdrop-blur-[1px] sm:items-center sm:p-4"
+          className="fixed inset-0 z-[300] flex items-end justify-center bg-[#1E262C]/45 backdrop-blur-sm sm:items-center sm:p-4"
           onClick={() => !deletingAction && setDeleteConvoTargetId(null)}
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-sm sm:rounded-2xl"
+            className="glass-card-elevated w-full overflow-hidden rounded-t-3xl sm:max-w-sm sm:rounded-3xl"
           >
-            <div className="border-b border-[#DCE8DD] p-4 sm:p-5">
-              <h3 className="text-base font-semibold text-[#173B28]">
+            <div className="border-b border-white/35 p-4 sm:p-5">
+              <h3 className="text-base font-semibold text-[#1E262C]">
                 {t("advisorMessages.deleteConversationQuestion", {
                   defaultValue: "Delete this conversation?",
                 })}
               </h3>
-              <p className="mt-1.5 text-xs leading-5 text-[#6B7C70]">
+              <p className="mt-1.5 text-xs leading-5 text-[#455A64]">
                 {t("advisorMessages.deleteConversationDescription", {
                   defaultValue:
                     "This conversation and all associated messages and voice notes will be permanently deleted. This action cannot be undone.",
@@ -2480,7 +2455,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 type="button"
                 disabled={deletingAction}
                 onClick={() => setDeleteConvoTargetId(null)}
-                className="rounded-lg px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
+                className="glass-pill-secondary px-4 py-2 text-sm font-medium text-[#1E262C]"
               >
                 {t("conversation.cancel")}
               </button>
@@ -2488,7 +2463,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 type="button"
                 disabled={deletingAction}
                 onClick={() => void confirmDeleteConversation()}
-                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+                className="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
               >
                 {t("conversation.delete")}
               </button>

@@ -257,26 +257,20 @@ export default function ForgotPasswordPage() {
     URL.revokeObjectURL(url);
   };
 
-  const inputClass =
-    "w-full rounded-xl border border-[#2F8F4E]/20 bg-[#FAFBF7] px-4 py-2.5 text-sm text-[#173B28] outline-none transition placeholder:text-[#9AAEA4] focus:border-[#2F8F4E] focus:bg-white focus:ring-2 focus:ring-[#2F8F4E]/10";
+  const inputClass = "glass-input w-full px-4 py-2.5 text-sm";
 
   return (
-    <main
-      className="fixed inset-0 flex items-center justify-center overflow-y-auto bg-[#FAFBF7] bg-cover bg-center bg-no-repeat px-4 py-12"
-      style={{
-        backgroundImage: "url('/safelink-login-bg.png')",
-      }}
-    >
+    <main className="fixed inset-0 flex items-center justify-center overflow-y-auto bg-transparent px-4 py-12">
       <button
         type="button"
         onClick={() => navigate("/login")}
-        className="fixed left-4 top-4 z-20 flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-2 text-sm font-medium text-[#173B28] shadow-sm backdrop-blur-sm transition hover:bg-white sm:left-6 sm:top-6"
+        className="glass-pill-secondary fixed left-4 top-4 z-20 gap-2 px-4 py-2 text-sm sm:left-6 sm:top-6"
       >
         <ArrowLeft size={17} />
         {t("advisorPortal.common.backToLogin").replace(/^←\s*/, "")}
       </button>
 
-      <div className="relative z-10 my-auto w-full max-w-[460px] rounded-[1.5rem] border border-[#2F8F4E]/15 bg-white/95 px-6 py-6 shadow-[0_20px_60px_rgba(23,59,40,0.14)] backdrop-blur-sm sm:px-7">
+      <div className="glass-card-elevated relative z-10 my-auto w-full max-w-[460px] px-6 py-7 sm:px-8">
         <div className="mb-3 flex justify-center">
           <img
             src="/safelink-logo.png"
@@ -286,26 +280,26 @@ export default function ForgotPasswordPage() {
         </div>
 
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-[#173B28]">
+          <h1 className="text-2xl font-bold text-[#1E262C]">
             {t("auth.forgot.title")}
           </h1>
-          <p className="mt-1 text-xs text-[#6B7F72]">
+          <p className="mt-1 text-xs text-[#495863]">
             {t("auth.forgot.subtitle")}
           </p>
         </div>
 
         {/* Account Type Tabs */}
-        <div className="mt-4 grid grid-cols-3 gap-1.5 rounded-xl bg-[#FAFBF7] p-1">
+        <div className="mt-4 grid grid-cols-3 gap-1.5 rounded-full border border-white/45 bg-white/25 p-1">
           {(["anonymous", "confidential", "professional"] as AccountKind[]).map(
             (tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => switchKind(tab)}
-                className={`rounded-lg px-2 py-2 text-xs font-semibold transition ${
+                className={`rounded-full px-2 py-2 text-xs font-semibold transition ${
                   kind === tab
-                    ? "bg-[#2F8F4E] text-white shadow-sm"
-                    : "text-[#5B6F62] hover:bg-[#E7F1E3]"
+                    ? "bg-[#1E262C] text-white shadow-sm ring-1 ring-[#7FFFD4]/60"
+                    : "text-[#3D4B56] hover:bg-white/45"
                 }`}
               >
                 {t(`auth.forgot.tabs.${tab}`)}
@@ -317,7 +311,7 @@ export default function ForgotPasswordPage() {
         {error && (
           <div
             role="alert"
-            className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-xs text-red-600"
+            className="mt-4 rounded-xl border border-red-200 bg-red-50/85 px-3 py-2 text-xs text-red-700"
           >
             {error}
           </div>
@@ -326,7 +320,7 @@ export default function ForgotPasswordPage() {
         {info && (
           <div
             role="status"
-            className="mt-4 rounded-xl bg-[#E7F1E3] px-3 py-2 text-xs text-[#176B3A]"
+            className="mt-4 rounded-xl border border-[#7FFFD4]/60 bg-white/45 px-3 py-2 text-xs text-[#1E262C]"
           >
             {info}
           </div>
@@ -338,7 +332,7 @@ export default function ForgotPasswordPage() {
             <div>
               <label
                 htmlFor="fp-anon-id"
-                className="mb-1 block text-xs font-semibold text-[#173B28]"
+                className="mb-1 block text-xs font-semibold text-[#1E262C]"
               >
                 {t("auth.login.idLabel")}
               </label>
@@ -355,7 +349,7 @@ export default function ForgotPasswordPage() {
             <div>
               <label
                 htmlFor="fp-recovery-code"
-                className="mb-1 block text-xs font-semibold text-[#173B28]"
+                className="mb-1 block text-xs font-semibold text-[#1E262C]"
               >
                 {t("auth.forgot.recoveryCodeLabel")}
               </label>
@@ -372,7 +366,7 @@ export default function ForgotPasswordPage() {
             <div>
               <label
                 htmlFor="fp-anon-pass"
-                className="mb-1 block text-xs font-semibold text-[#173B28]"
+                className="mb-1 block text-xs font-semibold text-[#1E262C]"
               >
                 {t("auth.fields.newPassword")}
               </label>
@@ -389,7 +383,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7F72]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#495863]"
                 >
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
@@ -399,7 +393,7 @@ export default function ForgotPasswordPage() {
             <div>
               <label
                 htmlFor="fp-anon-confirm"
-                className="mb-1 block text-xs font-semibold text-[#173B28]"
+                className="mb-1 block text-xs font-semibold text-[#1E262C]"
               >
                 {t("auth.fields.confirmPassword")}
               </label>
@@ -417,7 +411,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#2F8F4E] py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A] disabled:opacity-60"
+              className="glass-pill-glow w-full py-2.5 text-sm disabled:opacity-60"
             >
               {loading ? t("common.loading") : t("auth.forgot.resetButton")}
             </button>
@@ -427,21 +421,21 @@ export default function ForgotPasswordPage() {
         {/* ANONYMOUS SUCCESS: NEW RECOVERY CODE */}
         {kind === "anonymous" && otpStep === "done" && (
           <div className="mt-4 space-y-3">
-            <div className="rounded-xl bg-[#E7F1E3] p-4">
-              <p className="text-xs font-bold text-[#176B3A]">
+            <div className="glass-subcard p-4">
+              <p className="text-xs font-bold text-[#1E262C]">
                 {t("auth.forgot.newRecoveryTitle")}
               </p>
-              <p className="mt-1 text-xs text-[#365844]">
+              <p className="mt-1 text-xs text-[#495863]">
                 {t("auth.forgot.newRecoveryDescription")}
               </p>
-              <div className="mt-3 rounded-lg bg-white px-3 py-2.5 text-center font-mono text-sm font-bold tracking-wider text-[#173B28]">
+              <div className="mt-3 rounded-xl border border-white/50 bg-white/55 px-3 py-2.5 text-center font-mono text-sm font-bold tracking-wider text-[#1E262C]">
                 {newRecoveryCode}
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={handleCopyNewCode}
-                  className="flex items-center justify-center gap-1.5 rounded-lg border border-[#BFD5C2] bg-white px-3 py-2 text-xs font-semibold text-[#176B3A]"
+                  className="glass-pill-secondary min-h-[38px] gap-1.5 px-3 py-2 text-xs"
                 >
                   {copiedNewCode ? <Check size={14} /> : <Copy size={14} />}
                   {copiedNewCode ? t("copied") : t("auth.recovery.copyCode")}
@@ -449,7 +443,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="button"
                   onClick={handleDownloadNewCode}
-                  className="flex items-center justify-center gap-1.5 rounded-lg border border-[#BFD5C2] bg-white px-3 py-2 text-xs font-semibold text-[#176B3A]"
+                  className="glass-pill-secondary min-h-[38px] gap-1.5 px-3 py-2 text-xs"
                 >
                   <Download size={14} />
                   {t("auth.recovery.downloadCode")}
@@ -457,12 +451,12 @@ export default function ForgotPasswordPage() {
               </div>
             </div>
 
-            <label className="flex cursor-pointer items-start gap-2 rounded-xl bg-[#FAFBF7] p-3 text-xs text-[#173B28]">
+            <label className="glass-subcard flex cursor-pointer items-start gap-2 p-3 text-xs text-[#1E262C]">
               <input
                 type="checkbox"
                 checked={savedNewCode}
                 onChange={(e) => setSavedNewCode(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#2F8F4E]"
+                className="mt-0.5 h-4 w-4 accent-[#1E262C]"
               />
               <span>{t("auth.recovery.savedCheckbox")}</span>
             </label>
@@ -471,7 +465,7 @@ export default function ForgotPasswordPage() {
               type="button"
               disabled={!savedNewCode}
               onClick={() => navigate("/login", { replace: true })}
-              className="w-full rounded-xl bg-[#2F8F4E] py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A] disabled:opacity-50"
+              className="glass-pill-glow w-full py-2.5 text-sm disabled:opacity-50"
             >
               {t("auth.forgot.returnToLogin")}
             </button>
@@ -483,7 +477,7 @@ export default function ForgotPasswordPage() {
           <form onSubmit={handleSendOtp} className="mt-4 space-y-3.5">
             {kind === "confidential" && (
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#173B28]">
+                <label className="mb-1 block text-xs font-semibold text-[#1E262C]">
                   {t("auth.forgot.channelLabel")}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -495,10 +489,10 @@ export default function ForgotPasswordPage() {
                         setConfChannel(ch);
                         setConfIdentifier("");
                       }}
-                      className={`rounded-xl border px-3 py-2 text-xs font-semibold ${
+                      className={`rounded-full border px-3 py-2 text-xs font-semibold transition ${
                         confChannel === ch
-                          ? "border-[#2F8F4E] bg-[#E7F1E3] text-[#176B3A]"
-                          : "border-[#DCE8D9] bg-[#FAFBF7] text-[#5B6F62]"
+                          ? "border-[#7FFFD4] bg-[#1E262C] text-white"
+                          : "border-white/45 bg-white/30 text-[#3D4B56]"
                       }`}
                     >
                       {t(`auth.confidential.${ch}`)}
@@ -511,7 +505,7 @@ export default function ForgotPasswordPage() {
             <div>
               <label
                 htmlFor="fp-identifier"
-                className="mb-1 block text-xs font-semibold text-[#173B28]"
+                className="mb-1 block text-xs font-semibold text-[#1E262C]"
               >
                 {kind === "professional"
                   ? t("auth.forgot.professionalEmail")
@@ -542,7 +536,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#2F8F4E] py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A] disabled:opacity-60"
+              className="glass-pill-glow w-full py-2.5 text-sm disabled:opacity-60"
             >
               {loading ? t("common.loading") : t("auth.forgot.sendCode")}
             </button>
@@ -554,7 +548,7 @@ export default function ForgotPasswordPage() {
             <div>
               <label
                 htmlFor="fp-otp"
-                className="mb-1 block text-xs font-semibold text-[#173B28]"
+                className="mb-1 block text-xs font-semibold text-[#1E262C]"
               >
                 {t("advisorPortal.verifyOtp.code")}
               </label>
@@ -573,7 +567,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading || otp.length !== 6}
-              className="w-full rounded-xl bg-[#2F8F4E] py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A] disabled:opacity-60"
+              className="glass-pill-glow w-full py-2.5 text-sm disabled:opacity-60"
             >
               {loading ? t("common.loading") : t("auth.verify.verifyButton")}
             </button>
@@ -585,7 +579,7 @@ export default function ForgotPasswordPage() {
             <div>
               <label
                 htmlFor="fp-otp-new-pw"
-                className="mb-1 block text-xs font-semibold text-[#173B28]"
+                className="mb-1 block text-xs font-semibold text-[#1E262C]"
               >
                 {t("auth.fields.newPassword")}
               </label>
@@ -602,7 +596,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7F72]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#495863]"
                 >
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
@@ -612,7 +606,7 @@ export default function ForgotPasswordPage() {
             <div>
               <label
                 htmlFor="fp-otp-confirm-pw"
-                className="mb-1 block text-xs font-semibold text-[#173B28]"
+                className="mb-1 block text-xs font-semibold text-[#1E262C]"
               >
                 {t("auth.fields.confirmPassword")}
               </label>
@@ -630,7 +624,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#2F8F4E] py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A] disabled:opacity-60"
+              className="glass-pill-glow w-full py-2.5 text-sm disabled:opacity-60"
             >
               {loading ? t("common.loading") : t("auth.forgot.resetButton")}
             </button>
@@ -639,13 +633,13 @@ export default function ForgotPasswordPage() {
 
         {kind !== "anonymous" && otpStep === "done" && (
           <div className="mt-4 space-y-4 text-center">
-            <div className="rounded-xl bg-[#E7F1E3] p-4 text-sm font-medium text-[#176B3A]">
+            <div className="glass-subcard p-4 text-sm font-medium text-[#1E262C]">
               {t("auth.forgot.passwordUpdated")}
             </div>
             <button
               type="button"
               onClick={() => navigate("/login", { replace: true })}
-              className="w-full rounded-xl bg-[#2F8F4E] py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A]"
+              className="glass-pill-glow w-full py-2.5 text-sm"
             >
               {t("auth.forgot.returnToLogin")}
             </button>

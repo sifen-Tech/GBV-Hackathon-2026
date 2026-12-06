@@ -359,34 +359,34 @@ export default function Advisors() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
       <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
 
         {/* Header */}
-        <header className="border-b border-[#2F8F4E]/15 pb-7">
+        <header className="border-b border-white/35 pb-7">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F8F4E]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#455A64]">
                 {t("admin.brand.administration")}
               </p>
 
-              <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#173B28] sm:text-4xl">
+              <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#1E262C] sm:text-4xl">
                 {t("admin.advisors.title")}
               </h1>
 
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#176B3A]/70">
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#455A64]">
                 {t("admin.advisors.description")}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-3 border-l-2 border-[#2F8F4E] pl-4">
+              <div className="flex items-center gap-3 border-l-2 border-[#5CE1E6] pl-4">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#176B3A]/60">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#455A64]">
                     {t("admin.advisors.directory")}
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#173B28]">
+                  <p className="mt-1 text-sm font-semibold text-[#1E262C]">
                     {t("admin.advisors.advisorCount", { count: advisors.length })}
                   </p>
                 </div>
@@ -395,7 +395,7 @@ export default function Advisors() {
               <button
                 type="button"
                 onClick={() => navigate("/admin/advisors/create")}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#2F8F4E] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#176B3A]"
+                className="glass-pill-glow inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold"
               >
                 <UserPlus size={16} />
                 <span>{t("admin.nav.createAdvisor", { defaultValue: "Create Advisor" })}</span>
@@ -407,13 +407,13 @@ export default function Advisors() {
         {successMessage && (
           <div
             role="status"
-            className="mt-6 flex items-start justify-between gap-4 border-l-4 border-[#2F8F4E] bg-[#E7F1E3] px-4 py-3.5 sm:px-5"
+            className="glass-subcard mt-6 flex items-start justify-between gap-4 border-l-4 border-[#5CE1E6] px-4 py-3.5 sm:px-5"
           >
-            <p className="text-sm font-medium text-[#173B28]">{successMessage}</p>
+            <p className="text-sm font-medium text-[#1E262C]">{successMessage}</p>
             <button
               type="button"
               onClick={() => setSuccessMessage("")}
-              className="rounded-lg p-1 text-[#176B3A] hover:bg-white/60"
+              className="rounded-full p-1 text-[#1E262C] hover:bg-white/50"
               aria-label={t("admin.common.close")}
             >
               <X size={16} />
@@ -423,13 +423,13 @@ export default function Advisors() {
 
         {/* Error */}
         {error && (
-          <div className="mt-6 flex items-start justify-between gap-4 border-l-4 border-[#176B3A] bg-[#E7F1E3] px-4 py-4 sm:px-5">
+          <div className="glass-subcard mt-6 flex items-start justify-between gap-4 border-l-4 border-red-400 bg-red-50/75 px-4 py-4 sm:px-5">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2F8F4E]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-red-700">
                 {t("admin.common.notice")}
               </p>
 
-              <p className="mt-1 text-sm leading-6 text-[#173B28]">
+              <p className="mt-1 text-sm leading-6 text-red-800">
                 {error}
               </p>
             </div>
@@ -437,7 +437,7 @@ export default function Advisors() {
             <button
               type="button"
               onClick={() => setError("")}
-              className="shrink-0 text-xl leading-none text-[#176B3A]/60 transition hover:text-[#173B28]"
+              className="shrink-0 text-xl leading-none text-red-700 transition hover:text-red-900"
               aria-label={t("admin.common.closeError")}
             >
               <X size={18} />
@@ -448,31 +448,31 @@ export default function Advisors() {
         {/* Content */}
         <section className="mt-8 sm:mt-10">
           {loading ? (
-            <div className="border-y border-[#2F8F4E]/15 py-20 text-center">
-              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#2F8F4E]/20 border-t-[#2F8F4E]" />
+            <div className="glass-card py-20 text-center">
+              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-white/40 border-t-[#5CE1E6]" />
 
-              <p className="mt-4 text-sm text-[#176B3A]/65">
+              <p className="mt-4 text-sm text-[#455A64]">
                 {t("admin.advisors.loading")}
               </p>
             </div>
           ) : advisors.length === 0 ? (
-            <div className="border-y border-[#2F8F4E]/15 py-16">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+            <div className="glass-card p-10">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#455A64]">
                 {t("admin.advisors.directory")}
               </p>
 
-              <h2 className="mt-2 text-2xl font-semibold text-[#173B28]">
+              <h2 className="mt-2 text-2xl font-semibold text-[#1E262C]">
                 {t("admin.advisors.emptyTitle")}
               </h2>
 
-              <p className="mt-3 max-w-xl text-sm leading-6 text-[#176B3A]/70">
+              <p className="mt-3 max-w-xl text-sm leading-6 text-[#455A64]">
                 {t("admin.advisors.emptyDescription")}
               </p>
 
               <button
                 type="button"
                 onClick={() => navigate("/admin/advisors/create")}
-                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#2F8F4E] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A]"
+                className="glass-pill-glow mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold"
               >
                 <UserPlus size={16} />
                 <span>{t("admin.nav.createAdvisor", { defaultValue: "Create Advisor" })}</span>
@@ -483,22 +483,22 @@ export default function Advisors() {
               {/* Section heading */}
               <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#455A64]">
                     {t("admin.advisors.directory")}
                   </p>
 
-                  <h2 className="mt-1 text-xl font-semibold text-[#173B28]">
+                  <h2 className="mt-1 text-xl font-semibold text-[#1E262C]">
                     {t("admin.advisors.accounts")}
                   </h2>
                 </div>
 
-                <p className="text-xs text-[#176B3A]/60">
+                <p className="text-xs text-[#455A64]">
                   {t("admin.advisors.selectForActions")}
                 </p>
               </div>
 
               {/* Advisor list */}
-              <div className="divide-y divide-[#2F8F4E]/10 border-y border-[#2F8F4E]/15">
+              <div className="glass-card divide-y divide-white/30 overflow-visible px-4 sm:px-6">
                 {advisors.map((advisor) => {
                   const advisorKey =
                     advisor.advisor_id ||
@@ -508,13 +508,13 @@ export default function Advisors() {
                   return (
                     <div
                       key={advisorKey}
-                      className="relative py-5 transition hover:bg-[#E7F1E3]/35"
+                      className="relative py-5 transition hover:bg-white/25"
                     >
                       <div className="grid gap-5 lg:grid-cols-[minmax(230px,1.5fr)_minmax(220px,1.2fr)_140px_150px_auto] lg:items-center">
 
                         {/* Advisor */}
                         <div className="flex items-center gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E7F1E3] text-sm font-bold text-[#176B3A]">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-[#1E262C] text-sm font-bold text-[#7FFFD4]">
                             {advisor.name
                               ? advisor.name
                                   .split(" ")
@@ -526,12 +526,12 @@ export default function Advisors() {
                           </div>
 
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-[#173B28]">
+                            <p className="truncate text-sm font-semibold text-[#1E262C]">
                               {advisor.name}
                             </p>
 
                             {advisor.advisor_id && (
-                              <p className="mt-1 truncate text-[11px] text-[#176B3A]/55">
+                              <p className="mt-1 truncate font-mono text-[11px] text-[#455A64]">
                                 {advisor.advisor_id}
                               </p>
                             )}
@@ -540,12 +540,12 @@ export default function Advisors() {
 
                         {/* Contact */}
                         <div className="min-w-0">
-                          <p className="truncate text-sm text-[#173B28]">
+                          <p className="truncate text-sm text-[#1E262C]">
                             {advisor.email}
                           </p>
 
                           {advisor.phone_number && (
-                            <p className="mt-1 truncate text-xs text-[#176B3A]/55">
+                            <p className="mt-1 truncate text-xs text-[#455A64]">
                               {advisor.phone_number}
                             </p>
                           )}
@@ -553,7 +553,7 @@ export default function Advisors() {
 
                         {/* Type */}
                         <div>
-                          <span className="inline-flex rounded-full bg-[#E7F1E3] px-3 py-1 text-[11px] font-semibold capitalize text-[#176B3A]">
+                          <span className="inline-flex rounded-full border border-[#7FFFD4]/60 bg-white/45 px-3 py-1 text-[11px] font-semibold capitalize text-[#1E262C]">
                             {translateType(advisor.type)}
                           </span>
                         </div>
@@ -575,16 +575,16 @@ export default function Advisors() {
                             <span
                               className={`h-2.5 w-2.5 rounded-full ${
                                 advisor.active
-                                  ? "bg-[#2F8F4E]"
-                                  : "bg-[#176B3A]/25"
+                                  ? "bg-[#5CE1E6]"
+                                  : "bg-[#455A64]/40"
                               }`}
                             />
 
                             <span
                               className={`text-xs font-semibold ${
                                 advisor.active
-                                  ? "text-[#176B3A]"
-                                  : "text-[#176B3A]/50"
+                                  ? "text-[#1E262C]"
+                                  : "text-[#455A64]"
                               }`}
                             >
                               {advisor.active
@@ -594,7 +594,7 @@ export default function Advisors() {
                           </button>
 
                           {advisor.location && (
-                            <p className="mt-1 truncate text-[11px] text-[#176B3A]/50">
+                            <p className="mt-1 truncate text-[11px] text-[#455A64]">
                               {advisor.location}
                             </p>
                           )}
@@ -611,7 +611,7 @@ export default function Advisors() {
                                   : advisorKey,
                               )
                             }
-                            className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#2F8F4E]/20 bg-[#FAFBF7] px-3 text-xs font-semibold text-[#173B28] transition hover:border-[#2F8F4E]/40 hover:bg-[#E7F1E3]"
+                            className="glass-pill-secondary inline-flex h-9 items-center gap-2 px-3.5 text-xs font-semibold text-[#1E262C]"
                           >
                             <span>{t("admin.common.actions")}</span>
                             <MoreVertical size={16} />
@@ -626,7 +626,7 @@ export default function Advisors() {
                                 onClick={() => setOpenMenu(null)}
                               />
 
-                              <div className="absolute right-0 top-11 z-40 w-44 overflow-hidden rounded-xl border border-[#2F8F4E]/15 bg-[#FAFBF7] shadow-lg shadow-[#173B28]/10">
+                              <div className="glass-card-elevated absolute right-0 top-11 z-40 w-44 overflow-hidden">
 
                                 <button
                                   type="button"
@@ -634,7 +634,7 @@ export default function Advisors() {
                                     setSelectedAdvisor(advisor);
                                     setOpenMenu(null);
                                   }}
-                                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#E7F1E3]"
+                                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/40"
                                 >
                                   <Eye size={16} />
                                   {t("admin.common.view")}
@@ -646,7 +646,7 @@ export default function Advisors() {
                                     handleOpenChat(advisor)
                                   }
                                   disabled={!advisor.advisor_id}
-                                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#E7F1E3] disabled:opacity-40"
+                                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/40 disabled:opacity-40"
                                 >
                                   <MessageCircle size={16} />
                                   {t("admin.common.chat")}
@@ -658,13 +658,13 @@ export default function Advisors() {
                                     openEdit(advisor)
                                   }
                                   disabled={!advisor.advisor_id}
-                                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-[#173B28] transition hover:bg-[#E7F1E3] disabled:opacity-40"
+                                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-[#1E262C] transition hover:bg-white/40 disabled:opacity-40"
                                 >
                                   <Pencil size={16} />
                                   {t("admin.common.edit")}
                                 </button>
 
-                                <div className="border-t border-[#2F8F4E]/10" />
+                                <div className="border-t border-white/35" />
 
                                 <button
                                   type="button"
@@ -672,7 +672,7 @@ export default function Advisors() {
                                     openDelete(advisor)
                                   }
                                   disabled={!advisor.advisor_id}
-                                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-[#176B3A] transition hover:bg-[#E7F1E3] disabled:opacity-40"
+                                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-red-700 transition hover:bg-red-50/75 disabled:opacity-40"
                                 >
                                   <Trash2 size={16} />
                                   {t("admin.common.delete")}
@@ -692,16 +692,16 @@ export default function Advisors() {
 
         {/* View Modal */}
         {selectedAdvisor && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-sm">
-            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#2F8F4E]/15 bg-[#FAFBF7] shadow-2xl">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/45 p-4 backdrop-blur-sm">
+            <div className="glass-card-elevated max-h-[90vh] w-full max-w-lg overflow-y-auto">
 
-              <div className="flex items-start justify-between border-b border-[#2F8F4E]/10 px-5 py-5 sm:px-6">
+              <div className="flex items-start justify-between border-b border-white/35 px-5 py-5 sm:px-6">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#455A64]">
                     {t("admin.advisors.profile")}
                   </p>
 
-                  <h2 className="mt-1 text-xl font-semibold text-[#173B28]">
+                  <h2 className="mt-1 text-xl font-semibold text-[#1E262C]">
                     {t("admin.advisors.details")}
                   </h2>
                 </div>
@@ -709,14 +709,14 @@ export default function Advisors() {
                 <button
                   type="button"
                   onClick={() => setSelectedAdvisor(null)}
-                  className="rounded-lg p-2 text-[#176B3A]/50 transition hover:bg-[#E7F1E3] hover:text-[#173B28]"
+                  className="rounded-full p-2 text-[#455A64] transition hover:bg-white/40 hover:text-[#1E262C]"
                   aria-label={t("admin.common.close")}
                 >
                   <X size={20} />
                 </button>
               </div>
 
-              <div className="divide-y divide-[#2F8F4E]/10 px-5 sm:px-6">
+              <div className="divide-y divide-white/30 px-5 sm:px-6">
                 {[
                   [
                     t("admin.advisors.fields.advisorId"),
@@ -745,18 +745,18 @@ export default function Advisors() {
                     key={label}
                     className="flex items-start justify-between gap-5 py-4"
                   >
-                    <p className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#176B3A]/50">
+                    <p className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#455A64]">
                       {label}
                     </p>
 
-                    <p className="max-w-[65%] break-words text-right text-sm text-[#173B28]">
+                    <p className="max-w-[65%] break-words text-right text-sm text-[#1E262C]">
                       {value}
                     </p>
                   </div>
                 ))}
 
                 <div className="flex items-center justify-between py-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#176B3A]/50">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#455A64]">
                     {t("admin.advisors.fields.status")}
                   </p>
 
@@ -764,12 +764,12 @@ export default function Advisors() {
                     <span
                       className={`h-2.5 w-2.5 rounded-full ${
                         selectedAdvisor.active
-                          ? "bg-[#2F8F4E]"
-                          : "bg-[#176B3A]/25"
+                          ? "bg-[#5CE1E6]"
+                          : "bg-[#455A64]/40"
                       }`}
                     />
 
-                    <p className="text-sm font-semibold text-[#173B28]">
+                    <p className="text-sm font-semibold text-[#1E262C]">
                       {selectedAdvisor.active
                         ? t("admin.common.active")
                         : t("admin.common.inactive")}
@@ -778,11 +778,11 @@ export default function Advisors() {
                 </div>
               </div>
 
-              <div className="flex flex-col-reverse gap-3 border-t border-[#2F8F4E]/10 px-5 py-5 sm:flex-row sm:justify-end sm:px-6">
+              <div className="flex flex-col-reverse gap-3 border-t border-white/35 px-5 py-5 sm:flex-row sm:justify-end sm:px-6">
                 <button
                   type="button"
                   onClick={() => setSelectedAdvisor(null)}
-                  className="rounded-lg border border-[#2F8F4E]/20 px-5 py-2.5 text-sm font-semibold text-[#173B28] transition hover:bg-[#E7F1E3]"
+                  className="glass-pill-secondary px-5 py-2.5 text-sm font-semibold text-[#1E262C]"
                 >
                   {t("admin.common.close")}
                 </button>
@@ -791,7 +791,7 @@ export default function Advisors() {
                   type="button"
                   onClick={() => handleOpenChat(selectedAdvisor)}
                   disabled={!selectedAdvisor.advisor_id}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2F8F4E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A] disabled:opacity-50"
+                  className="glass-pill-glow inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold disabled:opacity-50"
                 >
                   <MessageCircle size={16} />
                   {t("admin.advisors.openChat")}
@@ -803,16 +803,16 @@ export default function Advisors() {
 
         {/* Edit Modal */}
         {editingAdvisor && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-sm">
-            <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#2F8F4E]/15 bg-[#FAFBF7] shadow-2xl">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/45 p-4 backdrop-blur-sm">
+            <div className="glass-card-elevated max-h-[92vh] w-full max-w-2xl overflow-y-auto">
 
-              <div className="flex items-start justify-between border-b border-[#2F8F4E]/10 px-5 py-5 sm:px-6">
+              <div className="flex items-start justify-between border-b border-white/35 px-5 py-5 sm:px-6">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#455A64]">
                     {t("admin.advisors.management")}
                   </p>
 
-                  <h2 className="mt-1 text-xl font-semibold text-[#173B28]">
+                  <h2 className="mt-1 text-xl font-semibold text-[#1E262C]">
                     {t("admin.advisors.editTitle")}
                   </h2>
                 </div>
@@ -820,7 +820,7 @@ export default function Advisors() {
                 <button
                   type="button"
                   onClick={() => setEditingAdvisor(null)}
-                  className="rounded-lg p-2 text-[#176B3A]/50 transition hover:bg-[#E7F1E3] hover:text-[#173B28]"
+                  className="rounded-full p-2 text-[#455A64] transition hover:bg-white/40 hover:text-[#1E262C]"
                   aria-label={t("admin.common.close")}
                 >
                   <X size={20} />
@@ -831,7 +831,7 @@ export default function Advisors() {
                 {editError && (
                   <div
                     role="alert"
-                    className="sm:col-span-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+                    className="sm:col-span-2 rounded-2xl border border-red-300/60 bg-red-50/75 px-4 py-3 text-sm font-medium text-red-800"
                   >
                     {editError}
                   </div>
@@ -839,7 +839,7 @@ export default function Advisors() {
 
                 {/* Advisor ID */}
                 <div>
-                  <label className="mb-2 block text-xs font-semibold text-[#173B28]">
+                  <label className="mb-2 block text-xs font-semibold text-[#1E262C]">
                     {t("admin.advisors.fields.advisorId")}
                   </label>
 
@@ -847,13 +847,13 @@ export default function Advisors() {
                     type="text"
                     value={editingAdvisor.advisor_id || ""}
                     disabled
-                    className="w-full rounded-lg border border-[#2F8F4E]/10 bg-[#E7F1E3]/50 px-3 py-2.5 text-sm text-[#176B3A]/50 outline-none"
+                    className="glass-input w-full px-3 py-2.5 text-sm text-[#455A64] opacity-75"
                   />
                 </div>
 
                 {/* Name */}
                 <div>
-                  <label className="mb-2 block text-xs font-semibold text-[#173B28]">
+                  <label className="mb-2 block text-xs font-semibold text-[#1E262C]">
                     {t("admin.advisors.fields.name")}
                   </label>
 
@@ -866,13 +866,13 @@ export default function Advisors() {
                         name: event.target.value,
                       })
                     }
-                    className="w-full rounded-lg border border-[#2F8F4E]/20 bg-white px-3 py-2.5 text-sm text-[#173B28] outline-none transition focus:border-[#2F8F4E]"
+                    className="glass-input w-full px-3 py-2.5 text-sm text-[#1E262C]"
                   />
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label className="mb-2 block text-xs font-semibold text-[#173B28]">
+                  <label className="mb-2 block text-xs font-semibold text-[#1E262C]">
                     {t("admin.advisors.fields.email")}
                   </label>
 
@@ -885,13 +885,13 @@ export default function Advisors() {
                         email: event.target.value,
                       })
                     }
-                    className="w-full rounded-lg border border-[#2F8F4E]/20 bg-white px-3 py-2.5 text-sm text-[#173B28] outline-none transition focus:border-[#2F8F4E]"
+                    className="glass-input w-full px-3 py-2.5 text-sm text-[#1E262C]"
                   />
                 </div>
 
                 {/* Gender */}
                 <div>
-                  <label className="mb-2 block text-xs font-semibold text-[#173B28]">
+                  <label className="mb-2 block text-xs font-semibold text-[#1E262C]">
                     {t("admin.advisors.fields.gender")}
                   </label>
 
@@ -903,7 +903,7 @@ export default function Advisors() {
                         gender: event.target.value,
                       })
                     }
-                    className="w-full rounded-lg border border-[#2F8F4E]/20 bg-white px-3 py-2.5 text-sm text-[#173B28] outline-none transition focus:border-[#2F8F4E]"
+                    className="glass-input w-full px-3 py-2.5 text-sm text-[#1E262C]"
                   >
                     <option value="">{t("admin.createAdvisor.options.selectGender")}</option>
                     <option value="male">{t("admin.createAdvisor.options.male")}</option>
@@ -913,7 +913,7 @@ export default function Advisors() {
 
                 {/* Type */}
                 <div>
-                  <label className="mb-2 block text-xs font-semibold text-[#173B28]">
+                  <label className="mb-2 block text-xs font-semibold text-[#1E262C]">
                     {t("admin.advisors.fields.type")}
                   </label>
 
@@ -925,7 +925,7 @@ export default function Advisors() {
                         type: event.target.value,
                       })
                     }
-                    className="w-full rounded-lg border border-[#2F8F4E]/20 bg-white px-3 py-2.5 text-sm text-[#173B28] outline-none transition focus:border-[#2F8F4E]"
+                    className="glass-input w-full px-3 py-2.5 text-sm text-[#1E262C]"
                   >
                     <option value="">{t("admin.createAdvisor.options.selectType")}</option>
                     <option value="medical">{t("admin.createAdvisor.options.medical")}</option>
@@ -938,7 +938,7 @@ export default function Advisors() {
 
                 {/* Phone */}
                 <div>
-                  <label className="mb-2 block text-xs font-semibold text-[#173B28]">
+                  <label className="mb-2 block text-xs font-semibold text-[#1E262C]">
                     {t("admin.advisors.fields.phone")}
                   </label>
 
@@ -951,13 +951,13 @@ export default function Advisors() {
                         phone_number: event.target.value,
                       })
                     }
-                    className="w-full rounded-lg border border-[#2F8F4E]/20 bg-white px-3 py-2.5 text-sm text-[#173B28] outline-none transition focus:border-[#2F8F4E]"
+                    className="glass-input w-full px-3 py-2.5 text-sm text-[#1E262C]"
                   />
                 </div>
 
                 {/* Location */}
                 <div>
-                  <label className="mb-2 block text-xs font-semibold text-[#173B28]">
+                  <label className="mb-2 block text-xs font-semibold text-[#1E262C]">
                     {t("admin.advisors.fields.location")}
                   </label>
 
@@ -970,13 +970,13 @@ export default function Advisors() {
                         location: event.target.value,
                       })
                     }
-                    className="w-full rounded-lg border border-[#2F8F4E]/20 bg-white px-3 py-2.5 text-sm text-[#173B28] outline-none transition focus:border-[#2F8F4E]"
+                    className="glass-input w-full px-3 py-2.5 text-sm text-[#1E262C]"
                   />
                 </div>
 
                 {/* Start */}
                 <div>
-                  <label className="mb-2 block text-xs font-semibold text-[#173B28]">
+                  <label className="mb-2 block text-xs font-semibold text-[#1E262C]">
                     {t("admin.advisors.fields.workingHoursStart")}
                   </label>
 
@@ -996,13 +996,13 @@ export default function Advisors() {
                         },
                       })
                     }
-                    className="w-full rounded-lg border border-[#2F8F4E]/20 bg-white px-3 py-2.5 text-sm text-[#173B28] outline-none transition focus:border-[#2F8F4E]"
+                    className="glass-input w-full px-3 py-2.5 text-sm text-[#1E262C]"
                   />
                 </div>
 
                 {/* End */}
                 <div>
-                  <label className="mb-2 block text-xs font-semibold text-[#173B28]">
+                  <label className="mb-2 block text-xs font-semibold text-[#1E262C]">
                     {t("admin.advisors.fields.workingHoursEnd")}
                   </label>
 
@@ -1022,13 +1022,13 @@ export default function Advisors() {
                         },
                       })
                     }
-                    className="w-full rounded-lg border border-[#2F8F4E]/20 bg-white px-3 py-2.5 text-sm text-[#173B28] outline-none transition focus:border-[#2F8F4E]"
+                    className="glass-input w-full px-3 py-2.5 text-sm text-[#1E262C]"
                   />
                 </div>
 
                 {/* Active */}
                 <div className="sm:col-span-2">
-                  <div className="rounded-xl border border-[#2F8F4E]/15 bg-[#E7F1E3]/45 p-4">
+                  <div className="glass-subcard p-4">
                     <label className="flex cursor-pointer items-start gap-3">
                       <input
                         type="checkbox"
@@ -1039,15 +1039,15 @@ export default function Advisors() {
                             active: event.target.checked,
                           })
                         }
-                        className="mt-1 h-4 w-4 accent-[#2F8F4E]"
+                        className="mt-1 h-4 w-4 accent-[#1E262C]"
                       />
 
                       <span>
-                        <span className="block text-sm font-semibold text-[#173B28]">
+                        <span className="block text-sm font-semibold text-[#1E262C]">
                           {t("admin.advisors.activeToggle")}
                         </span>
 
-                        <span className="mt-1 block text-xs leading-5 text-[#176B3A]/65">
+                        <span className="mt-1 block text-xs leading-5 text-[#455A64]">
                           {t("admin.advisors.activeDescription")}
                         </span>
                       </span>
@@ -1056,12 +1056,12 @@ export default function Advisors() {
                 </div>
               </div>
 
-              <div className="flex flex-col-reverse gap-3 border-t border-[#2F8F4E]/10 px-5 py-5 sm:flex-row sm:justify-end sm:px-6">
+              <div className="flex flex-col-reverse gap-3 border-t border-white/35 px-5 py-5 sm:flex-row sm:justify-end sm:px-6">
                 <button
                   type="button"
                   onClick={() => setEditingAdvisor(null)}
                   disabled={isUpdating}
-                  className="rounded-lg border border-[#2F8F4E]/20 px-5 py-2.5 text-sm font-semibold text-[#173B28] transition hover:bg-[#E7F1E3] disabled:opacity-50"
+                  className="glass-pill-secondary px-5 py-2.5 text-sm font-semibold text-[#1E262C] disabled:opacity-50"
                 >
                   {t("admin.common.cancel")}
                 </button>
@@ -1070,7 +1070,7 @@ export default function Advisors() {
                   type="button"
                   onClick={handleUpdateAdvisor}
                   disabled={isUpdating}
-                  className="rounded-lg bg-[#2F8F4E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="glass-pill-glow px-5 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isUpdating ? t("admin.common.saving") : t("admin.common.saveChanges")}
                 </button>
@@ -1081,16 +1081,16 @@ export default function Advisors() {
 
         {/* Delete Modal */}
         {advisorToDelete && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-md rounded-2xl border border-[#2F8F4E]/15 bg-[#FAFBF7] shadow-2xl">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/45 p-4 backdrop-blur-sm">
+            <div className="glass-card-elevated w-full max-w-md">
 
-              <div className="flex items-start justify-between border-b border-[#2F8F4E]/10 px-5 py-5 sm:px-6">
+              <div className="flex items-start justify-between border-b border-white/35 px-5 py-5 sm:px-6">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#455A64]">
                     {t("admin.advisors.confirmationRequired")}
                   </p>
 
-                  <h2 className="mt-2 text-xl font-semibold text-[#173B28]">
+                  <h2 className="mt-2 text-xl font-semibold text-[#1E262C]">
                     {t("admin.advisors.deleteTitle")}
                   </h2>
                 </div>
@@ -1098,7 +1098,7 @@ export default function Advisors() {
                 <button
                   type="button"
                   onClick={() => setAdvisorToDelete(null)}
-                  className="rounded-lg p-2 text-[#176B3A]/50 transition hover:bg-[#E7F1E3] hover:text-[#173B28]"
+                  className="rounded-full p-2 text-[#455A64] transition hover:bg-white/40 hover:text-[#1E262C]"
                   aria-label={t("admin.common.close")}
                 >
                   <X size={20} />
@@ -1106,23 +1106,23 @@ export default function Advisors() {
               </div>
 
               <div className="px-5 py-6 sm:px-6">
-                <p className="text-sm leading-6 text-[#176B3A]/70">
+                <p className="text-sm leading-6 text-[#455A64]">
                   {t("admin.advisors.deleteConfirm", { name: advisorToDelete.name })}
                 </p>
 
-                <div className="mt-5 rounded-xl border border-[#2F8F4E]/15 bg-[#E7F1E3] px-4 py-3">
-                  <p className="text-xs leading-5 text-[#176B3A]">
+                <div className="glass-subcard mt-5 border-[#7FFFD4]/60 px-4 py-3">
+                  <p className="text-xs leading-5 text-[#1E262C]">
                     {t("admin.advisors.deleteWarning")}
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col-reverse gap-3 border-t border-[#2F8F4E]/10 px-5 py-5 sm:flex-row sm:justify-end sm:px-6">
+              <div className="flex flex-col-reverse gap-3 border-t border-white/35 px-5 py-5 sm:flex-row sm:justify-end sm:px-6">
                 <button
                   type="button"
                   onClick={() => setAdvisorToDelete(null)}
                   disabled={isDeleting}
-                  className="rounded-lg border border-[#2F8F4E]/20 px-5 py-2.5 text-sm font-semibold text-[#173B28] transition hover:bg-[#E7F1E3] disabled:opacity-50"
+                  className="glass-pill-secondary px-5 py-2.5 text-sm font-semibold text-[#1E262C] disabled:opacity-50"
                 >
                   {t("admin.common.cancel")}
                 </button>
@@ -1131,7 +1131,7 @@ export default function Advisors() {
                   type="button"
                   onClick={handleDeleteAdvisor}
                   disabled={isDeleting}
-                  className="rounded-lg bg-[#176B3A] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#173B28] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isDeleting ? t("admin.common.deleting") : t("admin.advisors.deleteTitle")}
                 </button>

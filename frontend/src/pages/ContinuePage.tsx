@@ -8,10 +8,10 @@ export default function ContinuePage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#FAFBF7] px-4 py-10 text-[#173B28]">
+    <main className="flex min-h-screen items-center justify-center bg-transparent px-4 py-10 text-[#1E262C]">
       <section
         aria-labelledby="continue-title"
-        className="w-full max-w-md rounded-3xl border border-[#DCE8D9] bg-white p-7 shadow-sm sm:p-9"
+        className="glass-card-elevated w-full max-w-md p-7 sm:p-9"
       >
         <h1
           id="continue-title"
@@ -19,20 +19,20 @@ export default function ContinuePage() {
         >
           Continue
         </h1>
-        <p className="mt-3 text-sm leading-6 text-[#607568]">
+        <p className="mt-3 text-sm leading-6 text-[#3D4B56]">
           You can continue, or return to Kora.
         </p>
 
         <div className="mt-7 flex flex-col gap-3">
           <Link
             to="/support"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#E7F1E3] px-5 py-3 text-sm font-semibold text-[#173B28] transition hover:bg-[#DCEBD7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8F4E] focus-visible:ring-offset-2"
+            className="glass-pill-glow min-h-11 px-5 py-3 text-sm"
           >
             Continue
           </Link>
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#DCE8D9] px-5 py-3 text-sm font-medium text-[#607568] transition hover:bg-[#F5F8F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8F4E] focus-visible:ring-offset-2"
+            className="glass-pill-secondary min-h-11 px-5 py-3 text-sm"
           >
             Return to Kora
           </Link>

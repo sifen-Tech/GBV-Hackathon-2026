@@ -264,33 +264,33 @@ export default function UrgentReportPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAFBF7] text-[#173B28]">
+    <main className="min-h-screen bg-transparent text-[#1E262C]">
       {/* Standalone pages outside UserLayout must still expose Quick Exit immediately */}
       {!isLoggedInSurvivor && <QuickExit />}
 
-      <div className="mx-auto max-w-5xl px-4 py-7 sm:px-7 sm:py-9 lg:px-9">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-7 sm:py-10 lg:px-9">
         <button
           type="button"
           onClick={handleBack}
-          className="mb-5 inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-white px-3.5 py-2 text-sm font-semibold text-[#176B3A] shadow-xs transition hover:bg-[#E7F1E3]"
+          className="glass-pill-secondary mb-6 gap-2 px-4 py-2 text-sm"
         >
           <ArrowLeft size={16} />
           <span>{t("back")}</span>
         </button>
 
-        <header className="mb-6 rounded-3xl border border-red-200 bg-white p-6 shadow-sm">
+        <header className="glass-card mb-7 border-red-300/60 p-6 sm:p-7">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-700">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-50/85 text-red-700">
               <ShieldAlert size={24} />
             </div>
             <div>
-              <span className="inline-block rounded-full bg-red-50 px-3 py-0.5 text-xs font-semibold text-red-800">
+              <span className="inline-block rounded-full bg-red-50/85 px-3 py-0.5 text-xs font-semibold text-red-900">
                 {t("report.urgent.badge")}
               </span>
-              <h1 className="mt-2 text-2xl font-bold text-[#173B28] sm:text-3xl">
+              <h1 className="mt-2 text-2xl font-bold text-[#1E262C] sm:text-3xl">
                 {t("report.urgent.title")}
               </h1>
-              <p className="mt-2 text-sm leading-6 text-[#607568]">
+              <p className="mt-2 text-sm leading-6 text-[#3D4B56]">
                 {t("report.urgent.safetyMessage")}
               </p>
             </div>
@@ -303,22 +303,22 @@ export default function UrgentReportPage() {
         {assistanceReceipt && (
           <div
             role="status"
-            className="mb-7 flex flex-col gap-3 rounded-2xl border border-[#2F8F4E]/40 bg-[#E7F1E3] p-5 shadow-xs sm:flex-row sm:items-start sm:justify-between"
+            className="glass-subcard mb-7 flex flex-col gap-3 border-[#7FFFD4]/70 p-5 sm:flex-row sm:items-start sm:justify-between"
           >
             <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2F8F4E] text-white">
+              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E262C] text-[#7FFFD4]">
                 <Check size={18} />
               </div>
               <div>
-                <p className="text-sm font-bold text-[#173B28]">
+                <p className="text-sm font-bold text-[#1E262C]">
                   {t("report.urgent.assistanceSentTitle", {
                     defaultValue: "Emergency Assistance Notification Sent",
                   })}
                 </p>
-                <p className="mt-1 text-sm text-[#173B28]/85">
+                <p className="mt-1 text-sm text-[#3D4B56]">
                   {assistanceReceipt.message}
                 </p>
-                <p className="mt-2 font-mono text-xs font-semibold text-[#176B3A]">
+                <p className="mt-2 font-mono text-xs font-semibold text-[#1E262C]">
                   {t("report.urgent.requestIdLabel", {
                     defaultValue: "Request ID",
                   })}
@@ -331,7 +331,7 @@ export default function UrgentReportPage() {
             <button
               type="button"
               onClick={() => setAssistanceReceipt(null)}
-              className="self-end rounded-lg p-1.5 text-[#176B3A] hover:bg-white/60 sm:self-start"
+              className="self-end rounded-full p-1.5 text-[#1E262C] hover:bg-white/50 sm:self-start"
               aria-label={t("common.close", { defaultValue: "Close" })}
             >
               <X size={16} />
@@ -340,13 +340,13 @@ export default function UrgentReportPage() {
         )}
 
         {/* Emergency Sectors Section (accessible even without login) */}
-        <section className="mb-8 rounded-3xl border border-[#DCE8D9] bg-white p-5 shadow-sm sm:p-6">
+        <section className="glass-card mb-8 p-6 sm:p-7">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-lg font-bold text-[#173B28] sm:text-xl">
+              <h2 className="text-lg font-bold text-[#1E262C] sm:text-xl">
                 {t("report.urgent.contactsTitle")}
               </h2>
-              <p className="mt-1 text-sm text-[#607568]">
+              <p className="mt-1 text-sm text-[#3D4B56]">
                 {t("report.urgent.contactsSubtitle")}
               </p>
             </div>
@@ -355,26 +355,26 @@ export default function UrgentReportPage() {
           {contactsError && (
             <div
               role="alert"
-              className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-900"
+              className="mt-4 rounded-xl border border-amber-300/70 bg-amber-50/80 px-4 py-3 text-xs font-medium text-amber-950"
             >
               {contactsError}
             </div>
           )}
 
           {loadingContacts ? (
-            <div className="mt-5 flex items-center gap-2 text-sm text-[#607568]">
-              <Loader2 size={16} className="animate-spin text-[#2F8F4E]" />
+            <div className="mt-5 flex items-center gap-2 text-sm text-[#3D4B56]">
+              <Loader2 size={16} className="animate-spin text-[#1E262C]" />
               <span>{t("common.loading")}</span>
             </div>
           ) : contacts.length === 0 ? (
-            <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <div className="mt-5 rounded-2xl border border-amber-300/70 bg-amber-50/80 p-4 text-sm text-amber-950">
               {t("report.urgent.noContactsConfigured", {
                 defaultValue:
                   "Emergency support contacts need to be configured by an administrator.",
               })}
             </div>
           ) : (
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {contacts.map((contact) => {
                 const verified = isVerifiedNumber(contact.number);
                 const SectorIcon =
@@ -383,42 +383,42 @@ export default function UrgentReportPage() {
                 return (
                   <article
                     key={contact.contact_id}
-                    className="flex flex-col justify-between rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-5 transition hover:border-[#BBD8C0]"
+                    className="glass-subcard flex flex-col justify-between p-5 transition hover:border-[#5CE1E6]/70"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
                           <SectorIcon size={19} aria-hidden="true" />
                         </div>
-                        <span className="rounded-full border border-[#DCE8D9] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#176B3A]">
+                        <span className="rounded-full border border-white/50 bg-white/45 px-2.5 py-0.5 text-[11px] font-semibold text-[#1E262C]">
                           {contact.availability || "24/7"}
                         </span>
                       </div>
 
-                      <h3 className="mt-3.5 text-base font-bold text-[#173B28]">
+                      <h3 className="mt-3.5 text-base font-bold text-[#1E262C]">
                         {contact.name}
                       </h3>
 
                       {contact.notes && (
-                        <p className="mt-1.5 text-xs leading-5 text-[#607568]">
+                        <p className="mt-1.5 text-xs leading-5 text-[#3D4B56]">
                           {contact.notes}
                         </p>
                       )}
 
                       <div className="mt-3.5">
                         {verified ? (
-                          <div className="rounded-xl border border-[#CFE0CB] bg-white px-3 py-2">
-                            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#607568]">
+                          <div className="rounded-xl border border-white/50 bg-white/45 px-3 py-2">
+                            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#495863]">
                               {t("report.urgent.telephoneLabel", {
                                 defaultValue: "Verified Telephone",
                               })}
                             </p>
-                            <p className="mt-0.5 font-mono text-base font-bold text-[#176B3A]">
+                            <p className="mt-0.5 font-mono text-base font-bold text-[#1E262C]">
                               {contact.number}
                             </p>
                           </div>
                         ) : (
-                          <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                          <div className="rounded-xl border border-amber-300/70 bg-amber-50/80 px-3 py-2 text-xs text-amber-950">
                             <div className="flex items-center gap-1.5 font-semibold">
                               <AlertTriangle size={14} className="shrink-0" />
                               <span>
@@ -433,13 +433,13 @@ export default function UrgentReportPage() {
                       </div>
                     </div>
 
-                    <div className="mt-4 flex flex-col gap-2 pt-2">
+                    <div className="mt-4 flex flex-col gap-2.5 pt-2">
                       {verified && (
                         <a
                           href={sanitizeTelHref(contact.number)}
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#176B3A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2F8F4E]"
+                          className="glass-pill-glow w-full gap-2 px-4 py-2.5 text-sm"
                         >
-                          <PhoneCall size={16} />
+                          <PhoneCall size={16} className="text-[#7FFFD4]" />
                           <span>
                             {t("report.urgent.callButton", {
                               defaultValue: "Call",
@@ -452,9 +452,9 @@ export default function UrgentReportPage() {
                       <button
                         type="button"
                         onClick={() => openAssistanceRequest(contact)}
-                        className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
+                        className={`inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold transition ${
                           verified
-                            ? "border border-[#DCE8D9] bg-white text-[#173B28] hover:bg-[#E7F1E3]"
+                            ? "glass-pill-secondary"
                             : "bg-red-700 text-white hover:bg-red-800"
                         }`}
                       >
@@ -479,12 +479,12 @@ export default function UrgentReportPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="assistance-modal-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#173B28]/50 p-4 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/50 p-4 backdrop-blur-md"
           >
-            <div className="w-full max-w-lg rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-2xl">
-              <div className="flex items-start justify-between gap-3 border-b border-[#EEF4EB] pb-4">
+            <div className="glass-card-elevated w-full max-w-lg p-6">
+              <div className="flex items-start justify-between gap-3 border-b border-white/40 pb-4">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-semibold text-red-800">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50/85 px-2.5 py-0.5 text-[11px] font-semibold text-red-900">
                     <BellRing size={12} />
                     {t("report.urgent.assistanceModalEyebrow", {
                       defaultValue: "Urgent Assistance Notification",
@@ -492,7 +492,7 @@ export default function UrgentReportPage() {
                   </span>
                   <h2
                     id="assistance-modal-title"
-                    className="mt-2 text-lg font-bold text-[#173B28]"
+                    className="mt-2 text-lg font-bold text-[#1E262C]"
                   >
                     {assistanceSector.name}
                   </h2>
@@ -500,7 +500,7 @@ export default function UrgentReportPage() {
                 <button
                   type="button"
                   onClick={() => setAssistanceSector(null)}
-                  className="rounded-lg p-1.5 text-[#607568] hover:bg-[#E7F1E3] hover:text-[#173B28]"
+                  className="rounded-full p-1.5 text-[#3D4B56] hover:bg-white/45 hover:text-[#1E262C]"
                   aria-label={t("common.close", { defaultValue: "Close" })}
                 >
                   <X size={18} />
@@ -508,7 +508,7 @@ export default function UrgentReportPage() {
               </div>
 
               <form onSubmit={handleSubmitAssistanceRequest} className="mt-4 space-y-4">
-                <p className="text-xs leading-5 text-[#607568]">
+                <p className="text-xs leading-5 text-[#3D4B56]">
                   {t("report.urgent.assistanceModalDescription", {
                     defaultValue:
                       "Send an immediate assistance notification for this sector directly to authorized SafeLink administrators.",
@@ -518,7 +518,7 @@ export default function UrgentReportPage() {
                 <div>
                   <label
                     htmlFor="assist-message"
-                    className="mb-1.5 block text-xs font-semibold text-[#173B28]"
+                    className="mb-1.5 block text-xs font-semibold text-[#1E262C]"
                   >
                     {t("report.urgent.messageLabel")} *
                   </label>
@@ -529,7 +529,7 @@ export default function UrgentReportPage() {
                     value={assistMessage}
                     onChange={(e) => setAssistMessage(e.target.value)}
                     placeholder={t("report.urgent.messagePlaceholder")}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2.5 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
+                    className="glass-input w-full px-3.5 py-2.5 text-sm"
                   />
                 </div>
 
@@ -537,7 +537,7 @@ export default function UrgentReportPage() {
                   <div>
                     <label
                       htmlFor="assist-location"
-                      className="mb-1.5 block text-xs font-semibold text-[#173B28]"
+                      className="mb-1.5 block text-xs font-semibold text-[#1E262C]"
                     >
                       {t("report.urgent.locationLabel")}
                     </label>
@@ -547,13 +547,13 @@ export default function UrgentReportPage() {
                       value={assistLocation}
                       onChange={(e) => setAssistLocation(e.target.value)}
                       placeholder={t("report.urgent.locationPlaceholder")}
-                      className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
+                      className="glass-input w-full px-3.5 py-2 text-sm"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="assist-contact"
-                      className="mb-1.5 block text-xs font-semibold text-[#173B28]"
+                      className="mb-1.5 block text-xs font-semibold text-[#1E262C]"
                     >
                       {t("report.urgent.safeContactLabel")}
                     </label>
@@ -563,7 +563,7 @@ export default function UrgentReportPage() {
                       value={assistSafeContact}
                       onChange={(e) => setAssistSafeContact(e.target.value)}
                       placeholder={t("report.urgent.safeContactPlaceholder")}
-                      className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-3.5 py-2 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
+                      className="glass-input w-full px-3.5 py-2 text-sm"
                     />
                   </div>
                 </div>
@@ -571,7 +571,7 @@ export default function UrgentReportPage() {
                 {assistanceError && (
                   <div
                     role="alert"
-                    className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800"
+                    className="rounded-xl border border-red-200 bg-red-50/85 px-3.5 py-2.5 text-xs font-medium text-red-800"
                   >
                     {assistanceError}
                   </div>
@@ -582,14 +582,14 @@ export default function UrgentReportPage() {
                     type="button"
                     onClick={() => setAssistanceSector(null)}
                     disabled={sendingAssistance}
-                    className="rounded-xl border border-[#DCE8D9] px-4 py-2.5 text-xs font-semibold text-[#173B28] hover:bg-[#FAFBF7]"
+                    className="glass-pill-secondary px-4 py-2 text-xs"
                   >
                     {t("common.cancel", { defaultValue: "Cancel" })}
                   </button>
                   <button
                     type="submit"
                     disabled={sendingAssistance}
-                    className="inline-flex items-center gap-2 rounded-xl bg-red-700 px-5 py-2.5 text-xs font-semibold text-white hover:bg-red-800 disabled:opacity-60"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-red-700 px-5 py-2.5 text-xs font-semibold text-white hover:bg-red-800 disabled:opacity-60"
                   >
                     {sendingAssistance ? (
                       <Loader2 size={14} className="animate-spin" />
@@ -612,31 +612,31 @@ export default function UrgentReportPage() {
 
         {/* Urgent Report Form or Login/Create Account Prompt */}
         {submittedReport ? (
-          <section className="rounded-3xl border border-[#BBD8C0] bg-white p-6 shadow-sm sm:p-8">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F1E3] text-[#176B3A]">
+          <section className="glass-card p-6 sm:p-8">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
               <Check size={24} />
             </div>
 
-            <h2 className="mt-4 text-2xl font-bold text-[#173B28]">
+            <h2 className="mt-4 text-2xl font-bold text-[#1E262C]">
               {t("report.confirmation.urgentTitle")}
             </h2>
-            <p className="mt-2 text-sm leading-6 text-[#607568]">
+            <p className="mt-2 text-sm leading-6 text-[#3D4B56]">
               {t("report.confirmation.urgentSubtitle")}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4">
+            <div className="glass-subcard mt-5 flex flex-wrap items-center justify-between gap-3 p-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#607568]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#495863]">
                   {t("report.confirmation.referenceNumber")}
                 </p>
-                <p className="mt-1 font-mono text-xl font-bold text-[#176B3A]">
+                <p className="mt-1 font-mono text-xl font-bold text-[#1E262C]">
                   {submittedReport.reference_number}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => void handleCopyRef()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE8D9] bg-white px-3.5 py-2 text-xs font-semibold text-[#173B28] hover:bg-[#E7F1E3]"
+                className="glass-pill-secondary min-h-[38px] gap-1.5 px-4 py-2 text-xs"
               >
                 {copied ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copied ? t("copied") : t("report.confirmation.copyRef")}</span>
@@ -646,10 +646,10 @@ export default function UrgentReportPage() {
             <EmergencyDisclaimerBanner className="mt-5" />
 
             {gpsOutcomeNote === "shared" && (
-              <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#BBD8C0] bg-[#FAFBF7] p-4 text-sm text-[#173B28]">
+              <div className="glass-subcard mt-4 flex items-start gap-2.5 border-[#7FFFD4]/60 p-4 text-sm text-[#1E262C]">
                 <MapPin
                   size={17}
-                  className="mt-0.5 shrink-0 text-[#2F8F4E]"
+                  className="mt-0.5 shrink-0 text-[#5CE1E6]"
                   aria-hidden="true"
                 />
                 <p>
@@ -662,7 +662,7 @@ export default function UrgentReportPage() {
             )}
 
             {gpsOutcomeNote === "unavailable" && (
-              <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-950">
+              <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-amber-300/70 bg-amber-50/75 p-4 text-sm text-amber-950">
                 <MapPin
                   size={17}
                   className="mt-0.5 shrink-0 text-amber-700"
@@ -683,33 +683,33 @@ export default function UrgentReportPage() {
                 onClick={() =>
                   navigate(`/user/reports/${submittedReport.report_id}`)
                 }
-                className="rounded-xl bg-[#176B3A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2F8F4E]"
+                className="glass-pill-glow px-5 py-3 text-sm"
               >
                 {t("report.confirmation.viewReport")}
               </button>
               <button
                 type="button"
                 onClick={() => navigate("/user/reports")}
-                className="rounded-xl border border-[#DCE8D9] bg-white px-5 py-3 text-sm font-semibold text-[#173B28] hover:bg-[#F4F7F2]"
+                className="glass-pill-secondary px-5 py-3 text-sm"
               >
                 {t("report.myReports.title")}
               </button>
             </div>
           </section>
         ) : isLoggedInSurvivor ? (
-          <section className="rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="text-xl font-bold text-[#173B28]">
+          <section className="glass-card p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-[#1E262C]">
               {t("report.urgent.formTitle")}
             </h2>
-            <p className="mt-1 text-sm text-[#607568]">
+            <p className="mt-1 text-sm text-[#3D4B56]">
               {t("report.urgent.formSubtitle")}
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-5 space-y-5">
               <div>
                 <label
                   htmlFor="urgent-short-message"
-                  className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                  className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
                 >
                   {t("report.urgent.messageLabel")} *
                 </label>
@@ -720,7 +720,7 @@ export default function UrgentReportPage() {
                   value={shortMessage}
                   onChange={(e) => setShortMessage(e.target.value)}
                   placeholder={t("report.urgent.messagePlaceholder")}
-                  className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-3 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
+                  className="glass-input w-full px-4 py-3 text-sm"
                 />
               </div>
 
@@ -728,7 +728,7 @@ export default function UrgentReportPage() {
                 <div>
                   <label
                     htmlFor="urgent-location"
-                    className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                    className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
                   >
                     {t("report.urgent.locationLabel")}
                   </label>
@@ -738,14 +738,14 @@ export default function UrgentReportPage() {
                     value={locationText}
                     onChange={(e) => setLocationText(e.target.value)}
                     placeholder={t("report.urgent.locationPlaceholder")}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-2.5 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
+                    className="glass-input w-full px-4 py-2.5 text-sm"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="urgent-safe-contact"
-                    className="mb-1.5 block text-sm font-semibold text-[#173B28]"
+                    className="mb-1.5 block text-sm font-semibold text-[#1E262C]"
                   >
                     {t("report.urgent.safeContactLabel")}
                   </label>
@@ -755,25 +755,25 @@ export default function UrgentReportPage() {
                     value={preferredSafeContact}
                     onChange={(e) => setPreferredSafeContact(e.target.value)}
                     placeholder={t("report.urgent.safeContactPlaceholder")}
-                    className="w-full rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-2.5 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E] focus:bg-white"
+                    className="glass-input w-full px-4 py-2.5 text-sm"
                   />
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#DCE8D9] bg-[#FAFBF7] p-4">
+              <div className="glass-subcard p-4">
                 <div className="flex items-start gap-3">
                   <MapPin
                     size={18}
-                    className="mt-0.5 shrink-0 text-[#2F8F4E]"
+                    className="mt-0.5 shrink-0 text-[#1E262C]"
                     aria-hidden="true"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-[#173B28]">
+                    <p className="text-sm font-semibold text-[#1E262C]">
                       {t("report.urgent.gpsTitle", {
                         defaultValue: "One-time GPS location sharing (optional)",
                       })}
                     </p>
-                    <p className="mt-1 text-xs leading-5 text-[#607568]">
+                    <p className="mt-1 text-xs leading-5 text-[#3D4B56]">
                       {t("report.urgent.gpsPurpose", {
                         defaultValue:
                           "If you give permission below, your browser will share your current GPS coordinates once when you submit this urgent report so an authorized SafeLink emergency responder can locate and assist you. SafeLink never tracks you continuously or in the background, and never sends your location to police automatically.",
@@ -781,12 +781,12 @@ export default function UrgentReportPage() {
                     </p>
 
                     {geolocationSupported ? (
-                      <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-sm text-[#173B28]">
+                      <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-sm text-[#1E262C]">
                         <input
                           type="checkbox"
                           checked={shareGpsConsent}
                           onChange={(e) => setShareGpsConsent(e.target.checked)}
-                          className="mt-1 h-4 w-4 rounded border-[#DCE8D9] text-[#2F8F4E] focus:ring-[#2F8F4E]"
+                          className="mt-1 h-4 w-4 rounded accent-[#1E262C]"
                         />
                         <span>
                           {t("report.urgent.gpsConsentLabel", {
@@ -810,7 +810,7 @@ export default function UrgentReportPage() {
               {error && (
                 <div
                   role="alert"
-                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                  className="rounded-xl border border-red-200 bg-red-50/85 px-4 py-3 text-sm text-red-700"
                 >
                   {error}
                 </div>
@@ -819,7 +819,7 @@ export default function UrgentReportPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-700 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-red-800 disabled:opacity-60 sm:w-auto"
+                className="glass-pill-glow w-full gap-2 px-7 py-3.5 text-sm disabled:opacity-60 sm:w-auto"
               >
                 {submitting && <Loader2 size={16} className="animate-spin" />}
                 <span>
@@ -831,11 +831,11 @@ export default function UrgentReportPage() {
             </form>
           </section>
         ) : (
-          <section className="rounded-3xl border border-[#DCE8D9] bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="text-xl font-bold text-[#173B28]">
+          <section className="glass-card p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-[#1E262C]">
               {t("report.urgent.authRequiredTitle")}
             </h2>
-            <p className="mt-2 text-sm leading-6 text-[#607568]">
+            <p className="mt-2 text-sm leading-6 text-[#3D4B56]">
               {t("report.urgent.authRequiredDescription")}
             </p>
 
@@ -843,16 +843,16 @@ export default function UrgentReportPage() {
               <button
                 type="button"
                 onClick={() => navigate("/create")}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#176B3A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2F8F4E]"
+                className="glass-pill-glow gap-2 px-5 py-3 text-sm"
               >
-                <UserPlus size={16} />
+                <UserPlus size={16} className="text-[#7FFFD4]" />
                 <span>{t("report.urgent.createAnonymous")}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => navigate("/login")}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-white px-5 py-3 text-sm font-semibold text-[#173B28] hover:bg-[#E7F1E3]"
+                className="glass-pill-secondary gap-2 px-5 py-3 text-sm"
               >
                 <LogIn size={16} />
                 <span>{t("report.urgent.loginExisting")}</span>

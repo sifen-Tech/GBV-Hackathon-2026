@@ -248,26 +248,26 @@ export default function ShareSavedInfoModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E262C]/45 p-3 backdrop-blur-md sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-labelledby="share-saved-info-title"
     >
-      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#DCE8DD] bg-white shadow-2xl">
+      <div className="glass-card-elevated flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E7EFE5] bg-[#FAFBF7] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-white/35 bg-white/25 px-5 py-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F1E3] text-[#176B3A]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#7FFFD4]/60 bg-white/45 text-[#1E262C]">
               <Bookmark size={18} />
             </span>
             <div>
               <h2
                 id="share-saved-info-title"
-                className="text-base font-semibold text-[#173B28]"
+                className="text-base font-semibold text-[#1E262C]"
               >
                 Share Saved Information with {recipientLabel}
               </h2>
-              <p className="text-xs text-[#6B7C70]">
+              <p className="text-xs text-[#495863]">
                 Select only what you want to share. Other conversations remain
                 private.
               </p>
@@ -278,7 +278,7 @@ export default function ShareSavedInfoModal({
             type="button"
             onClick={onClose}
             aria-label="Close share dialog"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7C70] hover:bg-[#E7F1E3] hover:text-[#173B28]"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[#3D4B56] hover:bg-white/45 hover:text-[#1E262C]"
           >
             <X size={18} />
           </button>
@@ -301,15 +301,15 @@ export default function ShareSavedInfoModal({
             <>
               {/* Smart suggestions (optional, never auto-selected or auto-shared) */}
               {visibleSuggestions.length > 0 && (
-                <section className="rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] p-4 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#176B3A]">
-                    <Sparkles size={14} />
+                <section className="glass-subcard p-4 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#1E262C]">
+                    <Sparkles size={14} className="text-[#5CE1E6]" />
                     <span>
                       Suggested Details from Other Chats (Optional — Not Saved
                       or Shared Yet)
                     </span>
                   </div>
-                  <p className="text-xs text-[#55705D]">
+                  <p className="text-xs text-[#3D4B56]">
                     These messages describe injuries, timelines, or incident
                     context. You can save and edit any of them below, or ignore
                     them.
@@ -318,10 +318,10 @@ export default function ShareSavedInfoModal({
                     {visibleSuggestions.slice(0, 4).map((suggestion) => (
                       <div
                         key={suggestion.message_id}
-                        className="rounded-xl border border-[#DCE8DD] bg-white p-3 text-xs"
+                        className="rounded-2xl border border-white/45 bg-white/40 p-3 text-xs"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-semibold text-[#176B3A]">
+                          <span className="font-semibold text-[#1E262C]">
                             From{" "}
                             {ADVISOR_TYPE_LABELS[suggestion.source_advisor_type]}
                           </span>
@@ -329,17 +329,17 @@ export default function ShareSavedInfoModal({
                             {suggestion.category_labels.map((label) => (
                               <span
                                 key={label}
-                                className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-[10px] font-medium text-[#176B3A]"
+                                className="rounded-full border border-[#7FFFD4]/50 bg-white/45 px-2 py-0.5 text-[10px] font-medium text-[#1E262C]"
                               >
                                 {label}
                               </span>
                             ))}
                           </div>
                         </div>
-                        <p className="mt-1.5 text-sm text-[#173B28]">
+                        <p className="mt-1.5 text-sm text-[#1E262C]">
                           {suggestion.suggested_text}
                         </p>
-                        <p className="mt-1 text-[11px] text-[#6B7C70]">
+                        <p className="mt-1 text-[11px] text-[#495863]">
                           {suggestion.reason}
                         </p>
                         <div className="mt-2.5 flex items-center gap-2">
@@ -348,7 +348,7 @@ export default function ShareSavedInfoModal({
                             onClick={() =>
                               void handleAcceptSuggestion(suggestion)
                             }
-                            className="inline-flex items-center gap-1 rounded-lg bg-[#176B3A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#12552E]"
+                            className="glass-pill-glow px-3.5 py-1.5 text-xs"
                           >
                             <Bookmark size={12} />
                             <span>Save to My List</span>
@@ -360,7 +360,7 @@ export default function ShareSavedInfoModal({
                                 new Set(prev).add(suggestion.message_id),
                               )
                             }
-                            className="rounded-lg border border-[#DCE8DD] px-3 py-1.5 text-xs font-medium text-[#6B7C70] hover:bg-[#F3F7F1]"
+                            className="glass-pill-secondary px-3.5 py-1.5 text-xs"
                           >
                             Dismiss
                           </button>
@@ -374,16 +374,16 @@ export default function ShareSavedInfoModal({
               {/* Saved information selection list */}
               <section className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-[#173B28]">
+                  <h3 className="text-sm font-semibold text-[#1E262C]">
                     Your Saved Information ({savedItems.length})
                   </h3>
-                  <span className="text-xs text-[#6B7C70]">
+                  <span className="text-xs text-[#495863]">
                     {selectedIds.length} selected
                   </span>
                 </div>
 
                 {savedItems.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-[#C8DDC2] bg-[#FAFBF7] p-6 text-center text-xs text-[#6B7C70]">
+                  <div className="glass-subcard border-dashed p-6 text-center text-xs text-[#495863]">
                     You have not saved any messages yet. Save relevant messages
                     from an advisor chat (or save a suggestion above) before
                     sharing.
@@ -401,10 +401,10 @@ export default function ShareSavedInfoModal({
                       return (
                         <div
                           key={item.saved_info_id}
-                          className={`rounded-xl border p-3.5 transition ${
+                          className={`rounded-2xl border p-3.5 transition ${
                             isSelected
-                              ? "border-[#2F8F4E] bg-[#E7F1E3]/45"
-                              : "border-[#DCE8DD] bg-white"
+                              ? "border-[#5CE1E6] bg-white/50 shadow-[0_0_14px_rgba(92,225,230,0.22)]"
+                              : "border-white/45 bg-white/30"
                           }`}
                         >
                           <div className="flex items-start gap-3">
@@ -413,12 +413,12 @@ export default function ShareSavedInfoModal({
                               checked={isSelected}
                               onChange={() => toggleSelect(item.saved_info_id)}
                               aria-label={`Select saved information from ${ADVISOR_TYPE_LABELS[item.source_advisor_type]}`}
-                              className="mt-1 h-4 w-4 accent-[#176B3A]"
+                              className="mt-1 h-4 w-4 accent-[#1E262C]"
                             />
 
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="rounded-full bg-[#E7F1E3] px-2.5 py-0.5 text-[11px] font-semibold text-[#176B3A]">
+                                <span className="rounded-full border border-white/50 bg-white/45 px-2.5 py-0.5 text-[11px] font-semibold text-[#1E262C]">
                                   From{" "}
                                   {
                                     ADVISOR_TYPE_LABELS[
@@ -435,7 +435,7 @@ export default function ShareSavedInfoModal({
                                         setEditingId(item.saved_info_id);
                                         setEditingText(currentText);
                                       }}
-                                      className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-[#176B3A] hover:bg-[#E7F1E3]"
+                                      className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-[#1E262C] hover:bg-white/45"
                                     >
                                       <Edit3 size={12} />
                                       <span>Edit</span>
@@ -446,7 +446,7 @@ export default function ShareSavedInfoModal({
                                     onClick={() =>
                                       void handleDeleteSaved(item.saved_info_id)
                                     }
-                                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-red-600 hover:bg-red-50"
+                                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-50/70"
                                   >
                                     <Trash2 size={12} />
                                     <span>Remove</span>
@@ -462,7 +462,7 @@ export default function ShareSavedInfoModal({
                                     onChange={(e) =>
                                       setEditingText(e.target.value)
                                     }
-                                    className="w-full rounded-xl border border-[#C8DDC2] bg-white px-3 py-2 text-sm text-[#173B28] outline-none focus:border-[#2F8F4E]"
+                                    className="glass-input w-full px-3 py-2 text-sm"
                                   />
                                   <div className="flex items-center gap-2">
                                     <button
@@ -471,7 +471,7 @@ export default function ShareSavedInfoModal({
                                       onClick={() =>
                                         void handleSaveInlineEdit(item)
                                       }
-                                      className="inline-flex items-center gap-1 rounded-lg bg-[#176B3A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#12552E] disabled:opacity-50"
+                                      className="glass-pill-glow px-3.5 py-1.5 text-xs disabled:opacity-50"
                                     >
                                       <Check size={12} />
                                       <span>
@@ -484,14 +484,14 @@ export default function ShareSavedInfoModal({
                                         setEditingId(null);
                                         setEditingText("");
                                       }}
-                                      className="rounded-lg border border-[#DCE8DD] px-3 py-1.5 text-xs text-[#6B7C70] hover:bg-[#F3F7F1]"
+                                      className="glass-pill-secondary px-3.5 py-1.5 text-xs"
                                     >
                                       Cancel
                                     </button>
                                   </div>
                                 </div>
                               ) : (
-                                <p className="mt-2 whitespace-pre-wrap text-sm text-[#173B28]">
+                                <p className="mt-2 whitespace-pre-wrap text-sm text-[#1E262C]">
                                   {currentText}
                                 </p>
                               )}
@@ -506,12 +506,12 @@ export default function ShareSavedInfoModal({
 
               {/* Live preview */}
               {selectedItems.length > 0 && (
-                <section className="rounded-xl border border-[#C8DDC2] bg-[#FAFBF7] p-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#176B3A]">
+                <section className="glass-subcard p-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#1E262C]">
                     <Eye size={14} />
                     <span>Preview: What your {recipientLabel} will receive</span>
                   </div>
-                  <pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-5 text-[#173B28]">
+                  <pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-5 text-[#1E262C]">
                     {previewText}
                   </pre>
                 </section>
@@ -520,13 +520,13 @@ export default function ShareSavedInfoModal({
           ) : (
             /* Confirmation Step */
             <div className="space-y-4">
-              <div className="flex items-start gap-3 rounded-xl border border-[#C8DDC2] bg-[#E7F1E3]/60 p-4 text-sm text-[#173B28]">
-                <Lock size={18} className="mt-0.5 shrink-0 text-[#176B3A]" />
+              <div className="glass-subcard flex items-start gap-3 p-4 text-sm text-[#1E262C]">
+                <Lock size={18} className="mt-0.5 shrink-0 text-[#1E262C]" />
                 <div>
-                  <p className="font-semibold text-[#176B3A]">
+                  <p className="font-semibold text-[#1E262C]">
                     Confirm Information Sharing
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-[#43614E]">
+                  <p className="mt-1 text-xs leading-5 text-[#3D4B56]">
                     Only the information you selected will be shared with your{" "}
                     {recipientLabel.toLowerCase()}. Your other medical and
                     support conversations will remain private.
@@ -534,21 +534,21 @@ export default function ShareSavedInfoModal({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] p-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#55705D]">
+              <div className="glass-subcard p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#495863]">
                   Exact Information Being Shared
                 </p>
-                <pre className="mt-2 whitespace-pre-wrap font-sans text-sm leading-6 text-[#173B28]">
+                <pre className="mt-2 whitespace-pre-wrap font-sans text-sm leading-6 text-[#1E262C]">
                   {previewText}
                 </pre>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#C8DDC2] bg-white p-3.5 text-xs text-[#173B28]">
+              <label className="glass-subcard flex cursor-pointer items-start gap-2.5 p-3.5 text-xs text-[#1E262C]">
                 <input
                   type="checkbox"
                   checked={consentChecked}
                   onChange={(e) => setConsentChecked(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-[#176B3A]"
+                  className="mt-0.5 h-4 w-4 accent-[#1E262C]"
                 />
                 <span>
                   I have reviewed the selected information above and consent to
@@ -561,13 +561,13 @@ export default function ShareSavedInfoModal({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E7EFE5] bg-[#FAFBF7] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/35 bg-white/25 px-5 py-3.5">
           {step === "select" ? (
             <>
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-[#DCE8DD] bg-white px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
+                className="glass-pill-secondary px-4 py-2 text-sm"
               >
                 Continue without sharing
               </button>
@@ -578,7 +578,7 @@ export default function ShareSavedInfoModal({
                   setError("");
                   setStep("confirm");
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#176B3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#12552E] disabled:opacity-45"
+                className="glass-pill-glow px-5 py-2 text-sm disabled:opacity-45"
               >
                 <Eye size={15} />
                 <span>Review &amp; Confirm ({selectedItems.length})</span>
@@ -593,7 +593,7 @@ export default function ShareSavedInfoModal({
                   setConsentChecked(false);
                   setStep("select");
                 }}
-                className="rounded-xl border border-[#DCE8DD] bg-white px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
+                className="glass-pill-secondary px-4 py-2 text-sm"
               >
                 Back to edit selection
               </button>
@@ -601,7 +601,7 @@ export default function ShareSavedInfoModal({
                 type="button"
                 disabled={sharing || !consentChecked}
                 onClick={() => void handleConfirmShare()}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#176B3A] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#12552E] disabled:opacity-45"
+                className="glass-pill-glow px-5 py-2 text-sm disabled:opacity-45"
               >
                 {sharing ? (
                   <span>Sharing...</span>

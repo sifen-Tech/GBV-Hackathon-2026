@@ -154,8 +154,8 @@ export default function AdvisorUserConversationList({
    */
   if (loading) {
     return (
-      <div className="flex h-full items-center justify-center bg-[#f7f5f6]">
-        <p className="text-sm text-[#a79093]">
+      <div className="flex h-full items-center justify-center bg-transparent">
+        <p className="text-sm text-[#495863]">
           {t("conversation.loadingConversations")}
         </p>
       </div>
@@ -168,22 +168,22 @@ export default function AdvisorUserConversationList({
    * -----------------------------------------------
    */
   return (
-    <div className="flex h-full flex-col bg-[#f7f5f6]">
+    <div className="flex h-full flex-col bg-transparent">
 
       {/* Header */}
-      <div className="border-b border-[#f0e2d6] bg-white px-6 py-4">
+      <div className="border-b border-white/35 bg-white/25 px-6 py-4 backdrop-blur-md">
         <div className="flex items-center gap-3">
 
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f0e2d6]">
-            <MessageCircle className="h-5 w-5 text-[#3e1919]" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#7FFFD4]/60 bg-white/45">
+            <MessageCircle className="h-5 w-5 text-[#1E262C]" />
           </div>
 
           <div>
-            <h2 className="text-lg font-semibold text-[#3e1919]">
+            <h2 className="text-lg font-semibold text-[#1E262C]">
               {t("conversation.userConversations")}
             </h2>
 
-            <p className="text-sm text-[#a79093]">
+            <p className="text-sm text-[#495863]">
               {t("conversation.assignedConversations")}
             </p>
           </div>
@@ -193,12 +193,12 @@ export default function AdvisorUserConversationList({
 
       {/* Error */}
       {error && (
-        <div className="mx-6 mt-4 rounded-lg border border-[#a79093]/30 bg-[#f0e2d6] p-3 text-sm text-[#3e1919]">
+        <div className="glass-subcard mx-6 mt-4 p-3 text-sm text-[#1E262C]">
           {error}
 
           <button
             onClick={loadConversations}
-            className="ml-3 font-medium text-[#3e1919] underline transition hover:text-[#a79093]"
+            className="ml-3 font-medium text-[#1E262C] underline transition hover:opacity-75"
           >
             {t("conversation.tryAgain")}
           </button>
@@ -209,13 +209,13 @@ export default function AdvisorUserConversationList({
       {!error && conversations.length === 0 && (
         <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
 
-          <MessageCircle className="mb-3 h-10 w-10 text-[#a79093]" />
+          <MessageCircle className="mb-3 h-10 w-10 text-[#495863]" />
 
-          <h3 className="font-medium text-[#3e1919]">
+          <h3 className="font-medium text-[#1E262C]">
             {t("conversation.noConversations")}
           </h3>
 
-          <p className="mt-1 text-sm text-[#a79093]">
+          <p className="mt-1 text-sm text-[#495863]">
             {t("conversation.assignedUsersAppear")}
           </p>
 
@@ -224,7 +224,7 @@ export default function AdvisorUserConversationList({
 
       {/* Conversations */}
       {!error && conversations.length > 0 && (
-        <div className="flex-1 divide-y divide-[#f0e2d6] overflow-y-auto">
+        <div className="flex-1 divide-y divide-white/30 overflow-y-auto">
 
           {conversations.map((conversation) => (
             <button
@@ -243,13 +243,13 @@ export default function AdvisorUserConversationList({
                 py-4
                 text-left
                 transition
-                hover:bg-[#f0e2d6]/60
+                hover:bg-white/30
               "
             >
 
               {/* User avatar */}
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f0e2d6]">
-                <User className="h-6 w-6 text-[#3e1919]" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/50 bg-white/40">
+                <User className="h-6 w-6 text-[#1E262C]" />
               </div>
 
               {/* Information */}
@@ -257,14 +257,14 @@ export default function AdvisorUserConversationList({
 
                 <div className="flex items-center justify-between gap-3">
 
-                  <span className="font-medium text-[#3e1919]">
+                  <span className="font-medium text-[#1E262C]">
                     {t("conversation.userSession", {
                       session: conversation.session_id,
                     })}
                   </span>
 
                   {conversation.updatedAt && (
-                    <span className="flex shrink-0 items-center gap-1 text-xs text-[#a79093]">
+                    <span className="flex shrink-0 items-center gap-1 text-xs text-[#495863]">
                       <Clock className="h-3 w-3" />
 
                       {formatTime(
@@ -278,7 +278,7 @@ export default function AdvisorUserConversationList({
                 <div className="mt-1 flex items-center gap-2">
 
                   {/* Advisor type */}
-                  <span className="rounded-full bg-[#f0e2d6] px-2 py-0.5 text-xs font-medium capitalize text-[#3e1919]">
+                  <span className="rounded-full border border-white/50 bg-white/40 px-2.5 py-0.5 text-xs font-medium capitalize text-[#1E262C]">
                     {conversation.advisor_type}
                   </span>
 
@@ -286,13 +286,13 @@ export default function AdvisorUserConversationList({
                   <span
                     className={`
                       rounded-full
-                      px-2
+                      px-2.5
                       py-0.5
                       text-xs
                       ${
                         conversation.status === "active"
-                          ? "bg-[#3e1919] text-[#f0e2d6]"
-                          : "bg-[#a79093]/20 text-[#a79093]"
+                          ? "bg-[#1E262C] text-[#7FFFD4]"
+                          : "bg-white/30 text-[#495863]"
                       }
                     `}
                   >
@@ -301,7 +301,7 @@ export default function AdvisorUserConversationList({
 
                 </div>
 
-                <p className="mt-2 truncate text-sm text-[#a79093]">
+                <p className="mt-2 truncate text-sm text-[#495863]">
                   {getLastMessage(conversation)}
                 </p>
 
