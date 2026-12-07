@@ -1,6 +1,8 @@
 # SafeLink
 ### A Private Lifeline for Women Facing Gender-Based Violence
 
+DEMO VIDEO : https://drive.google.com/file/d/11EfNvDtW8ng1fT4OghJsdH-diafi4jy9/view?usp=drive_link
+
 SafeLink is a privacy-focused platform designed to help women and girls in Ethiopia access information, seek support, report gender-based violence (GBV), and follow verified justice updates.
 
 ## 1. The Problem
@@ -12,8 +14,6 @@ Even when cases are reported, accessing reliable support and following up on inj
 Women need a safer, more accessible way to understand their options, request support, and report injustice without being forced to reveal their identities.
 
 ## 2. Our Solution
-
-Demo Video: https://claude.ai/artifact/4EQjJNnJcHp1akDvEybrpF
 
 SafeLink brings awareness, private reporting, support access, and accountability into one platform.
 
