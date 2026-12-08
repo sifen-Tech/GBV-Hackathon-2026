@@ -2,7 +2,9 @@
 ### A Private Lifeline for Women Facing Gender-Based Violence
 
 *DEMO VIDEO* : https://drive.google.com/file/d/11EfNvDtW8ng1fT4OghJsdH-diafi4jy9/view?usp=sharing
+
 *LIVE DEMO* : https://gbv-hackathon-2026.vercel.app
+
 SafeLink is a privacy-focused platform designed to help women and girls in Ethiopia access information, seek support, report gender-based violence (GBV), and follow verified justice updates.
 
 ## 1. The Problem
