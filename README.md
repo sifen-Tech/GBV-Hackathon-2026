@@ -95,4 +95,12 @@ SafeLink is built around three principles:
 - **Accountability:** Reporting processes and verified updates should be more transparent.
 
 **SafeLink — Her Safety, Our Innovation.**
+<img width="1280" height="663" alt="image" src="https://github.com/user-attachments/assets/ae9bc8ca-5ec8-49db-8913-9c00d3156a60" />
+<img width="1853" height="961" alt="image" src="https://github.com/user-attachments/assets/7c0512c9-eb57-4daa-9168-a26053cd8cf7" />
+<img width="1853" height="961" alt="image" src="https://github.com/user-attachments/assets/3bbf70a1-d9ed-4e43-8cee-e54457398db9" />
+<img width="1853" height="961" alt="image" src="https://github.com/user-attachments/assets/57ef800b-ef3a-4655-9fe8-13ff4e019b94" />
+
+
+
+
 
